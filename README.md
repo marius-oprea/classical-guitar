@@ -1,3 +1,3 @@
 "# classical-guitar" 
 
-index.html = classical-guitar-player-v21.html
+index.html = classical-guitar-player-v23.html

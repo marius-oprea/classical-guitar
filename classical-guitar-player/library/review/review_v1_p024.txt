@@ -1,0 +1,25 @@
+# Recognition issues: Time signature changes require review; Measure 1 has 12 beats; Measure 10 has 3 beats; Measure 11 has 3 beats; Measure 12 has 3 beats; Measure 13 has 3 beats; Measure 14 has 3 beats; Measure 15 has 3 beats; Measure 16 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 24; OCR 025.xml
+title: [Scan draft] Vol. 1 p. 24 - Open treble strings and Studies 4–6
+time: 4/4
+tempo: 76
+
+[1] G3:4 |
+[2] B3:4 |
+[3] E4:4 |
+[4] G3@up G3@up G3@up@stacc G3@up |
+[5] B3@down B3@down@stacc B3@down B3@down |
+[6] E4@down@stacc E4@down@stacc E4@down@stacc E4@down |
+[7] B3:2@down E4:2@down@stacc |
+[8] B1:1/2@up@bb@stacc D2:1/2@up@bc G2:1/2@up@bc@stacc D2:1/2@up@be B1@up@stacc D2@up |
+[9] B1@up@stacc@ten D2@up G2@up@ten D2@up@slur@ten |
+[10] G2:1/2@up@bb@stacc D2:1/2@up@bc B1:1/2@up@bc D2:1/2@up@be G2:1/2@up@bb D2:1/2@up@bc B1:1/2@up@bc D2:1/2@up@be |
+[11] G2:1/2@up@bb D2:1/2@up@bc B1:1/2@up@bc D2:1/2@up@be G2:2@down |
+[12] E4@up@stacc E2@down E2@down@ten r |
+[13] B3@up E2@down@ten E2@down@ten r |
+[14] G3@up E2@down E2@down r |
+[15] B3@up@stacc E2@down@ten E2@down@ten r |
+[16] E4@up@stacc E2@down@ten E2@down@ten r |
+[17] B3@up E2@down E4@up@stacc r |
+[18] E2:3@down r |

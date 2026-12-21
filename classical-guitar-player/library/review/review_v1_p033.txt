@@ -1,0 +1,28 @@
+# Recognition issues: Time signature changes require review; Measure 1 has 8 beats; Measure 6 has 3 beats; Measure 7 has 3 beats; Measure 8 has 3 beats; Measure 9 has 3 beats; Measure 10 has 3 beats; Measure 11 has 3 beats; Measure 12 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 33; OCR 034.xml
+title: [Scan draft] Vol. 1 p. 33 - Study 16, Spanish Melody and Prelude in C Major
+time: 4/4
+tempo: 76
+
+[1] G3:4@ten |
+[2] A3:4@marc |
+[3] G4@up@stacc G4@up@ten G4@up G4@up |
+[4] A4@up A4@up A4@up A4@up |
+[5] G4@up A4@up A4@up G4@up |
+[6] A4@up A4@up G4:2@up |
+[7] E2:1/2@down@bb B2:1/2@down@be F2:1/2@down@bb@ten B2:1/2@down@be@stacc G2:1/2@down@bb B2:1/2@down@be r |
+[8] A2:1/2@down@bb B2:1/2@down@be G2:1/2@down@bb B2:1/2@down@be F2:1/2@down@bb B2:1/2@down@be r |
+[9] E2:1/2@down@bb B2:1/2@down@be D2:1/2@down@bb B2:1/2@down@be E2:1/2@down@bb B2:1/2@down@be r |
+[10] G2:1/2@down@bb@slur B2:1/2@down@be F2:1/2@down@bb B2:1/2@down@be D2:1/2@down@bb B2:1/2@down@be r |
+[11] C2:1/2@down@bb G2:1/2@down@be D2:1/2@down@bb G2:1/2@down@be E2:1/2@down@bb G2:1/2@down@be r |
+[12] F2:1/2@down@bb G2:1/2@down@be E2:1/2@down@bb G2:1/2@down@be D2:1/2@down@bb@ten G2:1/2@down@be r |
+[13] C2:2@down r:2 |
+[14] G3:1/2@down@bb C4:1/2@down@bc@slur E4:1/2@down@bc C4:1/2@down@be@stacc@ten A3:1/2@down@bb@slur C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be@ten |
+[15] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be A3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[16] A3:1/2@down@bb B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be G3:1/2@down@bb@ten A3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be |
+[17] A3:1/2@down@bb@slur B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be G3:1/2@down@bb B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be |
+[18] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be A3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be@ten |
+[19] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be A3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[20] G3:1/2@down@bb B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@be G3:1/2@down@bb B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be |
+[21] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be E4:2@down |

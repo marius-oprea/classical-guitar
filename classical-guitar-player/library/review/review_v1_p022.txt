@@ -1,0 +1,32 @@
+# Recognition issues: Time signature changes require review; Measure 1 has 12 beats; Measure 2 has 1 beats; Measure 16 has 3 beats; Measure 17 has 3 beats; Measure 18 has 3 beats; Measure 19 has 3 beats; Measure 20 has 3 beats; Measure 21 has 3 beats; Measure 22 has 3 beats; Measure 23 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 22; OCR 023.xml
+title: [Scan draft] Vol. 1 p. 22 - Open bass strings and Studies 1–3
+time: 4/4
+tempo: 76
+
+[1] E2:4 |
+[2] A2:4 |
+[3] D3:4 |
+[4] E2@up r:3 |
+[5] A2@up A2@up A2@up A2@up |
+[6] D3@up D3@up D3@up D3@up |
+[7] A2@up A2@up A2@up A2@up |
+[8] E2@up E2@up E2@up E2@up |
+[9] E2:4 |
+[10] E2:2@up E2@up E2@up |
+[11] A2:2@up A2@up@stacc A2@up |
+[12] D3:2@up@stacc D3@up D3@up |
+[13] A2:2@up A2:2@up |
+[14] D3:2@up D3@up D3@up |
+[15] A2:2@up A2@up@tie A2@up |
+[16] E2:2@up E2@up E2@up |
+[17] A2:4@ten |
+[18] E2:2@up E2@up r |
+[19] A2:2@up A2@up r |
+[20] D3@up D3@up D3@up r |
+[21] A2:3@up r |
+[22] A2@up D3@up D3@up r |
+[23] A2@up D3@up D3@up r |
+[24] E2@up E2@up E2@up r |
+[25] A2:3@up r |

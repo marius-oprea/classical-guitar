@@ -1,0 +1,6 @@
+title: [Vol. 1 Starter] Open Strings Warm-Up (p.d. reference)
+time: 4/4
+tempo: 72
+
+[1] 6.0=E2@p@mf 5.0=A2@i 4.0=D3@m 3.0=G3@a |
+[2] 2.0=B3@m 1.0=E4@a@h 2.0=B3@m 3.0=G3@i |

@@ -1,0 +1,10 @@
+# Recognition issues: Time signature assumed 4/4; Measure 1 has 2 beats; Measure 2 has 2 beats; Measure 3 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 75; OCR 076.mvt1.xml
+title: [Scan draft] Vol. 1 p. 75 - Prelude in D Major (recognition segment 1)
+time: 4/4
+tempo: 76
+
+[1] (G2,B3,D4,G4):2@down r:2 |
+[2] (D3,A3,D4,F4):2@down r:2 |
+[3] (G2,B3,D4,G4)@down (G2,B3,D4,G4)@down (D3,A3,D4,F4)@down r |

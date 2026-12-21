@@ -1,0 +1,23 @@
+# Recognition issues: No duration warnings. Pitches and markings still need checking.
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 38; OCR 039.xml
+title: [Scan draft] Vol. 1 p. 38 - Prelude in G Major
+time: 3/4
+tempo: 76
+
+[1] G3:1/2@down@bb B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@be@stacc |
+[2] G3@down B3@down F#4@down |
+[3] G3:1/2@down@bb B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@be |
+[4] G3:1/2@down@bb B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@bc F4:1/2@down@bc B3:1/2@down@be |
+[5] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[6] A3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[7] G3:1/2@down@bb B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@be |
+[8] A3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[9] G3:1/2@down@bb B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@be |
+[10] G3:1/2@down@bb B3:1/2@down@bc F#4:1/2@down@bc B3:1/2@down@bc F#4:1/2@down@bc B3:1/2@down@be |
+[11] G3:1/2@down@bb B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@bc E4:1/2@down@bc B3:1/2@down@be |
+[12] G3:1/2@down@bb B3:1/2@down@bc F#4:1/2@down@bc B3:1/2@down@bc F#4:1/2@down@bc B3:1/2@down@be |
+[13] G3:1/2@down@bb C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@bc E4:1/2@down@bc C4:1/2@down@be |
+[14] A3:1/2@down@bb@slur C4:1/2@down@bc F#4:1/2@down@bc C4:1/2@down@bc F#4:1/2@down@bc C4:1/2@down@be |
+[15] G3:1/2@down@bb B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@bc G4:1/2@down@bc B3:1/2@down@be |
+[16] G3:3@up |

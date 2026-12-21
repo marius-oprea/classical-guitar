@@ -1,0 +1,51 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 1 has 4 beats; Measure 2 has 3.5 beats; Measure 4 has 3.5 beats; Measure 5 has 3.5 beats; Measure 8 has 2 beats; Measure 11 has 3.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 78; OCR 079.mvt1.xml
+title: [Scan draft] Vol. 1 p. 78 - Moderato and English Dance (recognition segment 1)
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] r:2 G4@up |
+[2] r:3 |
+[3] r:3/2 C4@up E4:1/2@up@stacc@tie |
+[4] E4:1/2@up@stacc r:5/2 |
+[5] r D4@up@ten F4@up |
+[6] r:3/2 E4@up r:1/2 |
+[7] r:3 |
+[8] r:3/2 G4@up r:1/2 |
+[9] r:3 |
+[10] C3:2@down G3@down |
+[11] r F4@up D4@up |
+[12] C4:2@up r |
+[13] r A2@up F2@up |
+[14] B1:3@down |
+[15] r:5/2 A2:1/2@up@tie |
+[16] A2:1/2@up r:5/2 |
+[17] r B2@up@ten G2@down |
+[18] F3:3@down@ten |
+[19] E3:2@down@slur G3@down |
+[20] G2:3@down |
+[21] C4:3@up |
+v2:
+[1] C3:3/2@down@bb G3:1/2@down@bc G4:1/2@down@bc G3:1/2@down@bc |
+[2] E4:1/2@down@bc G3:1/2@down@be r:2 |
+[3] C3@down@bb G3:1/2@down@bc C4:1/2@down@be G3@down |
+[4] r:3 |
+[5] G3@down D4@down G3@down |
+[6] C3@down@bb G3:1/2@down@be E4:1/2@down@bb G3:1/2@down@bc@ten C4:1/2@down@bc |
+[7] G3:1/2@down@be r:5/2 |
+[8] D3@down@bb G3:1/2@down@bc G4:1/2@down@bc G3:1/2@down@bc E4:1/2@down@bc |
+[9] G3:1/2@down@be r:5/2 |
+[10] r:3 |
+[11] G3@down@ten F4@down G3@down |
+[12] (C3,E3,G3):2@down r |
+[13] C2:2/3@down@bb D2:1/3@down@bc A2:1/2@down@bc D2:1/2@down@bc F2:1/2@down@bc D2:1/2@down@be |
+[14] r:3 |
+[15] F1@down@bb D2:1/2@down@bc C3:1/2@down@bc D2:1/2@down@bc A2:1/2@down@bc |
+[16] D2:1/2@down@be r:5/2 |
+[17] D2@down B2@down D2@down |
+[18] r:3 |
+[19] r:3 |
+[20] r:3 |
+[21] (C3,E3,G3):2@down r |

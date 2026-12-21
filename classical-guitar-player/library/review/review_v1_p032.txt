@@ -1,0 +1,35 @@
+# Recognition issues: Some extra voices were omitted; consult source XML
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 32; OCR 033.xml
+title: [Scan draft] Vol. 1 p. 32 - Duet Seven
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] E4@down E4@down E4:2@down |
+[2] E4@down G4@down C4@down D4@down |
+[3] E4:4 |
+[4] F4@down F4@down@ten F4@down F4:1/2@down@bb F4:1/2@down@be |
+[5] E4@down D4@down D4@down@ten E4@down |
+[6] D4:2@down G4:2@down |
+[7] E4@down E4@down E4:2@down |
+[8] E4@down E4@down E4:2@down |
+[9] E4@down G4@down B3@down D4@down |
+[10] E4:4 |
+[11] F4@down F4@down F4@down F4:1/2@down@bb F4:1/2@down@be |
+[12] F4@down E4@down E4@down E4:1/2@down@bb E4:1/2@down@be |
+[13] G4@down G4@down F4@down D4@down |
+v2:
+[1] (C2,E2,G2):2@down (D2,E2,F2):2@down |
+[2] (A1,C2):2@up (G1,B1):2@up |
+[3] (F1,A1):2@up (E1,G1):2@up |
+[4] (C3,F3,A3):4@arp@ten |
+[5] (D3,A3,C4):4@ten |
+[6] (G2,F3):4 |
+[7] (G2,B2):2@down (F2,A2):2@down |
+[8] (E2,G2):2@down (D2,F2):2@up |
+[9] (C2,E2):2@up (B1,D2):2@up |
+[10] (A1,C2):2@up (G1,B1):2@up |
+[11] r:4 |
+[12] (C3,G3,C4):2@up (A2,E3,A3,C4):2@up |
+[13] (G2,F3,A3,C4):2@up (G2,F3,A3,B3):2@up |

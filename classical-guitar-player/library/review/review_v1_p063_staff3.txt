@@ -1,0 +1,57 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 1 has 1.5 beats; Measure 7 has 1 beats; Measure 10 has 3.25 beats; Measure 14 has 6 beats; Measure 20 has 4.667 beats; Measure 22 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 63; OCR 064.xml
+title: [Scan draft] Vol. 1 p. 63 - Duet Thirteen - Bourree (recognition staff 3)
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] (E4,E5)@down r:3 |
+[2] G5@down F5@down E5@down E5:1/2@down@bb F5:1/2@down@be |
+[3] B4@down C5@down D5@down E5@down |
+[4] B4@down A4:1/2@up@bb G4:1/2@up@be F4@up@stacc G4@up |
+[5] r:4 |
+[6] r:4 |
+[7] E3:1/2@up@bb C3:1/2@up@be r:3 |
+[8] G3@down D3:1/2@down@bb@ten F3:1/2@down@be E3@down C4@down |
+[9] A3@down (F2,E3)@down G3@down r |
+[10] C3@up D3:1/2@up@bb E3:3/4@up@be@ten E3:1/2@up@bb D3:1/2@up@be r:3/4 |
+[11] D3:3@up G3@down |
+[12] E3@down C4@down G3@down E3:1/2@down@bb G3:1/2@down@be@acc |
+[13] r:4 |
+[14] r:4 |
+[15] r:2 r:2 |
+[16] r:4 |
+[17] r:4 |
+[18] r:4 |
+[19] B2@down E3@down@stacc B2@down (A1,F2,G2)@down |
+[20] A#2@down@stacc F2:2@down B2@down |
+[21] F2@down@slur@ten A2@down D2@down@ten F2@down |
+[22] r:4 |
+[23] A#1@up B1@up r (C2,B2)@up@slur |
+[24] B1:3@up r |
+v2:
+[1] G3:1/2@up@bb F#3:1/2@up@be r:3 |
+[2] E3@up A3@up B3@up@ten A3@up |
+[3] G3@up (E#3,G3):2@up@ten E#3@up |
+[4] G3@up A3@up B3@up A3@up |
+[5] r:4 |
+[6] r:4 |
+[7] G2@up r:3 |
+[8] F#2@up@stacc D3@up G2@up B2@up@stacc |
+[9] Cb3@up G#2@up A2@up D3@up |
+[10] E3@up A2@up E3@up r |
+[11] A2@up B2@up@stacc A2@up F#2@up@ten |
+[12] r B2@up C3@up G#2@up@stacc |
+[13] r:4 |
+[14] r:4 |
+[15] r:2 r:2 |
+[16] r:4 |
+[17] r:4 |
+[18] r:4 |
+[19] G1@up F1@up E1@up C#1@up@ten |
+[20] F1@up G1@up F1:1/2@up@bb E1:1/2@up@be D#1@up |
+[21] r:11/3 G2:1/3@up@bb@tie |
+[22] G2:1/6@up D2:1/2@up@be@slur r:10/3 |
+[23] F1@up E1@up r:2 |
+[24] B0:3@up r |

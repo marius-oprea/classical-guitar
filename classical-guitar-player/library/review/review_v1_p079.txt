@@ -1,0 +1,45 @@
+# Recognition issues: Some extra voices were omitted; consult source XML
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 79; OCR 080.xml
+title: [Scan draft] Vol. 1 p. 79 - Rondo - Rameau
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] G4:1/2@up@bb F4:1/2@up@be E4:1/2@up@bb F4:1/2@up@be D4:1/2@up@bb E4:1/2@up@be@ten |
+[2] F4:1/2@up@bb E4:1/2@up@be D4:1/2@up@bb E4:1/2@up@be C4:1/2@up@bb D4:1/2@up@be |
+[3] E4:1/2@up@bb G4:1/2@up@be F4:1/2@up@bb@slur E4:1/2@up@be@slur D4:1/2@up@bb C4:1/2@up@be |
+[4] D4:1/2@up@bb@ten C4:1/2@up@be B3:1/2@up@bb A3:1/2@up@be G3@up |
+[5] G3:1/2@up@bb F3:1/2@up@be E3:1/2@up@bb F3:1/2@up@be D3:1/2@up@bb@ten E3:1/2@up@be |
+[6] F3:1/2@up@bb E3:1/2@up@be D3:1/2@up@bb E3:1/2@up@be@ten C3:1/2@up@bb D3:1/2@up@be |
+[7] E3:1/2@up@bb G3:1/2@up@be F3:1/2@up@bb@ten E3:1/2@up@be D3:1/2@up@bb E3:1/2@up@be |
+[8] D4:1/2@up@bb C4:1/2@up@be B3:1/2@up@bb@ten C4:1/2@up@be A3:1/2@up@bb B3:1/2@up@be |
+[9] A3:1/2@up@bb G3:1/2@up@be F3:1/2@up@bb E3:1/2@up@be D3@up |
+[10] D3:1/2@up@bb@stacc C3:1/2@up@be@ten B2:1/2@up@bb C3:1/2@up@be A2:1/2@up@bb B2:1/2@up@be |
+[11] C3:1/2@up@bb B2:3/4@up@be A2:1/2@up@bb B2:1/2@up@be r:3/4 |
+[12] B2:1/2@up@bb D3:1/2@up@be C3:1/2@up@bb B2:1/2@up@be A2:1/2@up@bb B2:1/2@up@be |
+[13] G2@up@ten D3@up r |
+[14] G4:1/2@up@bb F4:1/2@up@be E4:1/2@up@bb F4:1/2@up@be D4:1/2@up@bb E4:1/2@up@be |
+[15] E4:1/2@up@bb G4:1/2@up@be F4:1/2@up@bb E4:1/2@up@be D4:1/2@up@bb C4:1/2@up@be |
+[16] G4:1/2@up@bb F4:1/2@up@be E4:1/2@up@bb F4:1/2@up@be D4:1/2@up@bb E4:1/2@up@be@slur |
+[17] E4:1/2@up@bb G4:1/2@up@be F4:1/2@up@bb E4:1/2@up@be D4@up |
+[18] C4:3@up |
+v2:
+[1] C3:2@down B3@down |
+[2] A3:2@down G3@down |
+[3] C4:2@down C3@down |
+[4] G3:2@down F3@down |
+[5] E2:2@down A2@down |
+[6] D2:2@down G2@down |
+[7] C2:2@down G1@down |
+[8] G2:2@down F#3@down |
+[9] D3:2@down C3@down |
+[10] r:2 E2@down |
+[11] A1:2@down D2@down |
+[12] G1:2@down D2@down |
+[13] G1@down G2:1/2@down@bb@stacc F2:1/2@down@be E2:1/2@down@bb D2:1/2@down@be |
+[14] r:2 B3@down |
+[15] C4:2@down C3@down |
+[16] E3:2@down@ten A3@down@ten |
+[17] C3:2@down G2@down |
+[18] C3@down G3@down C3@down |

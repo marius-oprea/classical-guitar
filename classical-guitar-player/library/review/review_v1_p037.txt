@@ -1,0 +1,47 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 3 has 3.5 beats; Measure 7 has 3.5 beats; Measure 8 has 3.5 beats; Measure 11 has 3.5 beats; Measure 12 has 3.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 37; OCR 038.xml
+title: [Scan draft] Vol. 1 p. 37 - Duet Eight
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] B4:2@down B4@down |
+[2] B4:2/3@down G3:1/2@up B3:1/2@up@bb E4:1/2@up@be r:5/6 |
+[3] A4:2@down G3:1/2@up C4:1/2@up@bb |
+[4] E4:1/2@up@be r:5/2 |
+[5] (E4,F4):2@down G4@down |
+[6] D3:2@down B4:1/2@down@bb A4:1/2@down@be |
+[7] G4:2@down A4@down |
+[8] B4:2@down r |
+[9] r:3 |
+[10] B4:2@down r |
+[11] r:3 |
+[12] r B4@down G4@down |
+[13] r:1/2 G3:3/4@up C4:1/2@up@bb E4:1/2@up@be r:3/4 |
+[14] C5:2@down A4@down |
+[15] r:3 |
+[16] F4:2@down r |
+[17] r:3 |
+[18] r:1/2 G3:3/4@up B3:1/2@up@bb E4:1/2@up@be r:3/4 |
+[19] (G3,B3,E4):3@down |
+v2:
+[1] r:1/2 G3:1/2@up B3:1/2@up@bb E4:1/2@up@be@stacc B3:1/2@up@bb G3:1/2@up@be@stacc |
+[2] r:11/6 B3:1/2@up@bb G3:1/2@up@be r:1/6 |
+[3] A2:3@down@ten |
+[4] r:3 |
+[5] r:1/2 A3:1/2@up C4:1/2@up@bb E4:1/2@up@be C4:1/2@up@bb A3:1/2@up@be |
+[6] r:1/2 A3:1/2@up C4:1/2@up@bb E4:1/2@up@be C4:1/2@up@bb A3:1/2@up@be |
+[7] r:1/2 G3:1/2@up B3:1/2@up@bb E4:1/2@up@be B3:1/2@up@bb G3:1/2@up@be |
+[8] E2:2@down G3:1/2@up B3:1/2@up@bb |
+[9] E4:1/2@up@be r:5/2 |
+[10] E2:2@down@ten G3:1/2@up B3:1/2@up@bb |
+[11] E4:1/2@up@be r:5/2 |
+[12] r:1/2 G3:1/2@up B3:1/2@up@bb E4:1/2@up@be B3:1/2@up@bb G3:1/2@up@be |
+[13] A2:2@down C4:1/2@up@bb G3:1/2@up@be |
+[14] r:1/2 G3:1/2@up C4:1/2@up@bb E4:1/2@up@be C4:1/2@up@bb G3:1/2@up@be |
+[15] r:3 |
+[16] D3:2@down A3:1/2@up C4:1/2@up@bb |
+[17] E4:1/2@up@be r:5/2 |
+[18] r:2 B3:1/2@up@bb G3:1/2@up@be |
+[19] r:3 |

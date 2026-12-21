@@ -1,0 +1,63 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 3 has 5 beats; Measure 20 has 5 beats; Measure 21 has 4.25 beats; Measure 23 has 5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 35; OCR 036.xml
+title: [Scan draft] Vol. 1 p. 35 - Study in Two Voices and Au Clair de la Lune
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] A3:4@stacc |
+[2] C4:2@up@ten A3:2@up@stacc |
+[3] r E2@down@ten E2@down D4@up@tie |
+[4] D4@up r:3 |
+[5] E2:4 |
+[6] G2:2@up E2:2@up@stacc |
+[7] r G0@down@ten G0@down G0@down |
+[8] r A2@down A2@down A2@down |
+[9] A3:2@up@stacc C4:2@up |
+[10] G3:2@up@ten B3:2@up |
+[11] A3:4@stacc |
+[12] (A2,A3):4 |
+[13] C4:2@up C4@up D4@up |
+[14] C5:2@up C5@up D5@up@ten |
+[15] E5:2@up G4:2@down |
+[16] C5@up E5@up D5@up D5@up |
+[17] C5:4 |
+[18] D4:2@up D3:2@down |
+[19] D4@up@ten C4@up B3@up@ten A3@up |
+[20] G3:4 |
+[21] C5:2@up G4:2@down@tie |
+[22] G4@down r:3 |
+[23] E5:2@up r:1/4 D5:7/4@up@tie |
+[24] D5:1/4@up r:15/4 |
+[25] C5@up E5@up D5@up D5@up |
+[26] C5:2@up G4:2@down@ten@tie |
+[27] G4@down@ten r:3 |
+v2:
+[1] r A2@down A2@down A2@down |
+[2] r A2@down r G2@down@stacc |
+[3] r:4 |
+[4] r:4 |
+[5] r C1@down D1@down C1@down@ten |
+[6] r C1@down r C1@down |
+[7] r:4 |
+[8] r:4 |
+[9] r A2@down@ten r A2@down |
+[10] r E2@down@ten r E2@down |
+[11] r A2@down A2@down A2@down |
+[12] r:4 |
+[13] r G3:3@down |
+[14] r G4:2@down r |
+[15] r:4 |
+[16] r:4 |
+[17] r:4 |
+[18] r:4 |
+[19] D3:4 |
+[20] r:4 |
+[21] r:4 |
+[22] r:4 |
+[23] r G4:2@down G4@down@tie |
+[24] r:4 |
+[25] G4:4 |
+[26] r:4 |
+[27] r:4 |

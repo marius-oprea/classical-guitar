@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Classical Guitar Player v29 — Optical Engraving</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="librarySetup" class="card" hidden>
+  <p id="libraryMessage">Choose the library folder to load its text scores.</p>
+  <button type="button" id="chooseLibrary">Choose library folder</button>
+  <input type="file" id="libraryFiles" webkitdirectory multiple hidden>
+</div>
+<main>
+<h1>Classical Guitar Player</h1>
+<p class="sub"><span id="tuneSub">Standard tuning (E2–E6).</span> Black-and-white 8va bassa notation + 6-string TAB staff, drag to seek, or edit with classical guitar notation syntax.</p>
+
+<div class="card top-card floating" id="topCard">
+  <div class="playback-row">
+    <label>Song <select id="song"></select></label>
+    <span id="draftBadge" class="draft-badge hidden">Draft preview</span>
+    <button class="main" id="play">▶ Play</button>
+    <button id="restart">Restart</button>
+    <label>Tempo <input type="range" id="bpm" min="12" max="360" value="76"> <span id="bpmv">76</span></label>
+    <div id="status" role="status">Press Play for a count-in.</div>
+    <button id="playbackOptionsToggle" type="button" aria-expanded="false" aria-controls="playbackOptions">Settings ▾</button>
+  </div>
+  <p id="scanDraftInfo" class="note" hidden>Unverified scan draft. Pitches, rhythms, voices and markings may be incomplete or incorrect. Check the printed page before practice.</p>
+  <div class="playback-settings" id="playbackOptions" hidden>
+    <label title="Reference pitch of A4">Pitch <select id="tuning"><option value="440">440Hz</option><option value="432" selected>432Hz</option></select></label>
+    <label title="String tuning of the guitar — tab numbers and notation follow it">Strings <select id="strTuningTop"></select></label>
+    <label title="Play a beat click during count-in and playback"><input type="checkbox" id="metronome" checked> Metronome <span id="metroDot" class="metro-dot" aria-hidden="true"></span></label>
+    <label title="Keep this bar on top while scrolling"><input type="checkbox" id="floatTop" checked> Float</label>
+  </div>
+</div>
+
+<details class="card" open>
+  <summary>Staff &amp; tablature (8va bassa — drag to seek)</summary>
+  <div class="sec-body">
+    <div class="controls">
+      <label><input type="checkbox" id="staff8vbToggle" checked> 8va bassa staff</label>
+      <label><input type="checkbox" id="tabStaff" checked> TAB staff (6 strings)</label>
+      <label><input type="checkbox" id="showNoteNames" checked> Note names under staff</label>
+      <input type="checkbox" id="pageStaffMode" checked hidden>
+      <label>Animation <select id="playAnimation"><option value="head">Moving playhead</option><option value="score">Scrolling score</option></select></label>
+      <button type="button" id="prevPlaybackRow">‹ Row</button>
+      <span id="playbackRowLabel" class="note" aria-live="polite"></span>
+      <button type="button" id="nextPlaybackRow">Row ›</button>
+      <span id="duetPlaybackInfo" class="note" hidden>Student score · both parts play</span>
+    </div>
+    <svg id="score" viewBox="0 -48 1120 350" aria-label="8va bassa staff and tablature"></svg>
+    <div class="controls" style="margin-top:6px">
+      <span class="note">Drag staff left/right to seek to any measure. Editing by click is disabled here.</span>
+    </div>
+  </div>
+</details>
+
+<details class="card" id="songEditor" open>
+  <summary><b>✎ Song editor</b>: measure syntax &amp; classical guitar notation</summary>
+  <div class="record-tools">
+    <button id="newSong">Create new song</button>
+    <button id="editSong">Edit current song</button>
+    <button id="doneEdit" class="hidden">✕ Cancel editing</button>
+    <label title="Toggle click-to-select on preview staff and TAB">
+      <input type="checkbox" id="clickEditToggle" disabled> Preview click edit
+    </label>
+    <label title="Transpose all notes and TAB in real time with a capo">Capo <select id="capoPick" disabled></select></label>
+  </div>
+  <div id="editHint" class="editor-hint hidden">With <b>Preview click edit</b> enabled, select a note or TAB fret. Marking, duration and tempo tools update its text immediately. Use <b>↑/↓</b> to change its pitch. Click the text editor to switch to text selection.</div>
+  <div class="tools-head"><b>Tools</b><span class="note">Choose a length, then insert a note or rest at the text cursor.</span>
+    <button type="button" class="mini" id="toolsCollapse">Collapse all</button><button type="button" class="mini" id="toolsExpand">Expand all</button></div>
+  <div class="tools artifact-bar" id="tools" role="toolbar" aria-label="Classical guitar notation tools">
+    <details class="tool-sec" open><summary>Note entry</summary>
+      <div class="sec-row">
+        <label>String <select id="entryString" disabled>
+          <option value="1">1 · E</option><option value="2">2 · B</option><option value="3">3 · G</option>
+          <option value="4">4 · D</option><option value="5">5 · A</option><option value="6">6 · E</option>
+        </select></label>
+        <label>Fret <input id="entryFret" type="number" min="0" max="20" value="0" disabled></label>
+        <button type="button" id="insertNote" disabled>Insert note</button>
+        <button type="button" id="insertMeasure" disabled>Add measure</button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Time signature &amp; key</summary>
+      <div class="sec-row"><div class="ts-group" role="group" aria-label="Time signature"><button type="button" class="ts-btn" data-ts="2/4" aria-pressed="false" title="Time signature 2/4 — two-four" aria-label="Time signature 2/4" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">2</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">4</text></svg></button><button type="button" class="ts-btn" data-ts="3/4" aria-pressed="false" title="Time signature 3/4 — three-four (waltz)" aria-label="Time signature 3/4" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">3</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">4</text></svg></button><button type="button" class="ts-btn active" data-ts="4/4" aria-pressed="true" title="Time signature 4/4 — four-four (common time)" aria-label="Time signature 4/4" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">4</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">4</text></svg></button><button type="button" class="ts-btn" data-ts="5/4" aria-pressed="false" title="Time signature 5/4 — five-four" aria-label="Time signature 5/4" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">5</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">4</text></svg></button><button type="button" class="ts-btn" data-ts="6/8" aria-pressed="false" title="Time signature 6/8 — six-eight (compound duple)" aria-label="Time signature 6/8" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">6</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">8</text></svg></button><button type="button" class="ts-btn" data-ts="12/8" aria-pressed="false" title="Time signature 12/8 — twelve-eight (compound quadruple)" aria-label="Time signature 12/8" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="13" fill="currentColor">12</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="13" fill="currentColor">8</text></svg></button><button type="button" class="ts-btn" data-ts="2/2" aria-pressed="false" title="Time signature 2/2 — two-two (cut time)" aria-label="Time signature 2/2" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">2</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">2</text></svg></button><button type="button" class="ts-btn" data-ts="3/8" aria-pressed="false" title="Time signature 3/8 — three-eight" aria-label="Time signature 3/8" disabled><svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><text x="16" y="11" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">3</text><text x="16" y="24" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="15" fill="currentColor">8</text></svg></button></div>
+    <select id="ts" hidden aria-hidden="true" tabindex="-1"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>12/8</option><option>2/2</option><option>3/8</option></select>
+      <label>Key <select id="keySel" disabled><option value="">C major / A minor (none)</option><option value="G">G major / E minor (1♯)</option><option value="D">D major / B minor (2♯)</option><option value="A">A major / F♯ minor (3♯)</option><option value="E">E major / C♯ minor (4♯)</option><option value="B">B major / G♯ minor (5♯)</option><option value="F#">F♯ major / D♯ minor (6♯)</option><option value="C#">C♯ major (7♯)</option><option value="F">F major / D minor (1♭)</option><option value="Bb">B♭ major / G minor (2♭)</option><option value="Eb">E♭ major / C minor (3♭)</option><option value="Ab">A♭ major / F minor (4♭)</option><option value="Db">D♭ major / B♭ minor (5♭)</option><option value="Gb">G♭ major (6♭)</option><option value="Cb">C♭ major (7♭)</option></select></label></div>
+    </details>
+    <details class="tool-sec" open><summary>Tempo</summary>
+      <div class="tempo-row"><label>Tempo <input type="range" id="edTempo" min="12" max="360" value="76"> <span id="edTempoValue">76 BPM</span></label></div>
+      <div class="ins-group tempo-words" role="group" aria-label="Tempo words">
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Larghissimo" title="Larghissimo — extremely slow (about 24 BPM). Writes tempo: Larghissimo in the script" aria-label="Larghissimo, about 24 BPM" disabled>Larghissimo</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Grave" title="Grave — very slow, solemn (about 36 BPM). Writes tempo: Grave in the script" aria-label="Grave, about 36 BPM" disabled>Grave</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Lento" title="Lento — slow (about 48 BPM). Writes tempo: Lento in the script" aria-label="Lento, about 48 BPM" disabled>Lento</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Largo" title="Largo — broad and slow (about 54 BPM). Writes tempo: Largo in the script" aria-label="Largo, about 54 BPM" disabled>Largo</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Larghetto" title="Larghetto — rather broad (about 62 BPM). Writes tempo: Larghetto in the script" aria-label="Larghetto, about 62 BPM" disabled>Larghetto</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Adagio" title="Adagio — slow and stately (about 70 BPM). Writes tempo: Adagio in the script" aria-label="Adagio, about 70 BPM" disabled>Adagio</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Andante" title="Andante — at a walking pace (about 84 BPM). Writes tempo: Andante in the script" aria-label="Andante, about 84 BPM" disabled>Andante</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Moderato" title="Moderato — at a moderate speed (about 104 BPM). Writes tempo: Moderato in the script" aria-label="Moderato, about 104 BPM" disabled>Moderato</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Allegretto" title="Allegretto — moderately fast (about 116 BPM). Writes tempo: Allegretto in the script" aria-label="Allegretto, about 116 BPM" disabled>Allegretto</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Allegro" title="Allegro — fast and cheerful (about 132 BPM). Writes tempo: Allegro in the script" aria-label="Allegro, about 132 BPM" disabled>Allegro</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Vivace" title="Vivace — lively and quick (about 156 BPM). Writes tempo: Vivace in the script" aria-label="Vivace, about 156 BPM" disabled>Vivace</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Presto" title="Presto — very fast (about 180 BPM). Writes tempo: Presto in the script" aria-label="Presto, about 180 BPM" disabled>Presto</button>
+        <button type="button" class="ins-btn txt tempo-word" data-tempo="Prestissimo" title="Prestissimo — as fast as possible (about 208 BPM). Writes tempo: Prestissimo in the script" aria-label="Prestissimo, about 208 BPM" disabled>Prestissimo</button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Note length</summary>
+      <div class="sec-row"><div class="dur-group" role="group" aria-label="Note length">
+      <button type="button" class="dur-btn" data-dur="1/8" title="Thirty-second note (⅛ beat)" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 7 C12.5 9.5 13.5 12 11.5 15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 11 C12.5 13.5 13.5 16 11.5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>⅛</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="1/6" title="Sixteenth-note triplet (⅙ beat) — three notes per eighth" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 7 C12.5 9.5 13.5 12 11.5 15" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="7" y="4.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="7.5" fill="currentColor">3</text></svg>
+        <span>⅙</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur=".25" title="Sixteenth note (¼ beat)" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 7 C12.5 9.5 13.5 12 11.5 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>¼</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="1/3" title="Eighth-note triplet (⅓ beat) — three notes per beat" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="7" y="4.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="7.5" fill="currentColor">3</text></svg>
+        <span>⅓</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur=".5" title="Eighth note (0.5)" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>½</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="2/3" title="Quarter-note triplet (⅔ beat) — three notes per two beats" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><text x="7" y="4.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="7.5" fill="currentColor">3</text></svg>
+        <span>⅔</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur=".75" title="Dotted eighth note (¾ beat)" disabled>
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><ellipse cx="6" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 6 15.5)" fill="currentColor"/><line x1="9.2" y1="15.5" x2="9.2" y2="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 3 C12.5 5.5 13.5 8 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="15.5" r="1.4" fill="currentColor"/></svg>
+        <span>¾</span>
+      </button>
+      <button type="button" class="dur-btn active" data-dur="1" title="Quarter note (1)" disabled>
+        <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><ellipse cx="5.5" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 5.5 15.5)" fill="currentColor"/><line x1="8.7" y1="15.5" x2="8.7" y2="3" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>1</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="1.5" title="Dotted quarter note (1.5)" disabled>
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><ellipse cx="5.5" cy="15.5" rx="3.4" ry="2.4" transform="rotate(-20 5.5 15.5)" fill="currentColor"/><line x1="8.7" y1="15.5" x2="8.7" y2="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="15.5" r="1.6" fill="currentColor"/></svg>
+        <span>1½</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="2" title="Half note (2)" disabled>
+        <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><ellipse cx="5.5" cy="15.5" rx="3.5" ry="2.4" transform="rotate(-20 5.5 15.5)" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8.8" y1="15.5" x2="8.8" y2="3" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>2</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="2.5" title="Dotted half note (2.5)" disabled>
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><ellipse cx="5.5" cy="15.5" rx="3.5" ry="2.4" transform="rotate(-20 5.5 15.5)" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8.8" y1="15.5" x2="8.8" y2="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="15.5" r="1.6" fill="currentColor"/></svg>
+        <span>2½</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="3" title="Dotted half / 3 beats" disabled>
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><ellipse cx="5.5" cy="15.5" rx="3.5" ry="2.4" transform="rotate(-20 5.5 15.5)" fill="currentColor"/><line x1="8.8" y1="15.5" x2="8.8" y2="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="15.5" r="1.6" fill="currentColor"/></svg>
+        <span>3</span>
+      </button>
+      <button type="button" class="dur-btn" data-dur="4" title="Whole note (4)" disabled>
+        <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><ellipse cx="8" cy="12" rx="4.8" ry="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>4</span>
+      </button>
+    </div>
+      <button type="button" id="rest" class="rest-btn" title="Insert rest matching selected note length" disabled>
+      <svg id="restIcon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"></svg>
+    </button></div>
+    </details>
+    <details class="tool-sec" open><summary>String tuning</summary>
+      <div class="sec-row"><label>Strings <select id="strTuning"></select></label><span class="note">Tab numbers, notation and playback follow the tuning. The script is converted so the pitches stay the same.</span></div>
+    </details>
+    <details class="tool-sec" open><summary>Fingering — right hand (p i m a)</summary>
+      <div class="ins-group" role="group" aria-label="Fingering — right hand (p i m a)">
+      <button type="button" class="ins-btn" data-ins="@p" title="Right hand: thumb finger — p (pulgar) (inserts @p)" aria-label="Right hand: thumb finger — p (pulgar) (inserts @p)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="15"  fill="currentColor">p</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@i" title="Right hand: index finger — i (índice) (inserts @i)" aria-label="Right hand: index finger — i (índice) (inserts @i)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="15"  fill="currentColor">i</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@m" title="Right hand: middle finger — m (medio) (inserts @m)" aria-label="Right hand: middle finger — m (medio) (inserts @m)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="15"  fill="currentColor">m</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@a" title="Right hand: ring finger — a (anular) (inserts @a)" aria-label="Right hand: ring finger — a (anular) (inserts @a)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="15"  fill="currentColor">a</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Fingering — left hand (1–4)</summary>
+      <div class="ins-group" role="group" aria-label="Fingering — left hand (1–4)">
+      <button type="button" class="ins-btn" data-ins="@L1" title="Left hand: finger 1 (index) (inserts @L1)" aria-label="Left hand: finger 1 (index) (inserts @L1)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="15"  fill="currentColor">1</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@L2" title="Left hand: finger 2 (middle) (inserts @L2)" aria-label="Left hand: finger 2 (middle) (inserts @L2)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="15"  fill="currentColor">2</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@L3" title="Left hand: finger 3 (ring) (inserts @L3)" aria-label="Left hand: finger 3 (ring) (inserts @L3)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="15"  fill="currentColor">3</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@L4" title="Left hand: finger 4 (little) (inserts @L4)" aria-label="Left hand: finger 4 (little) (inserts @L4)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="15"  fill="currentColor">4</text><ellipse cx="16" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 16 20.5)" fill="currentColor"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>String numbers</summary>
+      <div class="ins-group" role="group" aria-label="String numbers">
+      <button type="button" class="ins-btn" data-ins="@s1" title="String number 1 (circled): play this note on the 1st string — high E (inserts @s1)" aria-label="String number 1 (circled): play this note on the 1st string — high E (inserts @s1)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">1</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@s2" title="String number 2 (circled): play this note on the 2nd string — B (inserts @s2)" aria-label="String number 2 (circled): play this note on the 2nd string — B (inserts @s2)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">2</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@s3" title="String number 3 (circled): play this note on the 3rd string — G (inserts @s3)" aria-label="String number 3 (circled): play this note on the 3rd string — G (inserts @s3)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">3</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@s4" title="String number 4 (circled): play this note on the 4th string — D (inserts @s4)" aria-label="String number 4 (circled): play this note on the 4th string — D (inserts @s4)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">4</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@s5" title="String number 5 (circled): play this note on the 5th string — A (inserts @s5)" aria-label="String number 5 (circled): play this note on the 5th string — A (inserts @s5)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">5</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@s6" title="String number 6 (circled): play this note on the 6th string — low E (inserts @s6)" aria-label="String number 6 (circled): play this note on the 6th string — low E (inserts @s6)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="13" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.4" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="normal" font-weight="700" font-size="12"  fill="currentColor">6</text></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Slurs, ties &amp; glissando</summary>
+      <div class="ins-group" role="group" aria-label="Slurs, ties and glissando">
+      <button type="button" class="ins-btn" data-ins="@h" title="Hammer-on slur (H): next note sounds without a new pluck (inserts @h)" aria-label="Hammer-on slur (H): next note sounds without a new pluck (inserts @h)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="8" cy="16" rx="3.4" ry="2.4" transform="rotate(-20 8 16)" fill="currentColor"/><ellipse cx="24" cy="12" rx="3.4" ry="2.4" transform="rotate(-20 24 12)" fill="currentColor"/><line x1="11.2" y1="16" x2="11.2" y2="8" stroke="currentColor" stroke-width="1.4"/><line x1="27.2" y1="12" x2="27.2" y2="4" stroke="currentColor" stroke-width="1.4"/><path d="M7 20.2 Q16 27 25 16.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><text x="17.6" y="7.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="9" fill="currentColor">H</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@p_slur" title="Pull-off slur (P): next lower note sounds by pulling off the finger (inserts @p_slur)" aria-label="Pull-off slur (P): next lower note sounds by pulling off the finger (inserts @p_slur)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="8" cy="12" rx="3.4" ry="2.4" transform="rotate(-20 8 12)" fill="currentColor"/><ellipse cx="24" cy="16" rx="3.4" ry="2.4" transform="rotate(-20 24 16)" fill="currentColor"/><line x1="11.2" y1="12" x2="11.2" y2="4" stroke="currentColor" stroke-width="1.4"/><line x1="27.2" y1="16" x2="27.2" y2="8" stroke="currentColor" stroke-width="1.4"/><path d="M7 16.2 Q16 27 25 20.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><text x="17.6" y="7.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="9" fill="currentColor">P</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@tie" title="Tie: joins this note to the next note of the same pitch — it is held, not plucked again; plays back as one long note (inserts @tie)" aria-label="Tie: joins this note to the next note of the same pitch — it is held, not plucked again; plays back as one long note (inserts @tie)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="8" cy="14" rx="3.4" ry="2.4" transform="rotate(-20 8 14)" fill="currentColor"/><ellipse cx="24" cy="14" rx="3.4" ry="2.4" transform="rotate(-20 24 14)" fill="currentColor"/><line x1="11.2" y1="14" x2="11.2" y2="5" stroke="currentColor" stroke-width="1.4"/><line x1="27.2" y1="14" x2="27.2" y2="5" stroke="currentColor" stroke-width="1.4"/><path d="M7 18.5 Q16 25.5 25 18.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@gliss" title="Glissando: slide the finger from this note to the next one, drawn as a straight line (inserts @gliss)" aria-label="Glissando: slide the finger from this note to the next one, drawn as a straight line (inserts @gliss)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="7" cy="20" rx="3.4" ry="2.4" transform="rotate(-20 7 20)" fill="currentColor"/><ellipse cx="25" cy="8" rx="3.4" ry="2.4" transform="rotate(-20 25 8)" fill="currentColor"/><line x1="10.2" y1="20" x2="10.2" y2="10" stroke="currentColor" stroke-width="1.4"/><line x1="28.2" y1="8" x2="28.2" y2="1" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="18" x2="20" y2="11" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Ornaments</summary>
+      <div class="ins-group" role="group" aria-label="Ornaments">
+      <button type="button" class="ins-btn" data-ins="@vib" title="Vibrato — wavy line: shake the left-hand finger to make the note sing (inserts @vib)" aria-label="Vibrato — wavy line: shake the left-hand finger to make the note sing (inserts @vib)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M3 6 q2.2 -5 4.4 0 t4.4 0 t4.4 0 t4.4 0 t4.4 0 t4.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="15" cy="20.5" rx="3.4" ry="2.4" transform="rotate(-20 15 20.5)" fill="currentColor"/><line x1="18.2" y1="20.5" x2="18.2" y2="11" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@tr" title="Trill (tr): alternate rapidly with the note above (inserts @tr)" aria-label="Trill (tr): alternate rapidly with the note above (inserts @tr)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="8" y="12" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="13"  fill="currentColor">tr</text><path d="M15 8 q1.8 -4 3.6 0 t3.6 0 t3.6 0 t3.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="16" cy="21" rx="3.4" ry="2.4" transform="rotate(-20 16 21)" fill="currentColor"/><line x1="19.2" y1="21" x2="19.2" y2="14" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@mord" title="Mordent — zigzag: quick turn to the note above and back (inserts @mord)" aria-label="Mordent — zigzag: quick turn to the note above and back (inserts @mord)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M7 9 L10 2.5 L13 9 L16 2.5 L19 9 L22 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="14" cy="20" rx="3.4" ry="2.4" transform="rotate(-20 14 20)" fill="currentColor"/><line x1="17.2" y1="20" x2="17.2" y2="11" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@arp" title="Arpeggiato (rolled chord) — wavy line before a chord: play the notes from bottom to top, one after another; plays back rolled (inserts @arp)" aria-label="Arpeggiato (rolled chord) — wavy line before a chord: play the notes from bottom to top, one after another; plays back rolled (inserts @arp)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M10 23 q-3 -1.5 0 -3 q3 -1.5 0 -3 q-3 -1.5 0 -3 q3 -1.5 0 -3 q-3 -1.5 0 -3 q3 -1.5 0 -3 " fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="21" cy="6" rx="3.4" ry="2.4" transform="rotate(-20 21 6)" fill="currentColor"/><ellipse cx="21" cy="12" rx="3.4" ry="2.4" transform="rotate(-20 21 12)" fill="currentColor"/><ellipse cx="21" cy="18" rx="3.4" ry="2.4" transform="rotate(-20 21 18)" fill="currentColor"/><line x1="24.2" y1="18" x2="24.2" y2="2" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@trem" title="Tremolo: rapid repetition of the note, three slashes on the stem (inserts @trem)" aria-label="Tremolo: rapid repetition of the note, three slashes on the stem (inserts @trem)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="14" cy="20" rx="3.4" ry="2.4" transform="rotate(-20 14 20)" fill="currentColor"/><line x1="17.2" y1="20" x2="17.2" y2="4" stroke="currentColor" stroke-width="1.4"/><line x1="13" y1="11.0" x2="22" y2="7.4" stroke="currentColor" stroke-width="1.8"/><line x1="13" y1="14.4" x2="22" y2="10.8" stroke="currentColor" stroke-width="1.8"/><line x1="13" y1="17.8" x2="22" y2="14.2" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@rasg" title="Rasgueado: fast strum with the back of the fingernails (inserts @rasg)" aria-label="Rasgueado: fast strum with the back of the fingernails (inserts @rasg)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="16" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="600" font-size="11"  fill="currentColor">rasg.</text></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Harmonics</summary>
+      <div class="ins-group" role="group" aria-label="Harmonics">
+      <button type="button" class="ins-btn" data-ins="@nh" title="Natural harmonic — diamond notehead: touch the string lightly over the fret (inserts @nh)" aria-label="Natural harmonic — diamond notehead: touch the string lightly over the fret (inserts @nh)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M11 8.5 L15.6 14 L11 19.5 L6.4 14 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><line x1="15.6" y1="14" x2="15.6" y2="3" stroke="currentColor" stroke-width="1.4"/><text x="23.5" y="22.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-size="8" fill="currentColor">harm.</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@ah" title="Artificial harmonic (A.H.): fretted note with the right-hand index touching an octave above (inserts @ah)" aria-label="Artificial harmonic (A.H.): fretted note with the right-hand index touching an octave above (inserts @ah)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="10" cy="21" rx="3.4" ry="2.4" transform="rotate(-20 10 21)" fill="currentColor"/><path d="M10 6 L13.6 10.5 L10 15 L6.4 10.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="13.2" y1="21" x2="13.2" y2="3" stroke="currentColor" stroke-width="1.4"/><text x="23" y="16" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="8" fill="currentColor">A.H.</text></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Articulation</summary>
+      <div class="ins-group" role="group" aria-label="Articulation">
+      <button type="button" class="ins-btn" data-ins="@acc" title="Accent (>): play the note stronger (inserts @acc)" aria-label="Accent (>): play the note stronger (inserts @acc)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M10 2.2 L22 5 L10 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="15" rx="3.4" ry="2.4" transform="rotate(-20 16 15)" fill="currentColor"/><line x1="12.8" y1="15" x2="12.8" y2="25" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@stacc" title="Staccato (dot): short, detached note (inserts @stacc)" aria-label="Staccato (dot): short, detached note (inserts @stacc)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><circle cx="16" cy="5" r="1.7" fill="currentColor"/><ellipse cx="16" cy="15" rx="3.4" ry="2.4" transform="rotate(-20 16 15)" fill="currentColor"/><line x1="12.8" y1="15" x2="12.8" y2="25" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@ten" title="Tenuto (—): hold the note for its full value, slightly stressed (inserts @ten)" aria-label="Tenuto (—): hold the note for its full value, slightly stressed (inserts @ten)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><line x1="10" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="16" cy="15" rx="3.4" ry="2.4" transform="rotate(-20 16 15)" fill="currentColor"/><line x1="12.8" y1="15" x2="12.8" y2="25" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@marc" title="Marcato (^): strongly accented and detached (inserts @marc)" aria-label="Marcato (^): strongly accented and detached (inserts @marc)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M10.5 8 L16 1.5 L21.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="15" rx="3.4" ry="2.4" transform="rotate(-20 16 15)" fill="currentColor"/><line x1="12.8" y1="15" x2="12.8" y2="25" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@ferm" title="Fermata: hold the note longer than written (inserts @ferm)" aria-label="Fermata: hold the note longer than written (inserts @ferm)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M8 8.5 Q8 1.2 16 1.2 Q24 1.2 24 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="6" r="1.5" fill="currentColor"/><ellipse cx="16" cy="15" rx="3.4" ry="2.4" transform="rotate(-20 16 15)" fill="currentColor"/><line x1="12.8" y1="15" x2="12.8" y2="25" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Barré</summary>
+      <div class="ins-group" role="group" aria-label="Barré">
+      <button type="button" class="ins-btn" id="barFull" data-ins="@CII" title="Full barré (C = cejilla) at fret II — pick the fret with the selector (inserts @CII)" aria-label="Full barré (C = cejilla) at fret II — pick the fret with the selector (inserts @CII)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="14" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="12" fill="currentColor">C<tspan class="bar-roman">II</tspan></text><path d="M3 19 H28 V24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.2"/></svg></button>
+      <select class="ins-sel" id="barreFret" aria-label="Barré fret position" title="Barré fret position (Roman numeral) — applies to full and half barré" disabled><option value="I">I</option><option value="II" selected>II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option><option value="VII">VII</option><option value="VIII">VIII</option><option value="IX">IX</option><option value="X">X</option><option value="XI">XI</option><option value="XII">XII</option></select>
+      <button type="button" class="ins-btn" id="barHalf" data-ins="@hCII" title="Half barré (½C) at fret II — covers only some strings (inserts @hCII)" aria-label="Half barré (½C) at fret II — covers only some strings (inserts @hCII)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="14" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-weight="700" font-size="11" fill="currentColor">½C<tspan class="bar-roman2">II</tspan></text><path d="M3 19 H28 V24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.2"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Dynamics &amp; hairpins</summary>
+      <div class="ins-group" role="group" aria-label="Dynamics and hairpins">
+      <button type="button" class="ins-btn" data-ins="@pp" title="Pianissimo (pp): very soft (inserts @pp)" aria-label="Pianissimo (pp): very soft (inserts @pp)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="-.5" fill="currentColor">pp</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@p_dyn" title="Piano (p): soft (inserts @p_dyn)" aria-label="Piano (p): soft (inserts @p_dyn)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="18" letter-spacing="-.5" fill="currentColor">p</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@mp" title="Mezzo-piano (mp): moderately soft (inserts @mp)" aria-label="Mezzo-piano (mp): moderately soft (inserts @mp)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="-.5" fill="currentColor">mp</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@mf" title="Mezzo-forte (mf): moderately loud (inserts @mf)" aria-label="Mezzo-forte (mf): moderately loud (inserts @mf)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="-.5" fill="currentColor">mf</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@f" title="Forte (f): loud (inserts @f)" aria-label="Forte (f): loud (inserts @f)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="18" letter-spacing="-.5" fill="currentColor">f</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@ff" title="Fortissimo (ff): very loud (inserts @ff)" aria-label="Fortissimo (ff): very loud (inserts @ff)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="16" letter-spacing="-.5" fill="currentColor">ff</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@sfz" title="Sforzando (sfz): sudden strong accent on this note (inserts @sfz)" aria-label="Sforzando (sfz): sudden strong accent on this note (inserts @sfz)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><text x="16" y="18.5" text-anchor="middle" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="13" letter-spacing="-.5" fill="currentColor">sfz</text></svg></button>
+      <button type="button" class="ins-btn" data-ins="@cresc" title="Crescendo hairpin: gradually louder, until @hend or the next dynamic mark (inserts @cresc)" aria-label="Crescendo hairpin: gradually louder, until @hend or the next dynamic mark (inserts @cresc)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M3 13 L29 6 M3 13 L29 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@dim" title="Diminuendo hairpin: gradually softer, until @hend or the next dynamic mark (inserts @dim)" aria-label="Diminuendo hairpin: gradually softer, until @hend or the next dynamic mark (inserts @dim)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M3 6 L29 13 M3 20 L29 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button type="button" class="ins-btn" data-ins="@hend" title="End of hairpin: closes the open crescendo/diminuendo at this note (inserts @hend)" aria-label="End of hairpin: closes the open crescendo/diminuendo at this note (inserts @hend)"><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M3 13 H21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M26 6 V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Expression</summary>
+      <div class="ins-group" role="group" aria-label="Expression">
+        <button type="button" class="ins-btn txt" data-ins="@rit" title="Ritardando: gradually slow down — playback slows too (inserts @rit)" aria-label="Ritardando: gradually slow down — playback slows too" disabled>rit.</button>
+        <button type="button" class="ins-btn txt" data-ins="@accel" title="Accelerando: gradually speed up — playback speeds up too (inserts @accel)" aria-label="Accelerando: gradually speed up — playback speeds up too" disabled>accel.</button>
+        <button type="button" class="ins-btn txt" data-ins="@atempo" title="Return to the original tempo (inserts @atempo)" aria-label="Return to the original tempo" disabled>a tempo</button>
+        <button type="button" class="ins-btn txt" data-ins="@dolce" title="Dolce: sweetly (inserts @dolce)" aria-label="Dolce: sweetly" disabled>dolce</button>
+        <button type="button" class="ins-btn txt" data-ins="@espr" title="Espressivo: with expression (inserts @espr)" aria-label="Espressivo: with expression" disabled>espress.</button>
+        <button type="button" class="ins-btn txt" data-ins="@cant" title="Cantabile: in a singing style (inserts @cant)" aria-label="Cantabile: in a singing style" disabled>cantabile</button>
+        <button type="button" class="ins-btn txt" data-ins="@legato" title="Legato: smoothly connected (inserts @legato)" aria-label="Legato: smoothly connected" disabled>legato</button>
+        <button type="button" class="ins-btn txt" data-ins="@sulpont" title="Sul ponticello: play near the bridge for a glassy sound (inserts @sulpont)" aria-label="Sul ponticello: play near the bridge for a glassy sound" disabled>sul pont.</button>
+        <button type="button" class="ins-btn txt" data-ins="@sultasto" title="Sul tasto: play over the fingerboard for a soft, flute-like sound (inserts @sultasto)" aria-label="Sul tasto: play over the fingerboard for a soft, flute-like sound" disabled>sul tasto</button>
+        <button type="button" class="ins-btn txt" data-ins="@ord" title="Ordinario: back to the normal playing position (inserts @ord)" aria-label="Ordinario: back to the normal playing position" disabled>ord.</button>
+        <button type="button" class="ins-btn txt" data-ins="@simile" title="Simile: continue in the same manner (inserts @simile)" aria-label="Simile: continue in the same manner" disabled>simile</button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Effects</summary>
+      <div class="ins-group" role="group" aria-label="Effects">
+        <button type="button" class="ins-btn txt" data-ins="@golpe" title="Golpe: tap the top of the guitar with the nail of the ring finger — plays as a percussive knock (inserts @golpe)" aria-label="Golpe: tap the top of the guitar with the nail of the ring finger — plays as a percussive knock" disabled>golpe</button>
+        <button type="button" class="ins-btn txt" data-ins="@tamb" title="Tambora: strike the strings near the bridge with the side of the thumb — plays as a percussive hit (inserts @tamb)" aria-label="Tambora: strike the strings near the bridge with the side of the thumb — plays as a percussive hit" disabled>tambora</button>
+        <button type="button" class="ins-btn txt" data-ins="@pizz" title="Pizzicato: palm-muted, short and dry — plays damped (inserts @pizz)" aria-label="Pizzicato: palm-muted, short and dry — plays damped" disabled>pizz.</button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Navigation</summary>
+      <div class="ins-group" role="group" aria-label="Navigation">
+        <button type="button" class="ins-btn txt" data-ins="@segno" title="Segno sign: the D.S. jump returns here (inserts @segno)" aria-label="Segno sign: the D.S. jump returns here" disabled>§ Segno</button>
+        <button type="button" class="ins-btn txt" data-ins="@coda" title="Coda sign: the coda section starts here (inserts @coda)" aria-label="Coda sign: the coda section starts here" disabled>⊕ Coda</button>
+        <button type="button" class="ins-btn txt" data-ins="@tocoda" title="To Coda: after a D.S./D.C., jump to the coda here (inserts @tocoda)" aria-label="To Coda: after a D.S./D.C., jump to the coda here" disabled>To ⊕</button>
+        <button type="button" class="ins-btn txt" data-ins="@DC" title="Da capo: go back to the beginning (inserts @DC)" aria-label="Da capo: go back to the beginning" disabled>D.C.</button>
+        <button type="button" class="ins-btn txt" data-ins="@DS" title="Dal segno: go back to the segno (inserts @DS)" aria-label="Dal segno: go back to the segno" disabled>D.S.</button>
+        <button type="button" class="ins-btn txt" data-ins="@fine" title="Fine: the end, after a D.C./D.S. jump (inserts @fine)" aria-label="Fine: the end, after a D.C./D.S. jump" disabled>Fine</button>
+        <button type="button" class="ins-btn txt" data-ins="@dcfine" title="Da capo al fine: go back to the beginning and stop at Fine (inserts @dcfine)" aria-label="Da capo al fine: go back to the beginning and stop at Fine" disabled>D.C. al Fine</button>
+        <button type="button" class="ins-btn txt" data-ins="@dscoda" title="Dal segno al coda: go back to the segno, then jump to the coda (inserts @dscoda)" aria-label="Dal segno al coda: go back to the segno, then jump to the coda" disabled>D.S. al Coda</button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Barlines</summary>
+      <div class="ins-group" role="group" aria-label="Barline styles">
+        <button type="button" class="ins-btn txt" data-ins="@barthin" title="Single closing barline" disabled>Single |</button>
+        <button type="button" class="ins-btn txt" data-ins="@bardouble" title="Double closing barline" disabled>Double ||</button>
+        <button type="button" class="ins-btn txt" data-ins="@barfinal" title="Final closing barline" disabled>Final |▌</button>
+        <button type="button" class="ins-btn txt" data-ins="@bardashed" title="Dashed closing barline" disabled>Dashed ┆</button>
+      </div>
+      <span class="note">Place the cursor after a note in the measure to mark its ending.</span>
+    </details>
+    <details class="tool-sec" open><summary>Repeats &amp; endings</summary>
+      <div class="ins-group" role="group" aria-label="Repeats and endings">
+        <button type="button" class="ins-btn" data-ins="@rs" title="Repeat start |: — put on the first note of the first repeated measure; playback repeats (inserts @rs)" aria-label="Repeat start |: — put on the first note of the first repeated measure; playback repeats" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><line x1="7" y1="3" x2="7" y2="23" stroke="currentColor" stroke-width="4.5"/><line x1="12.5" y1="3" x2="12.5" y2="23" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="10" r="2.2" fill="currentColor"/><circle cx="18" cy="16" r="2.2" fill="currentColor"/></svg></button>
+        <button type="button" class="ins-btn" data-ins="@re" title="Repeat end :| — put on any note of the last repeated measure; playback jumps back (inserts @re)" aria-label="Repeat end :| — put on any note of the last repeated measure; playback jumps back" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><line x1="25" y1="3" x2="25" y2="23" stroke="currentColor" stroke-width="4.5"/><line x1="19.5" y1="3" x2="19.5" y2="23" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="10" r="2.2" fill="currentColor"/><circle cx="14" cy="16" r="2.2" fill="currentColor"/></svg></button>
+        <button type="button" class="ins-btn" data-ins="@v1" title="First ending bracket (1.) — put on the first note of the first-time measure; skipped on the repeat (inserts @v1)" aria-label="First ending bracket (1.) — put on the first note of the first-time measure; skipped on the repeat" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M5 22 V6 H28" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="9" y="19" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="12" fill="currentColor">1.</text></svg></button>
+        <button type="button" class="ins-btn" data-ins="@v2" title="Second ending bracket (2.) — put on the first note of the second-time measure (inserts @v2)" aria-label="Second ending bracket (2.) — put on the first note of the second-time measure" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><path d="M5 22 V6 H28" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="9" y="19" font-family="Georgia,'Times New Roman',Times,serif" font-style="italic" font-weight="700" font-size="12" fill="currentColor">2.</text></svg></button>
+      </div>
+    </details>
+    <details class="tool-sec" open><summary>Voices &amp; grace notes</summary>
+      <div class="ins-group" role="group" aria-label="Voices and grace notes">
+        <button type="button" class="ins-btn" id="addV2" title="Add a second voice (bass or melody line, stems down) under a v2: marker — both voices play together" aria-label="Add second voice" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="9" cy="9" rx="3.4" ry="2.4" transform="rotate(-20 9 9)" fill="currentColor"/><line x1="12.2" y1="9" x2="12.2" y2="-0" stroke="currentColor" stroke-width="1.4"/><ellipse cx="21" cy="18" rx="3.4" ry="2.4" transform="rotate(-20 21 18)" fill="currentColor"/><line x1="17.8" y1="18" x2="17.8" y2="26" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <button type="button" class="ins-btn" id="graceBtn" title="Grace note (acciaccatura): asks for string.fret and writes @gr…; played just before the note at the cursor" aria-label="Grace note" disabled><svg viewBox="0 0 32 26" width="28" height="22" aria-hidden="true"><ellipse cx="8" cy="19" rx="2.8" ry="2" transform="rotate(-20 8 19)" fill="currentColor"/><line x1="10.6" y1="19" x2="10.6" y2="10" stroke="currentColor" stroke-width="1.2"/><path d="M10.6 10 q4 1 3 5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="7" y1="14.5" x2="15" y2="9.5" stroke="currentColor" stroke-width="1.1"/><ellipse cx="24" cy="19" rx="3.4" ry="2.4" transform="rotate(-20 24 19)" fill="currentColor"/><line x1="27.2" y1="19" x2="27.2" y2="5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+    </details>
+  </div>
+  <div class="pane-bar"><label class="pane-toggle" title="Show or hide the staff and TAB preview"><input type="checkbox" id="edFullStaff" checked> Show preview</label></div>
+  <div id="edStaffWrap" class="editor-staff-wrap">
+    <div class="preview-head">
+      <span class="note">Edited song preview — orange glow: TAB fret selected · blue glow: 8va bassa staff note selected</span>
+      <div class="preview-modes" role="group" aria-label="Preview view mode">
+        <button type="button" data-preview-mode="staff">Staff</button>
+        <button type="button" data-preview-mode="tab">TAB</button>
+        <button type="button" data-preview-mode="both" class="active">Both</button>
+      </div>
+    </div>
+    <div class="paper-tools">
+      <span class="note">A4 · Portrait</span>
+      <span id="duetPreviewInfo" class="note" hidden>Student score · teacher part plays in accompaniment</span>
+      <button type="button" id="prevPaperPage">‹ Previous</button>
+      <span id="paperPageLabel" aria-live="polite"></span>
+      <button type="button" id="nextPaperPage">Next ›</button>
+      <label class="zoom-control">Zoom <select id="paperZoom" aria-label="Score preview zoom">
+        <option value="100">Fit width</option><option value="125">125%</option>
+        <option value="150">150%</option><option value="175">175%</option><option value="200">200%</option>
+      </select></label>
+      <button type="button" id="printScoreBtn" title="Print or choose Save as PDF in the print dialog">Print / PDF</button>
+      <span class="note">Drag the lower edge to resize up to one page.</span>
+    </div>
+    <details class="layout-options">
+      <summary>Page layout and project tools</summary>
+      <div class="controls">
+        <label>Side margins (mm) <input id="layoutMargin" type="number" min="5" max="35" value="8"></label>
+        <label>Top margin (mm) <input id="layoutTop" type="number" min="12" max="45" value="18"></label>
+        <label>Bottom margin (mm) <input id="layoutBottom" type="number" min="5" max="35" value="8"></label>
+        <label>System gap (mm) <input id="layoutGap" type="number" min="0" max="25" value="0"></label>
+        <label><input id="layoutJustify" type="checkbox"> Justify final system</label>
+        <label>New systems before measures <input id="layoutBreaks" placeholder="5, 12"></label>
+        <label>New pages before measures <input id="layoutPages" placeholder="17, 33"></label>
+        <label>Composer <input id="layoutComposer" placeholder="Composer name"></label>
+        <label><input id="layoutTitlePage" type="checkbox"> Include title page</label>
+        <label><input id="layoutRunning" type="checkbox"> Running headers</label>
+        <label><input id="layoutFacing" type="checkbox"> Facing pages</label>
+        <label>Outer margin (mm) <input id="layoutOuter" type="number" min="5" max="35" value="8"></label>
+        <label>Copyright <input id="layoutCopyright" placeholder="Copyright notice"></label>
+      </div>
+      <div class="controls">
+        <button type="button" id="layoutReset">Reset layout</button>
+        <button type="button" id="projectSave">Save project</button>
+        <button type="button" id="projectOpen">Open project</button>
+        <button type="button" id="xmlExport">Export MusicXML</button>
+        <button type="button" id="xmlImport">Import MusicXML</button>
+        <button type="button" id="svgExport">Export SVG page</button>
+        <button type="button" id="scorePreflight">Check score</button>
+        <button type="button" id="styleSave">Save layout template</button>
+        <button type="button" id="styleOpen">Open layout template</button>
+        <button type="button" id="recoverDraft">Recover draft</button>
+        <input id="projectFile" type="file" accept=".json,.guitarproj" hidden>
+        <input id="xmlFile" type="file" accept=".xml,.musicxml" hidden>
+        <input id="styleFile" type="file" accept=".json,.guitarstyle" hidden>
+      </div>
+      <div class="controls">
+        <button type="button" id="undoEdit">Undo</button>
+        <button type="button" id="redoEdit">Redo</button>
+        <label>Transpose (semitones) <input id="transposeAmount" type="number" min="-24" max="24" value="0"></label>
+        <button type="button" id="transposeEdit">Transpose selection</button>
+        <span class="note">Text editing also supports Ctrl+Z and Ctrl+Y.</span>
+      </div>
+      <div class="controls">
+        <label>Staff note X offset <input id="placementX" type="number" min="-30" max="30" value="0"></label>
+        <label>Mark Y offset <input id="placementY" type="number" min="-30" max="30" value="0"></label>
+        <button type="button" id="applyPlacement">Apply to selected note</button>
+        <button type="button" id="resetPlacement">Reset note placement</button>
+      </div>
+      <p id="projectStatus" class="note" role="status"></p>
+    </details>
+    <div id="paperViewport" class="paper-viewport">
+      <svg id="editorStaff" aria-label="Edited notes 8va bassa staff and tablature preview"></svg>
+    </div>
+  </div>
+  <div class="pane-bar"><label class="pane-toggle" title="Show or hide the text script"><input type="checkbox" id="showEditorText" checked> Show text editor</label></div>
+  <div class="editor-box" id="edBox">
+    <textarea id="ed" spellcheck="false" readonly></textarea>
+  </div>
+  <section class="score-diagnostics" aria-label="Score diagnostics">
+    <div id="diagnosticSummary" role="status" aria-live="polite"></div>
+    <ol id="diagnosticList"></ol>
+  </section>
+  <div class="controls" style="margin-top:8px">
+    <button class="main" id="apply">Apply</button>
+    <button id="save">Save to my songs</button>
+    <button id="dl">Download .txt</button>
+    <button id="open">Open file…</button>
+    <button id="del">Delete saved song</button>
+    <input type="file" id="file" accept=".txt,text/plain" hidden>
+  </div>
+  <div id="err" class="note" style="color:#c0392b;margin-top:6px"></div>
+  <div class="legend-grid">
+    <div><b>Measures:</b> <code>[1] 6.0 5.0 4.0 |</code> (TAB only), <code>[1] E2 A2 D3 |</code> (staff only), <code>[1] 6.0=E2:1.5 5.0=A2 4.0=D3 |</code> (combined).</div>
+    <div><b>Meter changes:</b> place the cursor in a measure and select a time signature. It applies from that measure until the next change. In text, write <code>[5] {3/4} E2:3 |</code>. The initial signature uses <code>time: 4/4</code>. Adjust note and rest lengths to fit the new meter.</div>
+    <div><b>Preview tools:</b> select a note in the preview to insert or toggle its markings. Tempo words apply from the selected note onward. Duration changes may require adjusting the rest of the measure.</div>
+    <div><b>Chords:</b> <code>(6.0,3.0,2.1):2</code> or <code>(E2,G3,C4):2</code>. <b>Rests:</b> <code>r:1</code>, <code>r:1.5</code>.</div>
+    <div><b>Fingering &amp; strings:</b> <code>@p @i @m @a</code> (RH), <code>@L1 @L2 @L3 @L4</code> (LH), <code>@s1 … @s6</code> (circled string number).</div>
+    <div><b>Barré:</b> <code>@CII</code>, <code>@CV</code>, <code>@CVII</code> … any Roman fret; <code>@hCIII</code> = half barré.</div>
+    <div><b>Slurs &amp; connections:</b> <code>@h</code> hammer-on, <code>@p_slur</code> pull-off, <code>@tie</code> tie (held, not re-plucked), <code>@gliss</code> glissando to the next note.</div>
+    <div><b>Ornaments &amp; effects:</b> <code>@vib</code>, <code>@tr</code>, <code>@mord</code>, <code>@arp</code> (rolled chord), <code>@trem</code>, <code>@rasg</code>, <code>@golpe</code>, <code>@tamb</code>, <code>@pizz</code>; harmonics <code>@nh</code> / <code>@ah</code>.</div>
+    <div><b>Articulation:</b> <code>@acc</code>, <code>@stacc</code>, <code>@ten</code>, <code>@marc</code>, <code>@ferm</code> (fermata).</div>
+    <div><b>Dynamics:</b> <code>@ppp @pp @p_dyn @mp @mf @f @ff @fff @sfz @fp</code> (they change the playback volume); hairpins <code>@cresc</code> / <code>@dim</code> … <code>@hend</code>.</div>
+    <div><b>Expression &amp; navigation:</b> <code>@rit @accel @atempo @dolce @espr @cant @legato @sulpont @sultasto @ord @simile</code>, <code>@segno @coda @tocoda @DC @DS @fine @dcfine @dscoda</code> — rit./accel. slow down or speed up playback, the jumps are played.</div>
+    <div><b>Repeats &amp; endings:</b> <code>@rs</code> (repeat start, on the first note of a measure), <code>@re</code> (repeat end, on any note of the last repeated measure), <code>@v1</code> / <code>@v2</code> (1st / 2nd ending, on the first note of that measure).</div>
+    <div><b>Header lines:</b> <code>tempo: 84</code> or <code>tempo: Andante</code> (12–360 BPM, same effect), <code>key: G</code> / <code>key: Bb</code> / <code>key: Em</code>, <code>tuning: dropD</code> (<code>standard dropD doubleDropD dadgad lute halfDown wholeDown openD openG openE</code>).</div>
+    <div><b>Durations:</b> decimals or fractions — <code>:0.25</code>, <code>:1/3</code> (eighth triplet), <code>:2/3</code>, <code>:1/6</code>, <code>:0.75</code>; triplets get a bracket automatically. <b>Grace note:</b> <code>@gr2_1</code> (string 2, fret 1) before the note it is attached to.</div>
+      <div><b>Second voice:</b> after the first voice add a line <code>v2:</code> followed by its own measures <code>[1] 6.0:4 |</code>. Both voices play together. Add <code>voices: polyphonic</code> to the header to display both lines on the staff.</div>
+      <div><b>Beams:</b> use <code>@bb</code>, <code>@bc</code> and <code>@be</code> for the beginning, continuation and end of a beam. Use <code>@up</code> or <code>@down</code> to set stem direction.</div>
+  </div>
+</details>
+</main>
+
+<script src="js/audio-samples.js"></script>
+<script src="js/glyph-paths.js"></script>
+<script src="js/score-diagnostics.js"></script>
+<script src="js/score-model.js"></script>
+<script src="js/musicxml.js"></script>
+<script src="js/library-loader.js"></script>
+
+</body>
+</html>

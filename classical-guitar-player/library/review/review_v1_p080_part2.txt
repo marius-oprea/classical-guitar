@@ -1,0 +1,63 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Time signature assumed 4/4; Measure 1 has 3.667 beats; Measure 3 has 5 beats; Measure 5 has 8 beats; Measure 13 has 12 beats; Measure 18 has 6 beats; Measure 19 has 11 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 80; OCR 081.mvt2.xml
+title: [Scan draft] Vol. 1 p. 80 - Andante and Etude (recognition segment 2)
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] D4:2@up r:2 |
+[2] D4@up G3@up G3@up G3@up |
+[3] r:3 E4@up@tie |
+[4] E4@up r:3 |
+[5] D4@up G3@up G3@up G3@up |
+[6] B3:2@up C4:2@up |
+[7] D4:2@up E4:2@up |
+[8] B3@up B3@up C4@up A3@up |
+[9] G3@up G3@up G3@up G3@up |
+[10] G4:2@up E4:2@up |
+[11] F4:2@up D4:2@up |
+[12] E4:2@up C4:2@up |
+[13] B3@up@ten G3@up G3@up G3@up |
+[14] G4:2@up E4:2@up@stacc |
+[15] F4:2@up D4:2@up |
+[16] E4:2@up C4:2@up |
+[17] B3:4 |
+[18] C4@up G3@up@ten C4@up E4@up |
+[19] G4@up E4@up C4@up G3@up |
+[20] G3@up F4@up D4@up C4@up |
+[21] B3@up@ten D4@up@ten A3@up B3@up |
+[22] G2@up r:3 |
+[23] r:4 |
+[24] C2:4 |
+[25] E2@up A2@up C3@up B2@up |
+[26] G2@up A2@up D2@up r |
+[27] G2:3@up r |
+v2:
+[1] B2@down G3:2/3@down C3:2/3@down G3:2/3@down r |
+[2] B2:4 |
+[3] D4:2@up G3@down C3@down |
+[4] G3@down@ten r:3 |
+[5] B2:4 |
+[6] G2@down G3@down A2@down G3@down |
+[7] B2@down G3@down@ten C3@down G3@down@ten |
+[8] D3:2@down D3:2@down |
+[9] G2:4 |
+[10] E3@down G3@down C3@down G3@down |
+[11] D3@down G3@down B2@down G3@down |
+[12] C3@down G3@down E3@down G3@down |
+[13] D3:4 |
+[14] E3@down G3@down C3@down G3@down |
+[15] D3@down G3@down B2@down G3@down@ten |
+[16] C3@down G3@down A2@down G3@down@ten |
+[17] F3@down G3@down F3@down D3@down |
+[18] C3:4 |
+[19] E3:3@down E3@down |
+[20] r:4 |
+[21] G3:2@down F3:2@down |
+[22] B1:4 |
+[23] D2@up G2@up r:2 |
+[24] r:4 |
+[25] r:3 D2@down@tie |
+[26] D2@down F1:2@down r |
+[27] G1@down (B1,D2)@down G1@down r |

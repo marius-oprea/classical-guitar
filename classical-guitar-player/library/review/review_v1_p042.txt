@@ -1,0 +1,65 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 1 has 12 beats; Measure 18 has 4.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 42; OCR 043.xml
+title: [Scan draft] Vol. 1 p. 42 - March and Study 20
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] D3:4 |
+[2] E3:4 |
+[3] F3:4 |
+[4] D3@up E3@up F3@up@stacc G3@up |
+[5] A3@up F3@up A3:2@up |
+[6] G3@up E3@up G3:2@up |
+[7] A3@up F3@up A3:2@up |
+[8] D3@up E3@up F3@up G3@up |
+[9] A3@up F3@up A3@up G3@up |
+[10] A3@up G3@up F3@up E3@up |
+[11] D3:2@up D3:2@up |
+[12] E3:1/2@up@bb C4:1/2@up@bc@stacc F3:1/2@up@bc C4:1/2@up@be@stacc G3:1/2@up@bb C4:1/2@up@bc E3:1/2@up@bc C4:1/2@up@be |
+[13] F3:1/2@up@bb C4:1/2@up@bc A3:1/2@up@bc C4:1/2@up@be G3:1/2@up@bb C4:1/2@up@bc E3:1/2@up@bc C4:1/2@up@be |
+[14] G3:1/2@up@bb C4:1/2@up@bc E3:1/2@up@bc C4:1/2@up@be F3:1/2@up@bb C4:1/2@up@bc A3:1/2@up@bc C4:1/2@up@be |
+[15] G3:1/2@up@bb C4:1/2@up@bc@slur E3:1/2@up@bc C4:1/2@up@be D3@up G3@up |
+[16] E3:1/2@up@bb C4:1/2@up@bc F3:1/2@up@be C4@up r:3/2 |
+[17] F3:1/2@up@bb C4:1/2@up@bc A3:1/2@up@bc C4:1/2@up@be G3@up C4@up |
+[18] r E3@up F3:1/2@up@bb C4:1/2@up@bc A3:1/2@up@bc C4:1/2@up@be |
+[19] G3:1/2@up@bb C4:1/2@up@bc@slur G3:1/2@up@bc B3:1/2@up@be C4:2@up@stacc |
+[20] D3@up B3@up B3:1/2@up B3@up B3:1/2@up@tie |
+[21] B3:1/2@up r:7/2 |
+[22] A3:1/2@up@bb B3:1/2@up@bc G3:1/2@up@bc B3:1/2@up@be F3@up B3@up |
+[23] G3:1/2@up@bb B3:1/2@up@bc F3:1/2@up@bc B3:1/2@up@be E3:1/2@up@bb B3:1/2@up@bc D3:1/2@up@bc B3:1/2@up@be |
+[24] F3:1/2@up@bb B3:1/2@up@bc D3:1/2@up@bc B3:1/2@up@be G3:2@up |
+[25] E3:1/2@up@bb C4:1/2@up@bc F3:1/2@up@bc C4:1/2@up@be G3:1/2@up@bb C4:1/2@up@bc E3:1/2@up@bc C4:1/2@up@be |
+[26] F3:1/2@up@bb C4:1/2@up@bc A3:1/2@up@bc C4:1/2@up@be G3:1/2@up@bb C4:1/2@up@bc E3:1/2@up@bc C4:1/2@up@be |
+[27] G3@up C4@up C4@up C4@up |
+[28] F3:1/2@up@bb D4:1/2@up@bc G3:1/2@up@bc B3:1/2@up@be C4:2@up |
+v2:
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r:4 |
+[8] r:4 |
+[9] r:4 |
+[10] r:4 |
+[11] r:4 |
+[12] E3@down F3@down G3@down E3@down |
+[13] F3@down A3@down G3@down E3@down |
+[14] G3@down E3@down F3@down A3@down |
+[15] G3@down E3@down D3@down G3@down |
+[16] E3@down F3@down G3@down E3@down |
+[17] F3@down A3@down@ten G3@down E3@down |
+[18] G3@down E3@down F3@down A3@down |
+[19] G3@down G3@down E3:2@down |
+[20] D3@down E3@down F3@down G3@down |
+[21] r:4 |
+[22] A3@down@slur G3@down F3@down E3@down |
+[23] G3@down F3@down E3@down D3@down |
+[24] F3@down@stacc D3@down G3:2@down |
+[25] E3@down F3@down G3@down E3@down |
+[26] F3@down A3@down G3@down E3@down |
+[27] G3@down E3@down F3@down@stacc A3@down |
+[28] r G3@down E3:2@down |

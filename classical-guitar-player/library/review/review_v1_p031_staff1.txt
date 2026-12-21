@@ -1,0 +1,32 @@
+# Recognition issues: Measure 7 has 1 beats; Measure 8 has 2 beats; Measure 11 has 3 beats; Measure 14 has 3 beats; Measure 15 has 3 beats; Measure 19 has 3 beats; Measure 22 has 3 beats; Measure 23 has 3 beats; Measure 24 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 31; OCR 032.xml
+title: [Scan draft] Vol. 1 p. 31 - Air, Study 15 and Duet Six (recognition staff 1)
+time: 4/4
+tempo: 76
+
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r r:3 |
+[8] r:2 r:2 |
+[9] r:4 |
+[10] r:4 |
+[11] r:3 r |
+[12] r:4 |
+[13] r:4 |
+[14] r:3 r |
+[15] r:3 r |
+[16] r:4 |
+[17] r:4 |
+[18] r:4 |
+[19] r:3 r |
+[20] r:4 |
+[21] r:4 |
+[22] r:3 r |
+[23] r:3 r |
+[24] r:3 r |
+[25] D3@down E3@down F3@down F3@down |

@@ -1,0 +1,41 @@
+# Recognition issues: Measure 1 has 12 beats; Measure 3 has 4.25 beats; Measure 4 has 3 beats; Measure 10 has 2 beats; Measure 11 has 1 beats; Measure 13 has 0 beats; Measure 14 has 7 beats; Measure 20 has 3 beats; Measure 21 has 2 beats; Measure 22 has 2 beats; Measure 27 has 2 beats; Measure 28 has 1 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 28; OCR 029.xml
+title: [Scan draft] Vol. 1 p. 28 - First-string studies 10–12
+time: 4/4
+tempo: 76
+
+[1] G2:4 |
+[2] A2:4 |
+[3] B2:4 |
+[4] E4:1/2@down@bb@stacc E4:1/2@down@bc@tie E4:1/2@down@bc E4:1/2@down@be F4:1/2@down@bb F4:1/2@down@bc F4:1/2@down@bc F4:1/2@down@be |
+[5] G4:1/2@down@bb G4:1/2@down@bc G4:1/2@down@bc G4:1/2@down@be@slur F4:1/2@down@bb F4:3/4@down@bc F4:1/2@down@bc F4:1/4@down@be@tie |
+[6] F4:1/4@down r:15/4 |
+[7] E4:1/2@down@bb D4:1/2@down@bc@ten F4:1/2@down@bc F4:1/2@down@be G4@down r |
+[8] F4@down F4@down E4:1/2@down@bb F4:1/2@down@bc G4:1/2@down@bc F4:1/2@down@be |
+[9] E4@down E4@down E4@down F4@down |
+[10] G4:2@down F4:2@down |
+[11] E4@down G4@down F4@down F4@down |
+[12] E4:2@down E4:2@down |
+[13] E4@down E4@down r:2 |
+[14] F4@down r:3 |
+[15] G4:2@down F4:2@down |
+[16] r:4 |
+[17] G4@down F4@down F4@down E4@tie |
+[18] E4:3 r |
+[19] A3@up E5:1/2@down@bb E5:1/2@down@be@stacc E5:1/2@down@bb@stacc E5:1/2@down@be E5@down |
+[20] A3@up F5:1/2@down@bb@stacc F5:1/2@down@be F5:1/2@down@bb F5:1/2@down@be F5@down |
+[21] A3@up G5:1/2@down@bb G5:1/2@down@be G5:1/2@down@bb G5:1/2@down@be G5@down |
+[22] E2@up E4:1/2@down@bb@tie E4:1/2@down@be E4:1/2@down@bb E4:1/2@down@be E4@down |
+[23] E2@up F4:1/2@down@bb@ten F4:1/2@down@be F4:1/2@down@bb F4:1/2@down@be F4@down |
+[24] G4:1/2@down@bb G4:1/2@down@be G4:1/2@down@bb G4:1/2@down@be G4@down r |
+[25] E2@up F4:1/2@down@bb F4:1/2@down@be r:2 |
+[26] F3@up F4@down r:2 |
+[27] C1@up G2:1/2@down@bb G2:1/2@down@be (G1,G2)@down G2@down |
+[28] D1@up A2:1/2@down@bb A2:1/2@down@be A2:1/2@down@bb A2:1/2@down@be A2@down |
+[29] C1@up A2:1/2@down@bb A2:1/2@down@be A2:1/2@down@bb A2:1/2@down@be A2@down |
+[30] E2@up E4:1/2@down@bb E4:1/2@down@be E4:1/2@down@bb E4:1/2@down@be E4@down |
+[31] E4@down E4@down r:2 |
+[32] E4@down r:3 |
+[33] A2@up E4:1/2@down@bb E4:1/2@down@be (E3,E4)@down F4@down |
+[34] E4:4 |

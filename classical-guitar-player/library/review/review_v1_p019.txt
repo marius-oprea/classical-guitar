@@ -1,0 +1,22 @@
+# Recognition issues: Measure 1 has 0 beats; Measure 2 has 0 beats; Measure 3 has 0 beats; Measure 4 has 0 beats; Measure 5 has 0 beats; Measure 6 has 0 beats; Measure 7 has 0 beats; Measure 8 has 0 beats; Measure 9 has 0 beats; Measure 10 has 0 beats; Measure 11 has 0 beats; Measure 14 has 3 beats; Measure 15 has 3.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 19; OCR 020.xml
+title: [Scan draft] Vol. 1 p. 19 - Notation examples
+time: 4/4
+tempo: 76
+
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r:4 |
+[8] r:4 |
+[9] r:4 |
+[10] r:4 |
+[11] r:4 |
+[12] F3:4 |
+[13] F3:2@up F3:2@up |
+[14] F3@up F3:2/3@up@stacc F3:2/3@up F3:2/3@up r |
+[15] F3:1/2@up@bb@stacc F3:1/2@up@bc F3:1/2@up@bc@tie@stacc F3:1/3@up@be@stacc F3:1/3@up F3:1/3@up F3:1/2@up@stacc F3:1/2@up@stacc r:1/2 |

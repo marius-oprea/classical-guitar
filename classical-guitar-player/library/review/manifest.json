@@ -1,0 +1,562 @@
+[
+  {
+    "id": "review_v1_p019",
+    "page": 19,
+    "measures": 15,
+    "voices": 1,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p020",
+    "page": 20,
+    "measures": 26,
+    "voices": 1,
+    "warnings": 15
+  },
+  {
+    "id": "review_v1_p022",
+    "page": 22,
+    "measures": 25,
+    "voices": 1,
+    "warnings": 11
+  },
+  {
+    "id": "review_v1_p023",
+    "page": 23,
+    "measures": 20,
+    "voices": 2,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p024",
+    "page": 24,
+    "measures": 18,
+    "voices": 1,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p025",
+    "page": 25,
+    "measures": 30,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p028",
+    "page": 28,
+    "measures": 34,
+    "voices": 1,
+    "warnings": 12
+  },
+  {
+    "id": "review_v1_p029",
+    "page": 29,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p030_part1",
+    "page": 30,
+    "measures": 5,
+    "voices": 1,
+    "warnings": 1
+  },
+  {
+    "id": "review_v1_p030_part2",
+    "page": 30,
+    "measures": 24,
+    "voices": 1,
+    "warnings": 19
+  },
+  {
+    "id": "review_v1_p031_staff1",
+    "page": 31,
+    "measures": 25,
+    "voices": 1,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p031_staff2",
+    "page": 31,
+    "measures": 25,
+    "voices": 2,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p031_staff3",
+    "page": 31,
+    "measures": 25,
+    "voices": 1,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p031_staff4",
+    "page": 31,
+    "measures": 25,
+    "voices": 1,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p032",
+    "page": 32,
+    "measures": 13,
+    "voices": 2,
+    "warnings": 1
+  },
+  {
+    "id": "review_v1_p033",
+    "page": 33,
+    "measures": 21,
+    "voices": 1,
+    "warnings": 9
+  },
+  {
+    "id": "review_v1_p034_part1",
+    "page": 34,
+    "measures": 4,
+    "voices": 1,
+    "warnings": 0
+  },
+  {
+    "id": "review_v1_p034_part2",
+    "page": 34,
+    "measures": 10,
+    "voices": 1,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p035",
+    "page": 35,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 5
+  },
+  {
+    "id": "review_v1_p037",
+    "page": 37,
+    "measures": 19,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p038",
+    "page": 38,
+    "measures": 16,
+    "voices": 1,
+    "warnings": 0
+  },
+  {
+    "id": "review_v1_p040",
+    "page": 40,
+    "measures": 16,
+    "voices": 2,
+    "warnings": 17
+  },
+  {
+    "id": "review_v1_p041",
+    "page": 41,
+    "measures": 6,
+    "voices": 2,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p042",
+    "page": 42,
+    "measures": 28,
+    "voices": 2,
+    "warnings": 3
+  },
+  {
+    "id": "review_v1_p043",
+    "page": 43,
+    "measures": 13,
+    "voices": 2,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p044_staff1",
+    "page": 44,
+    "measures": 31,
+    "voices": 2,
+    "warnings": 12
+  },
+  {
+    "id": "review_v1_p044_staff2",
+    "page": 44,
+    "measures": 31,
+    "voices": 1,
+    "warnings": 11
+  },
+  {
+    "id": "review_v1_p044_staff3",
+    "page": 44,
+    "measures": 29,
+    "voices": 1,
+    "warnings": 11
+  },
+  {
+    "id": "review_v1_p045",
+    "page": 45,
+    "measures": 26,
+    "voices": 1,
+    "warnings": 11
+  },
+  {
+    "id": "review_v1_p046",
+    "page": 46,
+    "measures": 20,
+    "voices": 1,
+    "warnings": 16
+  },
+  {
+    "id": "review_v1_p047",
+    "page": 47,
+    "measures": 28,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p050",
+    "page": 50,
+    "measures": 25,
+    "voices": 2,
+    "warnings": 20
+  },
+  {
+    "id": "review_v1_p052",
+    "page": 52,
+    "measures": 13,
+    "voices": 2,
+    "warnings": 5
+  },
+  {
+    "id": "review_v1_p053",
+    "page": 53,
+    "measures": 33,
+    "voices": 2,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p055",
+    "page": 55,
+    "measures": 37,
+    "voices": 2,
+    "warnings": 25
+  },
+  {
+    "id": "review_v1_p057",
+    "page": 57,
+    "measures": 22,
+    "voices": 1,
+    "warnings": 5
+  },
+  {
+    "id": "review_v1_p058",
+    "page": 58,
+    "measures": 35,
+    "voices": 2,
+    "warnings": 24
+  },
+  {
+    "id": "review_v1_p059",
+    "page": 59,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 5
+  },
+  {
+    "id": "review_v1_p060",
+    "page": 60,
+    "measures": 17,
+    "voices": 2,
+    "warnings": 5
+  },
+  {
+    "id": "review_v1_p061",
+    "page": 61,
+    "measures": 33,
+    "voices": 2,
+    "warnings": 31
+  },
+  {
+    "id": "review_v1_p062",
+    "page": 62,
+    "measures": 38,
+    "voices": 2,
+    "warnings": 14
+  },
+  {
+    "id": "review_v1_p063_staff1",
+    "page": 63,
+    "measures": 24,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p063_staff2",
+    "page": 63,
+    "measures": 24,
+    "voices": 1,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p063_staff3",
+    "page": 63,
+    "measures": 24,
+    "voices": 2,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p064",
+    "page": 64,
+    "measures": 35,
+    "voices": 2,
+    "warnings": 18
+  },
+  {
+    "id": "review_v1_p065",
+    "page": 65,
+    "measures": 35,
+    "voices": 2,
+    "warnings": 14
+  },
+  {
+    "id": "review_v1_p068",
+    "page": 68,
+    "measures": 49,
+    "voices": 1,
+    "warnings": 12
+  },
+  {
+    "id": "review_v1_p070",
+    "page": 70,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 14
+  },
+  {
+    "id": "review_v1_p071_part1",
+    "page": 71,
+    "measures": 8,
+    "voices": 2,
+    "warnings": 3
+  },
+  {
+    "id": "review_v1_p071_part2",
+    "page": 71,
+    "measures": 23,
+    "voices": 2,
+    "warnings": 10
+  },
+  {
+    "id": "review_v1_p072",
+    "page": 72,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p073_staff1",
+    "page": 73,
+    "measures": 26,
+    "voices": 1,
+    "warnings": 14
+  },
+  {
+    "id": "review_v1_p073_staff2",
+    "page": 73,
+    "measures": 23,
+    "voices": 1,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p073_staff3",
+    "page": 73,
+    "measures": 26,
+    "voices": 2,
+    "warnings": 15
+  },
+  {
+    "id": "review_v1_p075_part1",
+    "page": 75,
+    "measures": 3,
+    "voices": 1,
+    "warnings": 4
+  },
+  {
+    "id": "review_v1_p075_part2",
+    "page": 75,
+    "measures": 13,
+    "voices": 2,
+    "warnings": 8
+  },
+  {
+    "id": "review_v1_p076",
+    "page": 76,
+    "measures": 17,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p078_part1",
+    "page": 78,
+    "measures": 21,
+    "voices": 2,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p078_part2",
+    "page": 78,
+    "measures": 36,
+    "voices": 2,
+    "warnings": 12
+  },
+  {
+    "id": "review_v1_p079",
+    "page": 79,
+    "measures": 18,
+    "voices": 2,
+    "warnings": 1
+  },
+  {
+    "id": "review_v1_p080_part1",
+    "page": 80,
+    "measures": 7,
+    "voices": 2,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p080_part2",
+    "page": 80,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 8
+  },
+  {
+    "id": "review_v1_p081",
+    "page": 81,
+    "measures": 35,
+    "voices": 2,
+    "warnings": 13
+  },
+  {
+    "id": "review_v1_p082",
+    "page": 82,
+    "measures": 43,
+    "voices": 2,
+    "warnings": 10
+  },
+  {
+    "id": "review_v1_p083_part1",
+    "page": 83,
+    "measures": 26,
+    "voices": 2,
+    "warnings": 8
+  },
+  {
+    "id": "review_v1_p083_part2",
+    "page": 83,
+    "measures": 12,
+    "voices": 2,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p084_part1",
+    "page": 84,
+    "measures": 16,
+    "voices": 2,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p084_part2",
+    "page": 84,
+    "measures": 19,
+    "voices": 2,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p085",
+    "page": 85,
+    "measures": 33,
+    "voices": 2,
+    "warnings": 8
+  },
+  {
+    "id": "review_v1_p086_part1",
+    "page": 86,
+    "measures": 19,
+    "voices": 2,
+    "warnings": 6
+  },
+  {
+    "id": "review_v1_p086_part2",
+    "page": 86,
+    "measures": 15,
+    "voices": 2,
+    "warnings": 7
+  },
+  {
+    "id": "review_v1_p087",
+    "page": 87,
+    "measures": 27,
+    "voices": 2,
+    "warnings": 10
+  },
+  {
+    "id": "review_v1_p088",
+    "page": 88,
+    "measures": 26,
+    "voices": 2,
+    "warnings": 8
+  },
+  {
+    "id": "review_v1_p089_part1",
+    "page": 89,
+    "measures": 16,
+    "voices": 2,
+    "warnings": 10
+  },
+  {
+    "id": "review_v1_p089_part2",
+    "page": 89,
+    "measures": 21,
+    "voices": 2,
+    "warnings": 2
+  },
+  {
+    "id": "review_v1_p090",
+    "page": 90,
+    "measures": 33,
+    "voices": 2,
+    "warnings": 32
+  },
+  {
+    "id": "review_v1_p091",
+    "page": 91,
+    "measures": 32,
+    "voices": 2,
+    "warnings": 31
+  },
+  {
+    "id": "review_v1_p092",
+    "page": 92,
+    "measures": 45,
+    "voices": 2,
+    "warnings": 18
+  },
+  {
+    "id": "review_v1_p093",
+    "page": 93,
+    "measures": 51,
+    "voices": 2,
+    "warnings": 46
+  },
+  {
+    "id": "review_v1_p094",
+    "page": 94,
+    "measures": 33,
+    "voices": 2,
+    "warnings": 23
+  }
+]

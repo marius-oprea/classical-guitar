@@ -1,0 +1,32 @@
+# Recognition issues: Measure 7 has 1 beats; Measure 8 has 2 beats; Measure 11 has 3 beats; Measure 14 has 3 beats; Measure 15 has 3 beats; Measure 19 has 3 beats; Measure 22 has 3 beats; Measure 23 has 3 beats; Measure 24 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 31; OCR 032.xml
+title: [Scan draft] Vol. 1 p. 31 - Air, Study 15 and Duet Six (recognition staff 4)
+time: 4/4
+tempo: 76
+
+[1] C4@down C4@down E4@down E4@down@stacc |
+[2] G4@down G4@down@stacc E4:2@down |
+[3] F4@down F4@down D4@down D4@down |
+[4] B3@down@stacc B3@down G3:2@up@stacc |
+[5] E2@down@stacc E2@down@stacc G2@down@stacc G2@down |
+[6] B2@down B2@down G2:2@down@stacc |
+[7] A2@down@stacc r:3 |
+[8] F2@down@stacc F2@down@stacc r:2 |
+[9] D2@down D2@down@stacc E2:2@down |
+[10] C4@up@stacc C4@up@stacc A2@down D4@up |
+[11] E4@up A2@down@ten F4@up r |
+[12] E4@up E4@up A2@down C4@up@stacc |
+[13] E4@up A2@down A2@down D4@up@stacc |
+[14] B3@up B3@up C4@up r |
+[15] D4@up E2@down B3@up@stacc r |
+[16] D4@up E2@down@ten E2@down E2@down |
+[17] C4@up C4@up A2@down D4@up@ten |
+[18] E4@up E4@up@stacc A2@down F4@up@stacc |
+[19] E4@up@stacc E4@up C4@up r |
+[20] E4@up@ten A2@down A2@down A2@down |
+[21] E3@up E3@up@stacc F1@down D3@up@ten |
+[22] C3@up C3@up@ten E3@up r |
+[23] D3@up@stacc@ten D3@up E3@up r |
+[24] B1@down B1:2@down@ten r |
+[25] A2@up (E3,D4)@up B3:1/2@up@bb E3:1/2@up@be A2@up@ten |

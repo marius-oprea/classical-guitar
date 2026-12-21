@@ -1,0 +1,11 @@
+# Recognition issues: No duration warnings. Pitches and markings still need checking.
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 34; OCR 035.mvt1.xml
+title: [Scan draft] Vol. 1 p. 34 - Rhythm and two-voice examples (recognition segment 1)
+time: 4/4
+tempo: 76
+
+[1] F3:4 |
+[2] F3:2@up F3:2@up |
+[3] F3@up F3@up F3@up F3@up |
+[4] F3:1/2@up@bb F3:1/2@up@bc F3:1/2@up@bc F3:1/2@up@be F3:1/2@up@bb F3:1/2@up@be F3:1/2@up@bb F3:1/2@up@be |

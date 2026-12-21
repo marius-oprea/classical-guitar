@@ -1,0 +1,63 @@
+# Recognition issues: Measure 1 has 4.333 beats; Measure 3 has 4.5 beats; Measure 4 has 0.5 beats; Measure 5 has 1 beats; Measure 6 has 3.5 beats; Measure 7 has 4.5 beats; Measure 8 has 4.5 beats; Measure 9 has 4.5 beats; Measure 10 has 4.5 beats; Measure 12 has 4.5 beats; Measure 13 has 4.5 beats; Measure 14 has 4.5 beats; Measure 15 has 4.5 beats; Measure 16 has 4.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 70; OCR 071.xml
+title: [Scan draft] Vol. 1 p. 70 - Chromatic Study
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] F2:1/2@up@bb E2:1/2@up@bc@stacc F2:1/2@up@be F#2:1/2@up@bb@stacc F2:1/2@up@bc F#2:1/2@up@be@stacc G2:2/3@up F#2:1/3@up@stacc@tie |
+[2] F#2:1/3@up@stacc r:11/3 |
+[3] A2:1/2@up@bb G2:1/2@up@bc@stacc A2:1/2@up@be@stacc A#2:1/2@up@bb@slur A2:1/2@up@bc A#2:1/2@up@be B2@up@stacc |
+[4] C#3:1/2@up@bb C#3:1/2@up@bc C#3:1/2@up@be D3:1/2@up@bb C#3:1/2@up@bc D3:1/2@up@be D3:1/2@up@bb D3:1/2@up@bc |
+[5] D#3:1/2@up@be r:7/2 |
+[6] F3:1/2@up@bb r:7/2 |
+[7] F3:1/2@up@be@stacc F#3:1/2@up@bb r:3 |
+[8] F3:1/2@up@be@stacc G3:1/2@up@bb F3:1/2@up@bc G3:1/2@up@be G#3:1/2@up@bb G#3:1/2@up@bc G#3:1/2@up@be r:1/2 |
+[9] r:5/2 (A3,C4):3/2@down@tie |
+[10] (A3,C4):1/2@down r:7/2 |
+[11] C4:1/2@down@bb@stacc B3:1/2@down@bc@slur C4:1/3@down@be@stacc C4:2/3@down D4@down@stacc D#4:1/2@down@bb D4:1/2@down@bc@stacc |
+[12] (C4,D4):1/2@down@be r:7/2 |
+[13] F4:1/2@down@bb E4:1/2@down@bc F4:1/2@down@be (D4,F4):2@up F4:1/2@down@tie |
+[14] F4:1/2@down r:7/2 |
+[15] G4:1/2@down@bb@stacc G4:1/2@down@bc G4:1/2@down@be F#4@down@stacc G4@down F#4:1/2@down@stacc@tie |
+[16] F#4:1/2@down@stacc r:7/2 |
+[17] D#4:1/2@down@bb E4:1/2@down@bc D#4:1/3@down@be D4:1/3@down@bb D4:1/3@down@bc@stacc D4:1/2@down@be C#4:1/2@down@bb@stacc D4:1/2@down@bc@stacc C#4:1/2@down@be@stacc |
+[18] B3:1/2@down@bb C4:1/2@down@bc B3:1/2@down@be A3:1/2@up@bb B3:1/2@up@bc@stacc A3:1/2@up@be A3:1/2@up@bb@stacc A#3:1/2@up@bc |
+[19] A3:1/2@up@be r:7/2 |
+[20] G3:1/2@up@bb@stacc G#3:1/2@up@bc G3:1/2@up@be F#3:1/2@up@bb@stacc G3:1/2@up@bc F#3:1/2@up@be@slur@stacc F3:1/2@up@bb@stacc F#3:1/2@up@bc@stacc |
+[21] F#3:1/2@up@be r:7/2 |
+[22] D#3:1/2@up@bb E3:1/2@up@bc D#3:1/2@up@be@stacc D#3:1/2@up@bb D#3:1/2@up@bc D3:1/2@up@be C3:1/2@up@bb@stacc D3:1/2@up@bc |
+[23] C3:1/2@up@be@stacc r:7/2 |
+[24] B2:1/2@up@bb@stacc C3:1/2@up@bc@stacc B2:1/2@up@be@stacc A#2:1/2@up@bb@stacc B2:1/2@up@bc@stacc A#2:1/2@up@be A#2:1/2@up@bb A#2:1/2@up@bc |
+[25] A2:1/2@up@be r:7/2 |
+[26] G2:1/2@up@bb G2:1/2@up@bc G2:1/2@up@be@stacc F#2:1/2@up@bb@stacc G2:1/2@up@bc F#2:1/2@up@be@stacc F2:1/2@up@bb F#2:1/2@up@bc |
+[27] F#2:1/2@up@be@stacc r:7/2 |
+v2:
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r:4 |
+[8] r:4 |
+[9] A3:1/2@up@bb@stacc G#3:1/2@up@bc A3:1/2@up@be@stacc A#3:1/2@up@bb A3:1/2@up@bc@stacc A3:1/2@up@be@stacc B3:1/2@up@bb@stacc A3:1/2@up@bc@stacc |
+[10] B3:1/2@up@be r:7/2 |
+[11] r:4 |
+[12] r:4 |
+[13] r:4 |
+[14] r:4 |
+[15] r:4 |
+[16] r:4 |
+[17] r:4 |
+[18] r:4 |
+[19] r:4 |
+[20] r:4 |
+[21] r:4 |
+[22] r:4 |
+[23] r:4 |
+[24] r:4 |
+[25] r:4 |
+[26] r:4 |
+[27] r:4 |

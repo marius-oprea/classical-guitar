@@ -1,0 +1,61 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Time signature assumed 4/4; Measure 1 has 6 beats; Measure 6 has 6 beats; Measure 7 has 4.5 beats; Measure 12 has 8 beats; Measure 16 has 3.5 beats; Measure 21 has 6 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 88; OCR 089.xml
+title: [Scan draft] Vol. 1 p. 88 - Italian Dance
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] r:2 F4:1/2@up@bb E4:1/2@up@bc F4:1/2@up@bc G4:1/2@up@be |
+[2] F4:1/2@up@bb E4:1/2@up@bc G4:1/2@up@bc F4:1/2@up@be r:2 |
+[3] G3:1/2@up@bb F3:1/2@up@bc G3:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb@stacc G4:1/2@up@bc F4:1/2@up@bc E4:1/2@up@be |
+[4] F4:1/2@up@bb E4:1/2@up@be D4:1/2@up@bb C4:1/2@up@be C4@up@ten C4:1/2@up@bb B3:1/2@up@be |
+[5] C4:1/2@up@bb B3:1/2@up@bc C4:1/2@up@bc@slur D4:1/2@up@be (C4,E4)@up@ten (C4,E4)@up |
+[6] F4:1/2@up@bb E4:1/2@up@bc F4:1/2@up@bc G4:1/2@up@be F4:1/2@up@bb E4:1/2@up@bc G4:1/2@up@bc F4:1/2@up@be |
+[7] G3:1/2@up@bb F#3:1/2@up@bc G3:1/2@up@bc A3:1/2@up@be E4@up G4@up@arp |
+[8] F4@up@slur E4@up r:2 |
+[9] F4@up E4:1/2@up@bb D4:1/2@up@be@slur C4@up D4:1/2@up C4:1/2@up@ten@tie |
+[10] C4:1/2@up@ten r:7/2 |
+[11] D4:1/2@up@bb@ten A3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be (A3,D4)@up (A3,D4)@up |
+[12] (D4,G4)@up (D4,A4)@up (D4,A4)@up G4:1/2@up@bb F4:1/2@up@be |
+[13] (D4,A4)@up@ten (D4,A4)@up (D4,A4)@up (D4,A4)@up |
+[14] F4:1/2@up@bb@stacc E4:1/2@up@bc F4:1/2@up@bc G4:1/2@up@be F4:1/2@up@bb E4:1/2@up@bc G4:1/2@up@bc F4:1/2@up@be |
+[15] G3:1/2@up@bb F3:1/2@up@bc G3:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb G4:1/2@up@bc F4:1/2@up@bc E4:1/2@up@be |
+[16] F4@up E4:1/2@up@bb D4:1/2@up@be C4@up D4:1/2@up@bb C4:1/2@up@be |
+[17] D4:1/2@up@bb G3:1/2@up@bc@stacc@ten D4:1/2@up@bc C4:1/2@up@be (A3,D4)@up (A3,D4)@up |
+[18] (E2,C3)@up (E2,C3):2@up r |
+[19] D2:1/2@up@bb C2:1/2@up@bc D2:1/2@up@bc E2:1/2@up@be B2:1/2@up@bb D3:1/2@up@bc C3:1/2@up@bc B2:1/2@up@be |
+[20] C3:1/2@up@bb B2:1/2@up@be A2:1/2@up@bb G2:1/3@up@be G2:1/3@up@bb A2:1/3@up@be G2:1/2@up@bb F2:1/2@up@be r:1/2 |
+[21] G2:1/2@up@bb F2:1/2@up@bc G2:1/2@up@bc A2:1/2@up@be@slur@ten (F2,B2)@up@ten (G2,B2)@up |
+[22] (A3,F4)@up (A3,F4):2@up r |
+[23] G3:1/2@up@bb F#3:1/2@up@bc G3:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb G4:1/2@up@bc F4:1/2@up@bc E4:1/2@up@be |
+[24] F4@up E4:1/2@up@bb D4:1/2@up@be C4@up D4:1/2@up@bb C4:1/2@up@be |
+[25] D4@up A3@up@slur@ten D4@up C4@up |
+[26] (A3,D4)@up (A3,D4)@up r:2 |
+v2:
+[1] C4:2@down (D3,A3):2@down |
+[2] (D3,A3):2@down r:2 |
+[3] (C3,A3,E4):2@down (D3,G3):2@down |
+[4] (D3,A3):2@down r:2 |
+[5] (A2,E4):2@down r:2 |
+[6] (D3,A3):2@down (D3,A3):2@down |
+[7] (C3,E4):2@down@arp (C3,G3):2@down |
+[8] r:4 |
+[9] (D3,A3):2@down A2:2@down |
+[10] r:4 |
+[11] D3:2@down D3:2@down |
+[12] D3:2@down D3:2@down@ten |
+[13] D3:2@down D3:2@down |
+[14] (D3,A3):2@down (D3,A3):2@down |
+[15] (C3,E4):2@down (C3,G3):2@down |
+[16] (D3,A3):2@down A2:2@down |
+[17] D3:2@down D3:2@down |
+[18] C1@down C1@down C1:1/2@down@bb D1:1/2@down@bc@ten E1:1/2@down@bc F1:1/2@down@be |
+[19] (G1,B2):2@down (A1,D2):2@down |
+[20] (A1,E2):2@down r:2 |
+[21] (E1,B2):2@down r:2 |
+[22] F2@down F2@down@ten F2:1/2@down@bb@ten G2:1/2@down@bc A2:1/2@down@bc B2:1/2@down@be |
+[23] (C3,E4):2@down (C3,G3):2@down |
+[24] (D3,A3):2@down A2:2@down |
+[25] D3:2@down r:2 |
+[26] r:4 |

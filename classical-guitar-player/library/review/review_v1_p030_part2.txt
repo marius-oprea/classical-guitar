@@ -1,0 +1,31 @@
+# Recognition issues: Time signature assumed 4/4; Measure 2 has 2 beats; Measure 3 has 8 beats; Measure 8 has 3 beats; Measure 9 has 3 beats; Measure 10 has 3 beats; Measure 11 has 3 beats; Measure 12 has 3 beats; Measure 13 has 2 beats; Measure 14 has 2 beats; Measure 15 has 3 beats; Measure 16 has 3 beats; Measure 17 has 3 beats; Measure 18 has 3 beats; Measure 19 has 3 beats; Measure 20 has 2 beats; Measure 21 has 2 beats; Measure 22 has 3 beats; Measure 23 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 30; OCR 031.mvt2.xml
+title: [Scan draft] Vol. 1 p. 30 - Second-string studies and Waltz in A Minor (recognition segment 2)
+time: 4/4
+tempo: 76
+
+[1] D2@down D2@down D2@down E2@down |
+[2] F2@down D2@down r:2 |
+[3] E2@down E2@down F2@down E2@down |
+[4] D2:2@down@ten F2:2@down |
+[5] D2@down D2@down D2@down E2@down |
+[6] F2@down D2@down F2:2@down |
+[7] E2@down E2@down F2@down E2@down |
+[8] D2:2@down D2:2@down |
+[9] C4@up G2@down@ten A2@down r |
+[10] E4@up A2@down A2@down r |
+[11] D4@up E2@down E2@down r |
+[12] B3@up@stacc E2@down E2@down@stacc r |
+[13] D4@up E2@down E2@down r |
+[14] F4@up E2@down r:2 |
+[15] E4@up@stacc A2@down@ten r:2 |
+[16] A2@down A2@down@ten A2@down r |
+[17] E4@up A2@down@ten A2@down@ten r |
+[18] G4@up A2@down A2@down r |
+[19] F4@up D3@down D3@down r |
+[20] D4@up D3@down D3@down r |
+[21] B3@up E2@down r:2 |
+[22] D4@up@stacc E2@down r:2 |
+[23] C4@up A2@down@ten A2@down r |
+[24] A2:2@down r:2 |

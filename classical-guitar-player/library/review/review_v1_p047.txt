@@ -1,0 +1,65 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 4 has 2.5 beats; Measure 7 has 0 beats; Measure 12 has 2.833 beats; Measure 27 has 1 beats; Measure 28 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 47; OCR 048.xml
+title: [Scan draft] Vol. 1 p. 47 - Variation on a Spanish Theme
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] B2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be |
+[2] A2@up (B3,A4)@up G2:1/2@up@bb B3:1/2@up@be |
+[3] B3@up B2@up B3@up |
+[4] A2:1/2@up@bb B3:1/3@up@be B2:1/3@up@bb B3:1/3@up@be G2:1/2@up@bb B3:1/2@up@be r:1/2 |
+[5] E2:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be |
+[6] A2:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be G2:1/2@up@bb B3:1/2@up@be |
+[7] r:3 |
+[8] B3@up B2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be |
+[9] A2:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be G2:1/2@up@bb B3:1/2@up@be |
+[10] B3@up B2@up (B3,A4)@up |
+[11] E3@up (B3,A4)@up E2:1/2@up@bb B3:1/2@up@be |
+[12] E2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/3@up@be F3:1/2@up@bb B3:1/2@up@be r:1/6 |
+[13] F4@down B3@up C3:1/2@up@bb B3:1/2@up@be |
+[14] E2:1/2@up@bb B3:1/2@up@be D3:1/2@up@bb B3:1/2@up@be G3:1/2@up@bb B3:1/2@up@be |
+[15] G3:1/2@up@bb B3:1/2@up@be D3:1/2@up@bb B3:1/2@up@be E2:1/2@up@bb B3:1/2@up@be |
+[16] E2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be F3:1/2@up@bb B3:1/2@up@be |
+[17] F3@down C3@down (B3,A4)@up |
+[18] E2:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be |
+[19] A2:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be G2:1/2@up@bb B3:1/2@up@be |
+[20] F2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be D3@up |
+[21] B2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be A2:1/2@up@bb B3:1/2@up@be |
+[22] G2:1/2@up@bb B3:1/2@up@be D3:1/2@up@bb B3:1/2@up@be E3:1/2@up@bb@stacc B3:1/2@up@be |
+[23] C3:1/2@up@bb B3:1/2@up@be D3:1/2@up@bb B3:1/2@up@be B2:1/2@up@bb B3:1/2@up@be |
+[24] F2@down C3@down (B3,A4)@up |
+[25] G2:1/2@up@bb B3:1/2@up@be G2:1/2@up@bb@stacc B3:1/2@up@be r |
+[26] E2:3@up |
+[27] (E2,B2,E3,G3,B3,E4)@up@arp r:2 |
+[28] (E2,B2,E3,G3,B3,E4):2@up@arp r |
+v2:
+[1] B2@down C3@down B2@down |
+[2] r:3 |
+[3] r B2@down C3@down |
+[4] A2@down r:2 |
+[5] E2@down B2@down r |
+[6] A2@down r:2 |
+[7] r:3 |
+[8] r:2 C3@down |
+[9] r B2@down G2@down |
+[10] r B2@down E3@down |
+[11] E3@down B2:1/2@up@bb B3:1/2@up@be E2@down |
+[12] E2@down r:2 |
+[13] r:2 C3@down |
+[14] r D3@down G3@down |
+[15] G3@down D3@down E2@down |
+[16] r C3@down F3@down |
+[17] F3:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be E2@up |
+[18] E2@down@ten r:2 |
+[19] A2@down B2@down G2@down@ten |
+[20] r r D3@down |
+[21] r C3@down A2@down |
+[22] r:2 E3@down |
+[23] C3@down r:2 |
+[24] F2:1/2@up@bb B3:1/2@up@be C3:1/2@up@bb B3:1/2@up@be B2@up |
+[25] G2@down G2@down F2:1/2@up@bb B3:1/2@up@be |
+[26] E2:3@down@ten |
+[27] r:3 |
+[28] r:3 |

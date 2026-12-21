@@ -1,0 +1,99 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 2 has 1 beats; Measure 3 has 3.5 beats; Measure 5 has 2.5 beats; Measure 9 has 2 beats; Measure 14 has 2 beats; Measure 15 has 1 beats; Measure 17 has 3.5 beats; Measure 19 has 3.5 beats; Measure 20 has 4 beats; Measure 21 has 4 beats; Measure 23 has 3.5 beats; Measure 25 has 4 beats; Measure 26 has 4 beats; Measure 28 has 3.5 beats; Measure 29 has 3.5 beats; Measure 30 has 3.5 beats; Measure 33 has 2.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 92; OCR 093.xml
+title: [Scan draft] Vol. 1 p. 92 - Malaguena
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] D3:2@down@stacc@acc (Eb2,B2,E3,G3,B3,E4)@up |
+[2] (E2,B2,E3,G3,B3,E4)@up@arp@stacc r:2 |
+[3] E4@up (B3,E4):2/3@up B2:1/3@up@bb (B3,E4):1/2@up@be E2:1/2@up@bb |
+[4] (B3,E4):1/2@up@be r:5/2 |
+[5] A2:1/2@up@bb (C4,E4):1/2@up@be r:2 |
+[6] A2:1/2@up@bb (C4,E4):1/3@up@be G2:1/3@up@bb (B3,E4):1/3@up@be F2:1/2@up@bb (B3,E4):1/2@up@be r:1/2 |
+[7] E2@up (B3,E4)@up B2:1/2@up@bb (B3,E4):1/2@up@be@ten |
+[8] E2:1/2@up@bb (B3,E4):1/2@up@be G#2@up (B3,E4)@up |
+[9] E1:1/2@up@bb (G2,B2):1/2@up@be G1:1/2@up@bb (G2,B2):1/2@up@be F1:1/2@up@bb (G2,B2):1/2@up@be |
+[10] E1:1/2@up@bb (G2,B2):1/2@up@be (F2,B2)@up r |
+[11] (F2,B2)@up D#1:1/2@up@bb (F2,B2):1/2@up@be F1@up |
+[12] (F2,B2)@up (F2,B2)@up F1:1/2@up@bb (F2,B2):1/2@up@be |
+[13] A2:1/2@up@bb (C4,E4):1/2@up@be B2:1/2@up@bb (C4,E4):1/2@up@be C3:1/2@up@bb (C4,E4):1/2@up@be |
+[14] D3:1/2@up@bb (C4,E4):1/2@up@be E3:1/2@up@bb (C4,E4):1/2@up@be F3@up |
+[15] G#3@up B3@up r |
+[16] (E2,B2,E3,G#3,B3,E4)@up@arp r:2 |
+[17] E4@up@stacc B3@up@stacc E4@up |
+[18] E4@up B3@up G#2:1/2@up@bb E4:1/2@up@bc |
+[19] B3:1/2@up@be r:5/2 |
+[20] A2:1/2@up@bb E4:1/2@up@bc@slur C4:1/2@up@be C3:1/2@up@bb E4:1/2@up@bc C4:1/2@up@be |
+[21] A2:1/2@up@bb E4:1/2@up@bc@stacc C4:1/2@up@be@stacc r:3/2 |
+[22] r:3 |
+[23] E1:1/2@up@bb E3:1/2@up@bc B2:1/2@up@be@slur@ten r:3/2 |
+[24] r:3 |
+[25] E3@up B2@up@ten F3@up@tie |
+[26] F3@up r:2 |
+[27] A1:1/2@up@bb E3:1/2@up@bc C3:1/2@up@be B1:1/2@up@bb E3:1/2@up@bc C3:1/2@up@be |
+[28] D2:1/2@up@bb E3:1/2@up@bc C3:1/2@up@be r:3/2 |
+[29] r:3 |
+[30] E3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be G#3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be |
+[31] B3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be r:3/2 |
+[32] r:3 |
+[33] r G3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be A3:1/2@up@bb |
+[34] E4:1/2@up@bc B3:1/2@up@be r:2 |
+[35] B3@up E4@up B3@up |
+[36] F3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be@ten r:3/2 |
+[37] r:3 |
+[38] C3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be E4@up B3:1/2@up@ten@tie |
+[39] B3:1/2@up@ten r:5/2 |
+[40] A2:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be r:3/2 |
+[41] r:3 |
+[42] (B4,E5)@up (B4,E5)@up B3:1/2@up@bb (B4,E5):1/2@up@be |
+[43] E3:1/2@up@bb (B4,E5):1/2@up@be G#3:1/2@up@bb (B4,E5):1/2@up@be B3:1/2@up@bb (B4,E5):1/2@up@be |
+[44] A3:1/2@up@bb Cb5:1/2@up@bc@stacc E5:1/2@up@be C4:1/2@up@bb (Cb5,E5):1/2@up@be r:1/2 |
+[45] D4:1/3@up@bb C5:1/3@up@bc@ten E5:1/3@up@be E4:1/2@up@bb (C5,E5):1/2@up@be F4@up |
+v2:
+[1] r:3 |
+[2] r:3 |
+[3] r:5/3 B2@down r:1/3 |
+[4] r:3 |
+[5] A2@down C3:1/2@up@bb@stacc (C4,E4):1/2@up@be B2:1/2@up@bb (C4,E4):1/2@up@be |
+[6] r:5/6 G2@down r:7/6 |
+[7] E2@down@ten G#2@down B2@down |
+[8] E2@down G#2@down B2@down |
+[9] E1@down G1@down F1@down |
+[10] E1@down C1@down r |
+[11] r D#1@down@ten F1@down |
+[12] r:2 F1@down |
+[13] A2@down B2@down C3@down |
+[14] r E3@down@ten F3@down@ten |
+[15] r:3 |
+[16] r:3 |
+[17] r:3 |
+[18] r:2 G#2@down@ten |
+[19] r:3 |
+[20] r:3 |
+[21] A2@down G2:1/2@up@bb@stacc E4:1/2@up@bc B3:1/2@up@be E4:1/2@up@tie |
+[22] E4:1/2@up r:5/2 |
+[23] E1@down G#1:1/2@up@bb E3:1/2@up@bc B2:1/2@up@be B1:1/2@up@bb |
+[24] E3:1/2@up@bc B2:1/2@up@be r:2 |
+[25] r:3 |
+[26] r:3 |
+[27] r:3 |
+[28] D2@down@ten E2@down F2@down |
+[29] r:3 |
+[30] E3@down r:2 |
+[31] r A3:1/2@up@bb E4:1/2@up@bc B3:1/2@up@be G3:1/2@up@bb |
+[32] D4:1/2@up@bc@ten B3:1/2@up@be r:2 |
+[33] E3:1/2@up@bb E4:1/2@up@bc@ten B3:1/2@up@be r:3/2 |
+[34] r:3 |
+[35] B3@down r:2 |
+[36] F3@down@ten E3@down@ten D3@down |
+[37] r:3 |
+[38] C3@down B2@down r |
+[39] r:3 |
+[40] A2@down G2@down F2@down |
+[41] r:3 |
+[42] r:3 |
+[43] E3@down@ten G#3@down B3@down |
+[44] A3@down B3@down r |
+[45] D4@down E4@down F4@down |

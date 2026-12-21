@@ -1,0 +1,31 @@
+# Recognition issues: Measure 1 has 1.5 beats; Measure 7 has 1 beats; Measure 10 has 3.25 beats; Measure 14 has 4.5 beats; Measure 17 has 3 beats; Measure 20 has 4.667 beats; Measure 22 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 63; OCR 064.xml
+title: [Scan draft] Vol. 1 p. 63 - Duet Thirteen - Bourree (recognition staff 2)
+time: 4/4
+tempo: 76
+
+[1] r:3/2 r:5/2 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] B3:1/2@up@bb A3:1/2@up@bc G3:1/2@up@bc F3:1/2@up@be@stacc E3@up@stacc (F3,E4)@down |
+[6] B2@up E2@up (F#2,A3,A3)@up (G2,A3,A3)@up |
+[7] r r:3 |
+[8] r:4 |
+[9] r:4 |
+[10] r:13/4 r:3/4 |
+[11] r:4 |
+[12] r:4 |
+[13] A1@up@ten C2@up@stacc D2@up A#1@up |
+[14] B1:3/2@up@slur E2@up C2@up C#1:1/2@up@tie |
+[15] C#1:1/2@up r:7/2 |
+[16] F1:1/2@up@bb@ten E1:1/2@up@bc F1:1/2@up@bc@slur G1:1/2@up@be A1@up F1@up@ten |
+[17] B1@up A1@up G1@up E1@up |
+[18] A1@up G1:2/3@up F1:2/3@up D1:2/3@up r |
+[19] r:4 |
+[20] r:4 |
+[21] r:4 |
+[22] r:2/3 r:10/3 |
+[23] r:4 |
+[24] r:3 r |

@@ -1,0 +1,61 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 1 has 2.5 beats; Measure 3 has 4 beats; Measure 15 has 2.625 beats; Measure 17 has 2.5 beats; Measure 18 has 2.667 beats; Measure 23 has 2.5 beats; Measure 25 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 83; OCR 084.mvt1.xml
+title: [Scan draft] Vol. 1 p. 83 - Fur Elise and Scottish Folk Song (recognition segment 1)
+time: 3/4
+tempo: 76
+voices: polyphonic
+
+[1] r:1/2 F4:2@down r:1/2 |
+[2] E4:1/2@up@bb D#4:1/2@up@bc E4:1/2@up@bc B3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be |
+[3] A3@up@ten E3@down A2:1/2@up@bb C3:1/2@up@bc |
+[4] E3:1/2@up@bc A3:1/2@up@be r:2 |
+[5] B3:1/2@up@bb@ten E3:1/2@up@bc G3:1/2@up@bc E3:1/2@up@bc G3:1/2@up@bc B3:1/2@up@be@arp |
+[6] C4:1/2@up@bb@stacc E3:1/3@up@bc A3:1/3@up@bc E3:1/3@up@bc E4:1/2@up@bc D4:1/2@up@be r:1/2 |
+[7] E4:1/2@up@bb D4:1/2@up@bc E4:1/2@up@bc B3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be |
+[8] A3@up A2:1/2@up@bb C3:1/2@up@bc E3:1/2@up@bc A3:1/2@up@be |
+[9] B3:1/2@up@bb@slur E3:1/2@up@bc G#3:1/2@up@bc E3:1/2@up@bc C4:1/2@up@bc B3:1/2@up@be |
+[10] r:2 E4:1/2@up@bb@slur D#4:1/2@up@be |
+[11] A3:1/2@up@bb E3:1/2@up@bc G3:1/2@up@bc B3:1/2@up@bc C4:1/2@up@bc D4:1/2@up@be |
+[12] E4:1/2@up@bb G3:1/2@up@bc C4:1/2@up@bc G3:1/2@up@bc F4:1/2@up@bc E4:1/2@up@be |
+[13] D4:1/2@up@bb G3:1/2@up@bc B3:1/2@up@bc F3:1/2@up@bc E4:1/2@up@bc D4:1/2@up@be |
+[14] C4:1/2@up@bb E3:1/2@up@bc A3:1/2@up@bc E3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be |
+[15] B3@up r:2 |
+[16] E3:1/2@up@bb E3:1/2@up@be E4:1/2@up@bb D3:1/8@up@be@slur E3:1/2@up@bb D3:1/2@up@be@slur r:3/8 |
+[17] E3:1/2@up D3:1/2@up@slur E3:1/2@up@bb D#4:1/2@up@be E4@up |
+[18] E4:1/2@up@bb D#4:1/2@up@bc B3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be r:1/2 |
+[19] A3@up A2:1/3@up@bb C3:1/3@up@bc E3:1/2@up@bc A3:1/2@up@be r:1/3 |
+[20] B3:1/2@up@bb@ten E3:1/2@up@bc G#3:1/2@up@bc E3:1/2@up@bc G#3:1/2@up@bc B3:1/2@up@be |
+[21] C4:1/2@up@bb E3:1/2@up@bc A3:1/2@up@bc E3:1/2@up@bc E4:1/2@up@bc D#4:1/2@up@be |
+[22] E4:1/2@up@bb D#4:1/2@up@bc E4:1/2@up@bc B3:1/2@up@bc D4:1/2@up@bc C4:1/2@up@be |
+[23] A3@up A2:1/2@up@bb C3:1/2@up@bc E3:1/2@up@bc A3:1/2@up@be |
+[24] B3:1/3@up@bb E3:1/3@up@bc G#3:1/3@up@bc E3:1/2@up@bc C4:1/2@up@bc B3:1/2@up@be r:1/2 |
+[25] A3@up E3@up A3@up |
+[26] A3@up@stacc E3@up r |
+v2:
+[1] E4:1/2@up@bb@stacc D4:1/2@up@be@stacc r:2 |
+[2] r:3 |
+[3] r:3 |
+[4] r:3 |
+[5] r:3 |
+[6] B2:3@down@slur |
+[7] r:3 |
+[8] A2:1/2@down@bb E3:1/2@down@be r:2 |
+[9] E2:3/2@down r:3/2 |
+[10] A3:1/2@up@bb@slur E3:1/2@up@be@slur A3@up r |
+[11] A2:2@down r |
+[12] C3:3@down |
+[13] G2:2@down r |
+[14] A2:3@down |
+[15] E2:1/2@down@bb E2:1/2@down@be E3:1/2@down@bb E3:1/2@down@be E4:1/2@down@bb E2:1/2@down@be |
+[16] r:3 |
+[17] r:3 |
+[18] r:3 |
+[19] A2:1/2@down@bb E3:1/3@down@be r:13/6 |
+[20] r:3 |
+[21] A2:3@down |
+[22] r:3 |
+[23] A2:1/2@down@bb E3:1/2@down@be r:2 |
+[24] E2:3/2@down@ten r:3/2 |
+[25] A2:3@down |
+[26] A2@down A2@down r |

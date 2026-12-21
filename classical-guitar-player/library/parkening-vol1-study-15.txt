@@ -1,0 +1,22 @@
+# Source: Volume 1, printed page 31 (transcribed from the supplied scan).
+# Tempo is an editorial practice setting.
+title: Parkening Guitar Method Vol. 1 - Study 15
+time: 4/4
+tempo: 72
+
+[1] 2.1=C4@i 2.1=C4@m 5.0=A2 2.3=D4@i |
+[2] 1.0=E4@m 1.0=E4@i 5.0=A2 1.1=F4@m |
+[3] 1.0=E4@i 1.0=E4@m 5.0=A2 2.1=C4@i |
+[4] 1.0=E4@m 5.0=A2 5.0=A2 5.0=A2 |
+[5] 2.3=D4@i 2.3=D4@m 6.0=E2 2.1=C4@i |
+[6] 2.0=B3@m 2.0=B3@i 6.0=E2 2.1=C4@m |
+[7] 2.3=D4@i 2.3=D4@m 6.0=E2 2.0=B3@i |
+[8] 2.3=D4@m 6.0=E2 6.0=E2 6.0=E2 |
+[9] 2.1=C4@i 2.1=C4@m 5.0=A2 2.3=D4@i |
+[10] 1.0=E4@m 1.0=E4@i 5.0=A2 1.1=F4@m |
+[11] 1.0=E4@i 1.0=E4@m 5.0=A2 2.1=C4@i |
+[12] 1.0=E4@m 5.0=A2 5.0=A2 5.0=A2 |
+[13] 2.3=D4@i 2.3=D4@m 6.0=E2 2.1=C4@i |
+[14] 2.0=B3@m 2.0=B3@i 6.0=E2 2.3=D4@m |
+[15] 2.1=C4@i 2.1=C4@m 5.0=A2 2.3=D4@i |
+[16] 2.1=C4@m 5.0=A2 5.0:2=A2 |

@@ -1,0 +1,38 @@
+# Recognition issues: Time signature assumed 4/4; Measure 1 has 2 beats; Measure 2 has 5 beats; Measure 4 has 5 beats; Measure 5 has 5.5 beats; Measure 6 has 5 beats; Measure 10 has 3.333 beats; Measure 12 has 6 beats; Measure 20 has 5 beats; Measure 22 has 7 beats; Measure 23 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 44; OCR 045.xml
+title: [Scan draft] Vol. 1 p. 44 - Duet Ten - Fugue (recognition staff 2)
+time: 4/4
+tempo: 76
+
+[1] G3:2@up@acc r:2 |
+[2] A3@up@stacc G3@up F3@up@slur E3@up@stacc |
+[3] F3@up@stacc r:3 |
+[4] G3:2@up@stacc D3@up E3@up |
+[5] F3@up E3@up F3@up G3@up |
+[6] F3@up r:3 |
+[7] E3@up F3@up G3:3/2@up A3:1/2@up@tie |
+[8] A3:3/2@up r:5/2 |
+[9] r:4 |
+[10] r r:3 |
+[11] r:4 |
+[12] r:4 |
+[13] r:4 |
+[14] r:10/3 r:2/3 |
+[15] r:4 |
+[16] r:4 |
+[17] r:2 r:2 |
+[18] r:4 |
+[19] r:4 |
+[20] r:4 |
+[21] r:4 |
+[22] r:4 |
+[23] r:4 |
+[24] r:4 |
+[25] r:4 |
+[26] r r:3 |
+[27] r:4 |
+[28] r:4 |
+[29] r:3 r |
+[30] r:3 r |
+[31] r:4 |

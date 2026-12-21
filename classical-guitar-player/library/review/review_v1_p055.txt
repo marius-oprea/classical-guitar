@@ -1,0 +1,83 @@
+# Recognition issues: Time signature changes require review; Some extra voices were omitted; consult source XML; Measure 8 has 3.5 beats; Measure 12 has 3 beats; Measure 17 has 1 beats; Measure 18 has 3 beats; Measure 19 has 3 beats; Measure 20 has 3 beats; Measure 21 has 3 beats; Measure 22 has 3 beats; Measure 23 has 3 beats; Measure 24 has 3 beats; Measure 25 has 2 beats; Measure 26 has 1 beats; Measure 27 has 3 beats; Measure 28 has 3 beats; Measure 29 has 3 beats; Measure 30 has 3 beats; Measure 31 has 3 beats; Measure 32 has 3 beats; Measure 33 has 3 beats; Measure 34 has 2 beats; Measure 35 has 1 beats; Measure 36 has 3 beats; Measure 37 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 55; OCR 056.xml
+title: [Scan draft] Vol. 1 p. 55 - Theme from Symphony No. 9 and English Folk Song
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] (C4,E4)@down@stacc (C4,E4)@down (D4,F4)@down (C4,G4)@down |
+[2] (B3,G4)@down (B3,F4)@down (C4,E4)@down (B3,D4)@down |
+[3] (A3,C4)@down (A3,C4)@down (G3,D4)@down (C4,E4)@down |
+[4] (C4,E4):3/2@down (G3,D4):1/2@down (G3,D4):2@down |
+[5] (C4,E4)@down (C4,E4)@down (D4,F4)@down (C4,G4)@down |
+[6] (B3,G4)@down (B3,F4)@down (C4,E4)@down (B3,D4)@down |
+[7] (A3,C4)@down (A3,C4)@down (G3,D4)@down (C4,E4)@down |
+[8] (G3,D4)@down C4:1/2@down (G3,C4):2@down r:1/2 |
+[9] D4@up D4@up E4@up@stacc C4@up |
+[10] D4@up E4:1/2@up@bb F4:1/2@up@be@stacc E4@up C4@up |
+[11] D4@up E4:1/2@up@bb F4:1/2@up@be E4@up D4@up |
+[12] C4@up D4@up E4@up r |
+[13] E4@up E4@up F4@up@stacc G4@up |
+[14] G4@up F4@up@slur E4@up D4@up |
+[15] C4@up C4@up D4@up E4@up |
+[16] D4:3/2@up C4:1/2@up C4:2@up |
+[17] E3@up r:3 |
+[18] A3@up A3@up B3:1/2@up@bb A3:1/2@up@be r |
+[19] G3@up@ten A3@up C4:1/2@up@bb D4:1/2@up@be r |
+[20] E4@up E4:1/2@up@bb D4:1/2@up@be C4@up r |
+[21] B3:2@up C4:1/2@up@bb B3:1/2@up@be r |
+[22] A3@up@ten A3@up B3@up r |
+[23] G3@up E3@up E3@up r |
+[24] E3@up@ten A3@up B3@up@ten r |
+[25] A3:2@up r:2 |
+[26] C4:1/2@up@bb D4:1/2@up@be r:3 |
+[27] E4@up E4@up C4@up r |
+[28] D4@up D4@up E4:1/2@up@bb D4:1/2@up@be r |
+[29] C4@up C4@up D4@up r |
+[30] B3:2@up C4:1/2@up@bb B3:1/2@up@be r |
+[31] A3@up G3@up B3:1/2@up@bb A3:1/2@up@be r |
+[32] G3@up E3@up E3@up r |
+[33] E3@up A3@up G3@up@ten r |
+[34] A3:2@up r:2 |
+[35] E3@up r:3 |
+[36] E3@up A3@up G3@up r |
+[37] A3:3@up r |
+v2:
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r:4 |
+[8] r:4 |
+[9] B2@down B2@down C3@down A2@down@ten |
+[10] B2:2@down C3@down A2@down |
+[11] B2:2@down r:2 |
+[12] A2@down D3:2/3@down B2:2/3@down r:5/3 |
+[13] C3@down C3@down D3@down E3@down |
+[14] F3@down A3@down F3@down F3@down |
+[15] E3@down E3@down F3@down G3@down |
+[16] F3@down G3@down C3:2@down |
+[17] r:4 |
+[18] A2:3@down r |
+[19] E2:3@down r |
+[20] C3:2@down r:2 |
+[21] G2:3@down r |
+[22] r:4 |
+[23] E2:2@down r:2 |
+[24] r:4 |
+[25] A2:2@down r:2 |
+[26] r r:3 |
+[27] C3:3@down r |
+[28] B2:3@down r |
+[29] A2:3@down r |
+[30] G2:3@down r |
+[31] F2:3@down r |
+[32] E2:3@down@ten r |
+[33] A2:2@down r:2 |
+[34] A2:2@down r:2 |
+[35] r r:3 |
+[36] A2:2@down@ten E2@down r |
+[37] A2:2@down r:2 |

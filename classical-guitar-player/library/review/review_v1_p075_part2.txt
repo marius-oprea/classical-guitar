@@ -1,0 +1,36 @@
+# Recognition issues: Key signature changes require review; Some extra voices were omitted; consult source XML; Measure 3 has 2 beats; Measure 4 has 2 beats; Measure 8 has 2 beats; Measure 9 has 2 beats; Measure 11 has 3.333 beats; Measure 12 has 5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 75; OCR 076.mvt2.xml
+title: [Scan draft] Vol. 1 p. 75 - Prelude in D Major (recognition segment 2)
+time: 4/4
+key: D
+tempo: 76
+voices: polyphonic
+
+[1] F4:2@up G4@up F4@up |
+[2] F#4@up@stacc@ten G4@up A4@up r |
+[3] D4@up F#4@up r:2 |
+[4] C#4@up@stacc D4:1/2@up@bb C#4:1/2@up@be r:2 |
+[5] B3@up D4@up A3@up C4:1/2@up@bb D4:1/2@up@be |
+[6] E4@up F#4@up G4@up A4@up |
+[7] F#4@up@stacc G4:1/2@up@bb A4:1/2@up@be E4@up F#4:1/2@up@bb E4:1/2@up@be |
+[8] D4@up F#4@up r:2 |
+[9] C#4@up@stacc D4:1/2@up@bb C#4:1/2@up@be r:2 |
+[10] B3@up@ten D4@up A3@up@ten E4@up |
+[11] G4@up F#4:2/3@up E4:2/3@up D4:2/3@up r |
+[12] r (D3,A3,D4,F#4):3@tie |
+[13] (D3,A3,D4,F#4) r:3 |
+v2:
+[1] (F2,A3,C4):4 |
+[2] r:2 E4@up F#4:1/2@up@bb E4:1/2@up@be |
+[3] (B2,F#3,F#3,B3):2@down@stacc r:2 |
+[4] (F#3,A3):2@down r:2 |
+[5] (G2,D3,G3):2@down (F#2,D3):2@down |
+[6] (G2,G3,B3)@down (F#2,A3,C4)@down (G3,B3)@down (A2,G3,C4)@down |
+[7] (D3,A3,C#4):2@down (A2,A3,C#4):2@down |
+[8] (B2,F#3,F#3,A3,B3):2@down r:2 |
+[9] (B2,F#3,A3)@down r:3 |
+[10] (G2,D3,G3):2@down D3:2@down |
+[11] (E2,G3,B3)@down (F#2,A3,C4)@down r:2 |
+[12] r:4 |
+[13] r:4 |

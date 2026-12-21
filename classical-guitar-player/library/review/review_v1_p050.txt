@@ -1,0 +1,59 @@
+# Recognition issues: Time signature changes require review; Some extra voices were omitted; consult source XML; Measure 1 has 3 beats; Measure 2 has 3 beats; Measure 3 has 2 beats; Measure 4 has 3 beats; Measure 5 has 3 beats; Measure 6 has 2 beats; Measure 7 has 3 beats; Measure 8 has 3 beats; Measure 9 has 2 beats; Measure 13 has 3.5 beats; Measure 18 has 2 beats; Measure 19 has 3 beats; Measure 20 has 2.5 beats; Measure 21 has 3 beats; Measure 22 has 2.5 beats; Measure 23 has 3 beats; Measure 24 has 3 beats; Measure 25 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 50; OCR 051.xml
+title: [Scan draft] Vol. 1 p. 50 - Two-note examples, Spanish Dance and Kings of Orient
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] (B2,E4)@down (C3,E4)@down (C3,E4)@down r |
+[2] (D3,F4)@down (D3,F4)@down (D3,F4)@down r |
+[3] (C3,E4):2@down r:2 |
+[4] (C4,E4)@down@stacc (C4,E4)@down (C4,E4)@down r |
+[5] (B3,F4)@down (B3,F4)@down (B3,F4)@down r |
+[6] (C4,E4):2@down r:2 |
+[7] (G3,E4)@down (G3,E4)@down (G3,E4)@down r |
+[8] (A3,F4)@down (A3,F4)@down (A3,F4)@down r |
+[9] (G3,E4):2@down r:2 |
+[10] A3:1/2@up@bb B3:1/2@up@bc@stacc C4:1/2@up@bc@stacc D4:1/2@up@be E4@up@stacc E4@up |
+[11] D4:1/2@up@bb E4:1/2@up@bc@stacc F4:1/2@up@bc G4:1/2@up@be@stacc E4:2@up@ten |
+[12] D4:1/2@up@bb E4:1/2@up@bc F4:1/2@up@bc G4:1/2@up@be C4@up r |
+[13] D4:1/2@up@bb B3:1/2@up@bc G3:1/2@up@be@stacc A3:2@up r:1/2 |
+[14] F4:1/2@up@bb F4:1/2@up@be@stacc F4@up E4:1/2@up@bb@stacc E4:1/2@up@be@stacc E4@up |
+[15] D4:1/2@up@bb D4:1/2@up@be@stacc D4@up C4:1/2@up@bb D4:1/2@up@be E4@up |
+[16] F4@up F4@up E4:1/2@up@bb E4:1/2@up@be@stacc E4@up |
+[17] D4:1/2@up@bb@ten C4:1/2@up@bc B3:1/2@up@bc G3:1/2@up@be A3:2@up@stacc@ten |
+[18] E4@up@ten D4:1/2@up A3:1/2@up r:2 |
+[19] B3@up@ten C4@up B3@up r |
+[20] E4@up C4@up A3:1/2@up r:3/2 |
+[21] B3:1/2@up@bb C4:1/2@up@bc B3:1/2@up@be A3:3/2@up@stacc r |
+[22] C4@up@stacc C4:1/2@up@stacc@ten r:5/2 |
+[23] E4@up E4:1/2@up@stacc G4:1/2@up@bb F4:1/2@up@bc E4:1/2@up@be r |
+[24] D4:1/2@up@bb@stacc E4:1/2@up@bc D4:1/2@up@be C4@up B3:1/2@up@stacc r |
+[25] A3:3@up@ten r |
+v2:
+[1] r:4 |
+[2] r:4 |
+[3] r:4 |
+[4] r:4 |
+[5] r:4 |
+[6] r:4 |
+[7] r:4 |
+[8] r:4 |
+[9] r:4 |
+[10] A2:2@down A2:2@down |
+[11] D3:2@down r:2 |
+[12] D3:2@down A2:2@down |
+[13] E2:2@down r:2 |
+[14] D3:2@down A2:2@down |
+[15] E2:2@down r:2 |
+[16] D3:2@down A2:2@down |
+[17] r:4 |
+[18] r:4 |
+[19] r:4 |
+[20] A2@down A2:3/2@down r:3/2 |
+[21] E2:3/2@down@ten A2:3/2@down r |
+[22] E3@down F3:3/2@down r:3/2 |
+[23] G3:3@down r |
+[24] r:3/2 E2:3/2@down r |
+[25] r:4 |

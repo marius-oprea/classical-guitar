@@ -1,0 +1,63 @@
+# Recognition issues: Key signature changes require review; Some extra voices were omitted; consult source XML; Time signature assumed 4/4; Measure 2 has 3 beats; Measure 3 has 6 beats; Measure 4 has 3 beats; Measure 5 has 3 beats; Measure 6 has 3 beats; Measure 7 has 3 beats; Measure 8 has 13 beats; Measure 9 has 13 beats; Measure 10 has 17 beats; Measure 14 has 6 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 29; OCR 030.xml
+title: [Scan draft] Vol. 1 p. 29 - Duets Four and Five
+time: 4/4
+key: F
+tempo: 76
+
+[1] r F3:1/2@up@bb@slur A3:1/2@up@be C4:1/2@down@bb E4:1/2@down@be C4:1/2@down@bb A3:1/2@down@be |
+[2] F3:1/2@up@bb Bb3:1/2@up@be (D3,C4)@down E4@down r |
+[3] F3:1/2@up@bb A3:1/2@up@be C4:1/2@down@bb E4:1/2@down@be C4:1/2@down@bb A3:1/2@down@be F3:1/2@up@bb Bb3:1/2@up@be |
+[4] C4:1/2@down@bb E4:1/2@down@be C4:1/2@down@bb Bb3:1/2@down@be r:2 |
+[5] F4@down E4@down F4@down r |
+[6] E4@down F4@down E4@down r |
+[7] G4:2@down F4@down r |
+[8] E4@down F4@down E4@down r |
+[9] F4:2@down F4@down G4@down |
+[10] F4@down E4@down F4@down G4@down |
+[11] E4@down F4:2@down B3@down@tie |
+[12] B3@down r:3 |
+[13] Ab1:1/2@up@bb E2:1/2@up@be G2:1/2@down@bb C3:1/2@down@be F3:2@down |
+[14] E2@up B2@down (E2,D3)@up A2:1/2@down@bb C3:1/2@down@be |
+[15] A2:1/2@up@bb E2:1/2@up@be B1:1/2@up@bb D2:1/2@up@be A2:1/2@down@bb B2:1/2@down@be A2:1/2@up@bb D2:1/2@up@be |
+[16] E2@up r:3 |
+[17] r:2 (F3,E4)@down F4@down@stacc |
+[18] G4:1/2@down@bb F4:1/2@down@be E4@down@stacc G4:1/2@down@bb@stacc F4:1/2@down@be E4@down@stacc |
+[19] E4:2@down (F2,D3,Ab3,C4):2@up@stacc |
+[20] G4:1/2@down@bb@stacc F4:1/2@down@be E4@down@tie E4@down E4@down |
+[21] E4:1/2@down@bb F4:1/2@down@be r:3 |
+[22] G4@down G4@down G4@down F4:1/2@down@bb E4:1/2@down@be |
+[23] D4:1/2@up@bb A4:1/2@up@be C4:1/2@up@bb A4:1/2@up@be (B3,F4,A4,D5):2@up |
+[24] (Bb3,F4,A4,D5):2@up (A3,E4,G4,C#5):2@up |
+[25] (D4,A4,C5):2@up r:2 |
+[26] r:4 |
+[27] (G4,B4):4@ten |
+v2:
+[1] r A2@down G2@down A2@down |
+[2] Bb2:2@down G2@down r |
+[3] r:2 A2@down Bb2@down@tie |
+[4] Bb2@down G2@down r:2 |
+[5] D3:1/2@up@bb A3:1/2@up@be D4@down E4@down r |
+[6] C3:1/2@up@bb A3:1/2@up@be D4:1/2@down@bb E4:1/2@down@be D4:1/2@down@bb A3:1/2@down@be r |
+[7] B2:1/2@up@bb A3:1/2@up@be@ten D4:1/2@down@bb@ten E4:1/2@down@be D4:1/2@down@bb A3:1/2@down@be@ten r |
+[8] r D4:1/2@down@bb E4:1/2@down@be D4:1/2@down@bb G#3:1/2@down@be r |
+[9] r:4 |
+[10] r:4 |
+[11] r:4 |
+[12] r r:3 |
+[13] r:4 |
+[14] r:4 |
+[15] r:4 |
+[16] r r:3 |
+[17] r:4 |
+[18] r:4 |
+[19] r:4 |
+[20] r (A2,E3,G3,C4):2@up (G2,F3,Ab3,C4)@up@tie |
+[21] (G2,F3,Ab3,C4)@up r:3 |
+[22] (G3,B3):2@up (G3,B3):2@up |
+[23] F4@down F4@down F4@down G4:1/2@down@bb F4:1/2@down@be |
+[24] E4:1/2@down@bb F4:1/2@down@be G4:1/2@down@bb F4:1/2@down@be G4@down r |
+[25] E4@down F4@down G4@down F4@down |
+[26] E4@down G4@down r:2 |
+[27] E4:4 |

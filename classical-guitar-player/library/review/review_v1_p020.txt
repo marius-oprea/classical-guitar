@@ -1,0 +1,33 @@
+# Recognition issues: Time signature changes require review; Measure 7 has 3 beats; Measure 8 has 3 beats; Measure 9 has 3 beats; Measure 10 has 0 beats; Measure 11 has 0 beats; Measure 12 has 0 beats; Measure 13 has 3 beats; Measure 14 has 0 beats; Measure 15 has 2 beats; Measure 16 has 3 beats; Measure 17 has 3 beats; Measure 18 has 3 beats; Measure 19 has 3 beats; Measure 23 has 0 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 20; OCR 021.xml
+title: [Scan draft] Vol. 1 p. 20 - Rhythm studies
+time: 4/4
+tempo: 76
+
+[1] E4@down E4@down@stacc E4@down E4@down@stacc |
+[2] E4@down@stacc E4@down E4:2@down |
+[3] E4@down E4@down E4:2@down |
+[4] E4:4 |
+[5] E4:2@down E4@down E4@down |
+[6] E4:2@down E4@down E4@down |
+[7] E4:3@down r |
+[8] E4@down E4@down E4@down@tie r |
+[9] E4:2@down E4@down r |
+[10] r:4 |
+[11] r:4 |
+[12] r:4 |
+[13] E4:3@down r |
+[14] r:4 |
+[15] E4:2@down r:2 |
+[16] E4@down E4:2@down r |
+[17] E4@down E4@down E4@down r |
+[18] E4:2@down E4@down r |
+[19] E4:3@down r |
+[20] E4@down E4@down E4:1/2@down@bb E4:1/2@down@bc E4:1/2@down@bc E4:1/2@down@be@stacc |
+[21] E4@down@ten E4:1/2@down@bb E4:1/2@down@be E4@down@tie E4:1/2@down@bb E4:1/2@down@be |
+[22] E4@down E4@down@tie E4:1/2@down@bb@tie E4:1/2@down@be@tie E4@down |
+[23] r:4 |
+[24] E4@down E4@down E4@down E4@down |
+[25] E4:1/2@down@bb@stacc E4:1/2@down@be E4@down E4@down E4@down |
+[26] E4@down E4:1/2@down@bb E4:1/2@down@be E4@down E4@down |

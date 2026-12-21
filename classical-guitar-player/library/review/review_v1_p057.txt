@@ -1,0 +1,29 @@
+# Recognition issues: Measure 2 has 3.5 beats; Measure 10 has 4.5 beats; Measure 13 has 3.5 beats; Measure 15 has 3.5 beats; Measure 19 has 3.5 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 57; OCR 058.xml
+title: [Scan draft] Vol. 1 p. 57 - Allegro - Mauro Giuliani
+time: 4/4
+tempo: 76
+
+[1] A2:1/2@up@bb A3:1/2@up@bc@slur@stacc C4:1/2@up@bc A3:1/2@up@be@stacc E4:1/2@up@bb A3:1/2@up@bc@stacc C4:1/2@up@bc@stacc A3:1/2@up@be |
+[2] A2:1/2@up@bb A3:1/2@up@bc@stacc B2:1/2@up@bc A3:1/2@up@be@stacc C3:1/2@up@bb@slur A3:1/2@up@bc A3:1/2@up@be r:1/2 |
+[3] D3:1/2@up@bb@slur A3:1/2@up@bc D4:1/2@up@bc A3:1/2@up@be F4:1/2@up@bb A3:1/2@up@bc D4:1/2@up@bc A3:1/2@up@be |
+[4] D3:1/2@up@bb A3:1/2@up@bc E3:1/2@up@bc A3:1/2@up@be@slur F3:1/2@up@bb A3:1/2@up@bc D3:1/2@up@bc A3:1/2@up@be |
+[5] E3:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc G#3:1/2@up@be E4:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc G#3:1/2@up@be |
+[6] E3:1/2@up@bb G3:1/2@up@bc F3:1/2@up@bc G3:1/2@up@be E3:1/2@up@bb G3:1/2@up@bc D3:1/2@up@bc G3:1/2@up@be |
+[7] C3:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be |
+[8] B2:1/2@up@bb G3:1/2@up@bc D4:1/2@up@bc G3:1/2@up@be E4:1/2@up@bb G3:1/2@up@bc D4:1/2@up@bc G3:1/2@up@be |
+[9] A2:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be |
+[10] A2:1/2@up@bb A3:1/2@up@bc B2:1/2@up@bc A3:1/2@up@be D3@up@bb A3:1/2@up@bc A2:1/2@up@bc |
+[11] A3:1/2@up@be r:7/2 |
+[12] D3:1/2@up@bb A3:1/2@up@bc D4:1/2@up@bc A3:1/2@up@be F4:1/2@up@bb A3:1/2@up@bc D4:1/2@up@bc A3:1/2@up@be |
+[13] D3:1/2@up@bb A3:1/2@up@bc E3:1/2@up@bc A3:1/2@up@be F3:1/2@up@bb A3:1/2@up@bc D3:1/2@up@bc A3:1/2@up@be |
+[14] E3:1/3@up@bb A3:1/3@up@bc C4:1/3@up@bc A3:1/2@up@be E4:1/2@up@bb A3:1/2@up@bc@slur C4:1/2@up@bc A3:1/2@up@be r:1/2 |
+[15] E2:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be E4:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc A3:1/2@up@be@slur |
+[16] E3:1/3@up@bb A3:1/3@up@bc B3:1/3@up@bc A3:1/2@up@be E4:1/2@up@bb A3:1/2@up@bc B3:1/2@up@bc A3:1/2@up@be r:1/2 |
+[17] E2:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc G#3:1/2@up@be E4:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc G#3:1/2@up@be |
+[18] A2:1/2@up@bb@slur A3:1/2@up@bc@slur C4:1/2@up@bc E4:1/2@up@be E2:1/2@up@bb@slur G#3:1/2@up@bc D4:1/2@up@bc E4:1/2@up@be |
+[19] A2:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc E4:1/2@up@be E2:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc E4:1/2@up@be |
+[20] A2:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc E4:1/3@up@be E2:1/3@up@bb G3:1/3@up@bc D4:1/2@up@bc E4:1/2@up@be r:1/2 |
+[21] A2:1/2@up@bb A3:1/2@up@bc C4:1/2@up@bc E4:1/2@up@be E2:1/2@up@bb G#3:1/2@up@bc B3:1/2@up@bc E4:1/2@up@be |
+[22] (A2,A3):4 |

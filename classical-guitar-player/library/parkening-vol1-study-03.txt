@@ -1,0 +1,14 @@
+# Source: Volume 1, printed page 22 (transcribed from the supplied scan).
+# Tempo is an editorial practice setting.
+title: Parkening Guitar Method Vol. 1 - Study 3
+time: 3/4
+tempo: 72
+
+[1] 6.0:2=E2 6.0=E2 |
+[2] 5.0:2=A2 5.0=A2 |
+[3] 4.0=D3 4.0=D3 4.0=D3 |
+[4] 5.0:3=A2 |
+[5] 5.0=A2 4.0=D3 4.0=D3 |
+[6] 5.0=A2 4.0=D3 4.0=D3 |
+[7] 6.0=E2 6.0=E2 6.0=E2 |
+[8] 5.0:3=A2 |

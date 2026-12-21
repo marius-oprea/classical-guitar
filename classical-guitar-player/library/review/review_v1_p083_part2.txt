@@ -1,0 +1,34 @@
+# Recognition issues: Key signature changes require review; Some extra voices were omitted; consult source XML
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 83; OCR 084.mvt2.xml
+title: [Scan draft] Vol. 1 p. 83 - Fur Elise and Scottish Folk Song (recognition segment 2)
+time: 4/4
+key: G
+tempo: 76
+voices: polyphonic
+
+[1] D3:2@up D3:2@up |
+[2] D3:2@up@stacc D3@up D3:1/2@up@bb F#3:1/2@up@be |
+[3] G3@up@stacc G3:1/2@up@bb A3:1/2@up@be A3:1/2@up@bb G3:1/2@up@be r |
+[4] A3@up A3@up (G3,G4)@up r |
+[5] G3@up G3@up G3@up@ten B3:1/2@up@bb D4:1/2@up@be |
+[6] E4:2@up D4@up@slur r |
+[7] E4@up E4:1/2@up@bb D4:1/2@up@be B3@up D4@up |
+[8] C4:1/2@up@bb B3:1/2@up@be A3:1/2@up@bb G3:1/2@up@be E3@up@ten D3@up |
+[9] G3@up B3:1/2@up@bb D4:1/2@up@be E4@up D4:1/2@up@bb B3:1/2@up@be |
+[10] A3:2@up (G3,A3):2@up |
+[11] G3:4 |
+[12] (D3,G3):4@stacc |
+v2:
+[1] G2:2@down G2:2@down |
+[2] r:2 G2:2@down |
+[3] D3:2@down (G2,D3):2@down |
+[4] r:2 E3@up D3:1/2@up@bb F#3:1/2@up@be |
+[5] (G2,D3):2@down (G2,D3):2@down |
+[6] (G2,D3):2@down (G2,D3):2@down |
+[7] (G2,D3):2@down (G2,D3):2@down |
+[8] (G2,D3):2@down G2:2@down |
+[9] (G2,D3):2@down D3:3/2@down r:1/2 |
+[10] (G2,D3):2@down (G2,D3):2@down |
+[11] (G2,D3):2@down (G2,D3):2@down |
+[12] r:4 |

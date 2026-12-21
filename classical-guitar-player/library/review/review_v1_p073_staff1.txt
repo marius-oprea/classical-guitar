@@ -1,0 +1,34 @@
+# Recognition issues: Time signature assumed 4/4; Measure 1 has 8 beats; Measure 2 has 3 beats; Measure 5 has 3.333 beats; Measure 6 has 3.667 beats; Measure 8 has 3 beats; Measure 9 has 5 beats; Measure 10 has 6 beats; Measure 12 has 5 beats; Measure 13 has 6 beats; Measure 14 has 6 beats; Measure 17 has 4.5 beats; Measure 18 has 3 beats; Measure 19 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 73; OCR 074.xml
+title: [Scan draft] Vol. 1 p. 73 - Duet Fourteen - Bourree continuation (recognition staff 1)
+time: 4/4
+key: F
+tempo: 76
+
+[1] r:4 |
+[2] r:4 |
+[3] r:3 r |
+[4] r:4 |
+[5] r:4 |
+[6] r:10/3 r:2/3 |
+[7] r:11/3 r:1/3 |
+[8] r:4 |
+[9] r:3 r |
+[10] r:4 |
+[11] r r:3 |
+[12] r:4 |
+[13] r:2 r:2 |
+[14] r:4 |
+[15] Bb3@down (D3,Bb3)@down (C3,D3,E3,C4)@down D4@down |
+[16] A3@up r:3 |
+[17] Bb3:1/2@down@bb D4:1/2@down@be (D3,C4)@down@stacc E4@down (E3,D4)@down |
+[18] F4@down E4:1/2@down@bb G4:1/2@down@be@ten r:2 |
+[19] F4@down (E3,E3,A4)@down (F3,E4)@down A4@down |
+[20] F4:1/2@down@bb A4:1/2@down@bc E4:1/2@down@bc A4:1/2@down@be r:2 |
+[21] F4:1/2@down@bb G4:1/2@down@bc F4:1/2@down@bc G4:1/2@down@be F4:1/2@down@bb G4:1/2@down@bc F4:1/2@down@bc G4:1/2@down@be |
+[22] r:4 |
+[23] r:4 |
+[24] r:1/2 r:7/2 |
+[25] r:3 r |
+[26] r:3 r |

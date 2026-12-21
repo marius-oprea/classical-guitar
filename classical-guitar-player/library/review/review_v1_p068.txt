@@ -1,0 +1,57 @@
+# Recognition issues: Key signature changes require review; Measure 1 has 1 beats; Measure 8 has 2 beats; Measure 16 has 2 beats; Measure 17 has 1 beats; Measure 24 has 4 beats; Measure 31 has 2 beats; Measure 32 has 1 beats; Measure 33 has 1 beats; Measure 40 has 2 beats; Measure 47 has 2 beats; Measure 48 has 1 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 68; OCR 069.xml
+title: [Scan draft] Vol. 1 p. 68 - American Folk Song - transpositions
+time: 3/4
+key: A
+tempo: 76
+
+[1] G3@up@stacc r:2 |
+[2] G3@up C4@down D4@down |
+[3] E4:2@down C4:1/2@down@bb B3:1/2@down@be |
+[4] (G3,B3)@up F4@down F4@down |
+[5] F4:2@down (F3,E4)@down |
+[6] G4:2@down C4:1/2@down@bb C4:1/2@down@be |
+[7] E2@down D2@down E2@down |
+[8] F2:2@down@tie r |
+[9] F2:2@down B1@up |
+[10] B1@up E2@down F2@down |
+[11] C2@up A2@down A2@down |
+[12] F4:2@down F4:1/2@down@bb F4:1/2@down@be |
+[13] E4:2@down D4:1/2@down@bb C4:1/2@down@be |
+[14] B3@down C4@down D4@down |
+[15] C4:3@down@tie |
+[16] C4@down r r |
+[17] E3@up r:2 |
+[18] E3@up A3@up B3@down |
+[19] C#4:2@down A3@up |
+[20] F#3@up D4@down D4@down |
+[21] D4:2@down C#4:1/2@down@bb D4:1/2@down@be |
+[22] E4:2@down A3:1/2@up@bb A3:1/2@up@be |
+[23] A3@up G#3@up A3@up |
+[24] C#4:2@down B3@down@tie |
+[25] B3@down r:2 |
+[26] E3@up A3@up B3@down |
+[27] C#4:2@down A3:1/2@up@bb G#3:1/2@up@be |
+[28] F#3@up D4@down@tie D4@down |
+[29] D4:2@down D4:1/2@down@bb D4:1/2@down@be |
+[30] C#4:2@down@ten B3:1/2@up@bb A3:1/2@up@be |
+[31] G#3@up A3@up B3@down |
+[32] A3:2@up@tie r |
+[33] A3@up r:2 |
+[34] F4@up r:2 |
+[35] F4@up Bb4@down C5@down |
+[36] D5:2@down Bb4:1/2@up@bb A4:1/2@up@be |
+[37] G4@up Eb5@down Eb5@down |
+[38] Eb5:2@down D5:1/2@down@bb Eb5:1/2@down@be |
+[39] F5:2@down Bb4:1/2@down@bb Bb4:1/2@down@be |
+[40] Bb3@down@ten A3@up Bb3@down |
+[41] C4:2@down@tie r |
+[42] C4:2@down F3@up |
+[43] D4:2@down Bb3:1/2@up@bb A3:1/2@up@be |
+[44] G3@up Eb4@down Eb4@down |
+[45] Eb4:2@down Eb4:1/2@down@bb Eb4:1/2@down@be |
+[46] D4:2@down C4:1/2@down@bb Bb3:1/2@down@be |
+[47] A3@up Bb3@down C4@down |
+[48] Bb3:2@down r |
+[49] Bb3@down r:2 |

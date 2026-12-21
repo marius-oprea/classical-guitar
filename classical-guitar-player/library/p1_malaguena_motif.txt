@@ -1,0 +1,8 @@
+title: [Vol. 1 Starter] Malagueña Open-String Cadence
+time: 3/4
+tempo: 84
+
+[1] 6.0@p@acc 5.0@i 4.0@m |
+[2] 3.0@p 2.0@i 1.0@m |
+[3] 2.0@i 3.0@p 4.0@p |
+[4] 6.0:3@vib |

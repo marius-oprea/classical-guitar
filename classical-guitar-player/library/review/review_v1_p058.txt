@@ -1,0 +1,79 @@
+# Recognition issues: Time signature changes require review; Some extra voices were omitted; consult source XML; Measure 5 has 4.25 beats; Measure 8 has 3.5 beats; Measure 12 has 3.5 beats; Measure 16 has 3.5 beats; Measure 17 has 1 beats; Measure 18 has 3 beats; Measure 19 has 3 beats; Measure 20 has 3 beats; Measure 21 has 3 beats; Measure 22 has 3 beats; Measure 23 has 3 beats; Measure 24 has 3 beats; Measure 25 has 3 beats; Measure 26 has 2 beats; Measure 27 has 3 beats; Measure 28 has 3 beats; Measure 29 has 2 beats; Measure 30 has 3 beats; Measure 31 has 3 beats; Measure 32 has 3 beats; Measure 33 has 3 beats; Measure 34 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 58; OCR 059.xml
+title: [Scan draft] Vol. 1 p. 58 - Ode to Joy and Spanish Waltz
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] E4@up@stacc E4@up@stacc F4@up G4@up |
+[2] G4@up F4@up@slur E4@up D4@up |
+[3] C4@up@stacc C4@up D4@up E4@up |
+[4] E4:3/2@up D4:1/2@up D4:2@up |
+[5] E4@up E4@up F4@up G4@up |
+[6] r:4 |
+[7] G4@up F4@up E4@up r |
+[8] C4@up C4@up@ten D4@up E4@up |
+[9] D4@up C4:1/2@up C4:2@up r:1/2 |
+[10] D4@up D4@up E4@up C4@up |
+[11] D4:1/2@up@bb G3:1/2@up@bc E4:1/2@up@bc F4:1/2@up@be E4@up C4@up |
+[12] D4:1/2@up@bb G3:1/2@up@bc E4:1/2@up@bc@arp F4:1/2@up@be E4:1/2@up@bb@ten G3:1/2@up@bc D4:1/2@up@bc G3:1/2@up@be |
+[13] C4@up D4@up@ten r:2 |
+[14] E4@up E4@up F4@up G4@up |
+[15] (F4,A4)@up F4@up E4@up D4@up |
+[16] C4@up C4@up r:2 |
+[17] D4@up C4:1/2@up C4:2@up r:1/2 |
+[18] E3@up r:3 |
+[19] A3:1/2@up@bb@stacc G3:1/2@up@bc A3:1/2@up@bc@stacc B3:1/2@up@bc D4:1/2@up@be@slur r:3/2 |
+[20] E4@up@stacc A3@up E4@up r |
+[21] F4@up A3@up F4@up r |
+[22] A3:1/2@up@bb G#3:1/2@up@bc G#3:1/2@up@bc B3:1/2@up@bc C4:1/2@up@bc D4:1/2@up@be r |
+[23] E4@up A3@up E4@up r |
+[24] D4@up@ten C4@up@stacc B3@up r |
+[25] A3:2@up@ten E3@up r |
+[26] A2:2@down G3@up r |
+[27] C4@up C4@up r:2 |
+[28] D4@up G3@up D4@up r |
+[29] E4@up D4@up C4@up r |
+[30] B3@up@ten D4@up r:2 |
+[31] C4@up G3@up C4@up r |
+[32] B2:3@down r |
+[33] E4@up@ten D4@up C4@up@slur r |
+[34] B3:2@up E3@up@stacc r |
+[35] A3:3@up@ten r |
+v2:
+[1] C3:1/2@down@bb G3:1/2@down@bc@stacc C3:1/2@down@bc G3:1/2@down@be@stacc D3:1/2@down@bb G3:1/2@down@bc E3:1/2@down@bc G3:1/2@down@be |
+[2] E3:1/2@down@bb G3:1/2@down@bc D3:1/2@down@bc G3:1/2@down@be C3:1/2@down@bb G3:1/2@down@bc B2:1/2@down@bc G3:1/2@down@be |
+[3] r A2@down B2:1/2@down@bb G3:1/2@down@bc C3:1/2@down@bc G3:1/2@down@be |
+[4] C3:1/2@down@bb G3:1/2@down@be G3@down B2:2@down |
+[5] C3:1/2@down@bb G3:1/2@down@bc C3:1/2@down@bc G3:1/2@down@be D3:1/2@down@bb F3:1/2@down@bc E3:3/4@down@bc G3:1/4@down@be@tie |
+[6] G3:1/4@down r:15/4 |
+[7] E3:1/2@down@bb G3:1/2@down@bc D3:1/2@down@bc G3:1/2@down@be C3:1/2@down@bb G3:1/2@down@bc B2:1/2@down@bc G3:1/2@down@be |
+[8] A2@down G3@down G3@down G3@down |
+[9] B2:1/2@down@bb G3:1/2@down@be G3@down r:2 |
+[10] B2:1/2@down@bb G3:1/2@down@bc B2:1/2@down@bc G3:1/2@down@be C3:1/2@down@bb G3:1/2@down@bc A2:1/2@down@bc G3:1/2@down@be |
+[11] r:2 C3@down G3@down@slur |
+[12] r:4 |
+[13] A2:1/2@down@bb A3:1/2@down@bc D3:1/2@down@be G2:2@down r:1/2 |
+[14] C3:1/2@down@bb G3:1/2@down@bc C3:1/2@down@bc G3:1/2@down@be D3:1/2@down@bb@slur G3:1/2@down@bc E3:1/2@down@bc G3:1/2@down@be |
+[15] E3:1/2@down@bb G3:1/2@down@bc D3:1/2@down@bc G3:1/2@down@be C3:1/2@down@bb G3:1/2@down@bc G3:1/2@down@be@slur r:1/2 |
+[16] A2:1/2@down@bb G3:1/2@down@bc A2:1/2@down@bc G3:1/2@down@be B2:1/2@down@bb G3:1/2@down@bc C3:1/2@down@bc G3:1/2@down@be |
+[17] B2:1/2@down@bb G3:1/2@down@be G3@down@slur r:2 |
+[18] r:4 |
+[19] A2:3@down@ten r |
+[20] A2:2@down r:2 |
+[21] D3:3@down r |
+[22] A2:3@down r |
+[23] A2:3@down r |
+[24] r:4 |
+[25] r:4 |
+[26] r:4 |
+[27] C3:2@down r:2 |
+[28] B2:2@down r:2 |
+[29] A2:3@down r |
+[30] r:4 |
+[31] C3:3@down r |
+[32] r:4 |
+[33] r:4 |
+[34] E2:3@down@ten r |
+[35] r:4 |

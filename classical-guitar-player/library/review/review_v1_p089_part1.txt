@@ -1,0 +1,42 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 1 has 1 beats; Measure 4 has 5 beats; Measure 5 has 3 beats; Measure 6 has 1 beats; Measure 8 has 3 beats; Measure 11 has 3.333 beats; Measure 12 has 3.75 beats; Measure 13 has 5 beats; Measure 14 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 89; OCR 090.mvt1.xml
+title: [Scan draft] Vol. 1 p. 89 - Bourree and Theme (recognition segment 1)
+time: 2/2
+key: A
+tempo: 76
+voices: polyphonic
+
+[1] A3@up r:3 |
+[2] A3@up B3@up B3@up r |
+[3] A3:1/2@up@bb B3:1/2@up@be C#4@up@tie C#4@up@ten A3@up |
+[4] D3:2@down B3@up@ten r@ferm |
+[5] r:4 |
+[6] A3:2@up@ten r:2 |
+[7] E4@up r:3 |
+[8] E4@up F#4@up@tie F#4@up@ten E4@up |
+[9] D4:1/2@up@bb C#4:1/2@up@be B3@up D4@up r |
+[10] E4@up@ten D4@up@tie@ten D4@up C#4@up |
+[11] B3:3/4@up@bb A3:1/2@up@be G#3:1/2@up@bb F#3:3/4@up@be E3:1/2@up@bb D3:1/2@up@be r:1/2 |
+[12] A3:2/3@up B3:2/3@up@tie B3:2/3@up G#3@up r |
+[13] A3:1/4@up@bb B3:1/2@up@be@ten C#4@up@tie C#4@up A3@up r:1/4 |
+[14] D3:2@down B3@up E3@up |
+[15] r:4 |
+[16] A3:2@up r:2 |
+v2:
+[1] C#3@down r:3 |
+[2] D3:2@down E3:2@down |
+[3] F#3:2@down C#3:2@down |
+[4] r:3 E3@down@stacc@tie |
+[5] E3@down@stacc r:3 |
+[6] r E3@down A2@down r |
+[7] A3@down r:3 |
+[8] D4:2@down C#4:2@down |
+[9] B3:2@down r:2 |
+[10] G#3:2@down (F#2,A3):2@down |
+[11] E2:3@down C#3@down |
+[12] D3:2@down r:2 |
+[13] F#3:2@down r:2 |
+[14] r:3 E2@down@ten@tie |
+[15] E2@down@ten r:3 |
+[16] (B2,E3):2@down r:2 |

@@ -1,0 +1,23 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 5 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 80; OCR 081.mvt1.xml
+title: [Scan draft] Vol. 1 p. 80 - Andante and Etude (recognition segment 1)
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] C4@up G3@up C4@up@ten E4@up |
+[2] G4@up@ferm E4@up C4@up G3@up |
+[3] A3@up F4@up D4@up C4@up |
+[4] G2@up D2@up G2@up B2@up |
+[5] D3@up B2@up D2@up r |
+[6] E2:2/3@up A2:4/3@up F2@up r |
+[7] G2:4 |
+v2:
+[1] C3:4 |
+[2] r:3 E3@down@ten |
+[3] F3:4@ten |
+[4] B1:4 |
+[5] B1:3@down r |
+[6] C2:2@down D2:2@down |
+[7] G1@down D2@down B1@down G1@down |

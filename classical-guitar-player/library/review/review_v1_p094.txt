@@ -1,0 +1,76 @@
+# Recognition issues: Key signature changes require review; Some extra voices were omitted; consult source XML; Time signature assumed 4/4; Measure 1 has 6 beats; Measure 2 has 4.25 beats; Measure 3 has 3.5 beats; Measure 4 has 3.5 beats; Measure 6 has 3.5 beats; Measure 8 has 4.5 beats; Measure 9 has 3 beats; Measure 10 has 3 beats; Measure 12 has 4.5 beats; Measure 13 has 4.75 beats; Measure 15 has 3 beats; Measure 16 has 3 beats; Measure 17 has 3.5 beats; Measure 18 has 4.5 beats; Measure 19 has 4.25 beats; Measure 20 has 3.5 beats; Measure 22 has 3.5 beats; Measure 23 has 3.5 beats; Measure 24 has 4.25 beats; Measure 25 has 2 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 94; OCR 095.xml
+title: [Scan draft] Vol. 1 p. 94 - Jesu, Joy of Man's Desiring
+time: 4/4
+key: G
+tempo: 76
+voices: polyphonic
+
+[1] G2@down G3:1/2@up@bb@slur A3:1/2@up@be B3:1/3@up@bb D4:1/3@up@bc C4:1/3@up@be C4@up |
+[2] E4@up D4@up@ten r:2 |
+[3] D4:1/2@up@bb G4:3/4@up@bc F#4:1/2@up@be G4:1/3@up@bb D4:1/3@up@bc B3:1/3@up@be G3:1/2@up@bb@ten A3:1/2@up@bc B3:1/4@up@be@tie |
+[4] B3:1/4@up r:15/4 |
+[5] C4:1/2@up@bb D4:1/3@up@bc E4:1/3@up@be r:17/6 |
+[6] F#3:1/2@up@bb G3:1/2@up@bc A3:1/2@up@be r:5/2 |
+[7] B3:1/3@up@bb G3:1/3@up@bc A3:1/3@up@be B3:1/2@up@bb@ten D4:1/2@up@bc@slur C4:1/2@up@be@tie C4:1/2@up@bb E4:1/2@up@bc@ten D4:1/2@up@be |
+[8] D4:1/2@up@bb G4:1/3@up@bc F#4:1/3@up@be@ten r:17/6 |
+[9] G1:1/2@up@bb F2:1/2@up@bc E2:1/2@up@be r:5/2 |
+[10] B1:1/2@up@bb D2:1/2@up@bc F2:1/2@up@be B2:1/2@up@bb F2:1/2@up@bc D2:1/2@up@be B1:1/2@up@bb D2:1/2@up@bc |
+[11] F2:1/2@up@be r:7/2 |
+[12] (F1,B1,D2):2@up (G1,B1,E2)@up@ten r |
+[13] (F1,C2,F2):2@up (F1,C2,F2)@up r |
+[14] r:3 (D2,G2,B2)@up |
+[15] A2:1/2@up@bb D2:1/2@up@bc E2:1/2@up@be F#2:1/2@up@bb A2:1/2@up@bc G2:1/2@up@be A2:1/2@up@bb C3:1/2@up@bc |
+[16] B2:1/2@up@be r:7/2 |
+[17] C3:1/2@up@bb@ten A2:1/2@up@bc F#2:1/2@up@be r:1/4 D2:1/2@up@bb F#2:1/2@up@bc A2:1/2@up@be C3:1/2@up@bb B2:1/4@up@bc@tie |
+[18] B2:1/4@up A2:1/2@up@be r:13/4 |
+[19] r:3 (E2,G2,C3)@up |
+[20] (D3,G3,D4):2@up (G3,B3)@up r |
+[21] A3:1/2@up@bb@slur B3:1/4@up@bc@slur C4:1/4@up@be B3@up@slur A3@up r |
+[22] G3:1/2@up@bb@ten B3:1/2@up@bc A3:1/2@up@be@ten r:5/2 |
+[23] G3:1/2@up@bb@stacc B3:1/2@up@bc D4:1/2@up@be G4:1/2@up D4@up B3@up |
+[24] r:4 |
+[25] F3:1/2@up@bb D3:3/4@up@bc B2:1/2@up@be G2:1/2@up@bb B2:1/2@up@bc D3:1/2@up@be r:3/4 |
+[26] r:4 |
+[27] F#2:1/2@up@bb@slur A2:1/2@up@bc C3:1/2@up@be r:5/2 |
+[28] C3:1/2@up@bb@ten A2:1/2@up@bc F#2:1/2@up@be@slur (F#2,F#3,G3)@up C3:1/2@up@bb@ten B2:1/2@up@bc A2:1/2@up@be |
+[29] B2:1/2@up@bb G2:1/2@up@bc A2:1/2@up@be r:5/2 |
+[30] D3:1/2@up@bb@ten G3:1/2@up@bc F#3:1/2@up@be r:5/2 |
+[31] E2:1/2@up@bb D3:1/2@up@bc C3:1/2@up@be r:5/2 |
+[32] r:4 |
+[33] (B1,D2,G2):2@up r:2 |
+v2:
+[1] r:2 (G2,D3,G3)@down (C3,E3,G3):2/3@down r:1/3 |
+[2] r:4 |
+[3] r:7/4 (E3,G3,B3)@down E2@down r:1/4 |
+[4] r:4 |
+[5] (A2,E3,A3)@down@ten (B2,D3,G3)@down (C3,E3)@down r |
+[6] A2@down@ten F#2@down D3@down r |
+[7] (G2,D3,G3)@down (E3,G3)@down r:2 |
+[8] r G4:1/3@up@bb D4:1/3@up@bc B3:1/3@up@be G3:1/2@up@bb A3:1/2@up@bc B3:1/2@up@be r:1/2 |
+[9] r D2:1/2@up@bb C2:1/2@up@bc B1:1/2@up@be F1:1/2@up@bb@ferm@stacc B1:1/2@up@bc A1:1/2@up@be |
+[10] B0:3@down r |
+[11] r:4 |
+[12] B0@down@ten A0@down@ten G0@down r |
+[13] A0@down G0@down@slur@ten A0@down r |
+[14] (E2,G2,C3):2@up@ten F#1@down G1@down |
+[15] F#1:2@down r:2 |
+[16] r:4 |
+[17] r:13/4 D2:3/4@down@tie |
+[18] D2:1/4@down r:15/4 |
+[19] (D2,G2,B2):2@up F#1@down@ten E1@down |
+[20] B2@down G2@down E3@down r |
+[21] (C3,E3)@down D3@down (F#2,D3)@down r |
+[22] G2@down (G2,D3,G3)@down@ten (C3,E3,G3)@down r |
+[23] r (D3,F#3):2@up G3:1/2@up@bb B3:1/2@up@bc |
+[24] D4:1/2@up@be r:7/2 |
+[25] r:11/4 E3:1/2@up@bb C3:1/2@up@bc@ten A2:1/4@up@be@ten@tie |
+[26] A2:1/4@up@ten r:15/4 |
+[27] G1@down G1@down G1@down r |
+[28] G1@down G1@down r:2 |
+[29] (G1,D2,G2)@down (E1,E2,G2)@down (C2,E2,G2)@down r |
+[30] r G3:1/3@up@bb D3:1/3@up@bc B2:1/3@up@be G2:1/2@up@bb A2:1/2@up@bc B2:1/2@up@be r:1/2 |
+[31] r Bb2:1/2@up@bb A2:1/2@up@bc G2:1/2@up@be D2:1/2@up@bb G2:3/4@up@bc F#2:1/4@up@be@tie |
+[32] F#2:1/4@up r:15/4 |
+[33] G1:2@down r:2 |

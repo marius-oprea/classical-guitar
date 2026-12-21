@@ -1,0 +1,17 @@
+# Recognition issues: Measure 7 has 3 beats; Measure 9 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 34; OCR 035.mvt2.xml
+title: [Scan draft] Vol. 1 p. 34 - Rhythm and two-voice examples (recognition segment 2)
+time: 4/4
+tempo: 76
+
+[1] G2@down G2@down@tie G2@down@tie G2@down@stacc |
+[2] G2@down G2:2@down G2@down |
+[3] A3:4 |
+[4] C4:2@up A3:2@up |
+[5] B3:4 |
+[6] D4:2@up B3:2@up |
+[7] A2@down A2@down A2@down r |
+[8] r A2@down r A2@down |
+[9] E2@down E2@down@ten E2@down r |
+[10] r E2@down r E2@down |

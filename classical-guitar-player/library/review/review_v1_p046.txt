@@ -1,0 +1,27 @@
+# Recognition issues: Time signature changes require review; Measure 1 has 8 beats; Measure 5 has 5 beats; Measure 6 has 2 beats; Measure 7 has 2 beats; Measure 8 has 3 beats; Measure 9 has 3 beats; Measure 10 has 3 beats; Measure 11 has 3 beats; Measure 12 has 3 beats; Measure 13 has 3 beats; Measure 14 has 3 beats; Measure 15 has 3 beats; Measure 16 has 2 beats; Measure 17 has 3 beats; Measure 18 has 3 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 46; OCR 047.xml
+title: [Scan draft] Vol. 1 p. 46 - Study 21, Fandango and Natural Scale
+time: 4/4
+tempo: 76
+
+[1] E2:4@ten |
+[2] G2:4 |
+[3] E2@up E2@up E2:2@up |
+[4] F2:1/2@up@bb F2:1/2@up@bc F2:1/2@up@bc F2:1/2@up@be F2:2@up |
+[5] G2:1/2@up@bb G2:1/2@up@bc G2:1/2@up@bc G2:1/2@up@be F2:1/2@up@bb F2:1/2@up@bc F2:1/2@up@bc F2:1/2@up@be |
+[6] E2@up G2@up F2:1/2@up@bb F2:1/2@up@be E2@up@tie |
+[7] E2@up r:3 |
+[8] A2:2/3@up C3:2/3@up A2:2/3@up r:2 |
+[9] B2:2@up r:2 |
+[10] F2@up G2@up F2@up r |
+[11] E2:2@up E2@up r |
+[12] A2@up C3@up A2@up r |
+[13] G2@up B2:2@up r |
+[14] E2@up F2@up G2@up r |
+[15] E2@up F2@up G2@up r |
+[16] A2@up@marc B2@up C3@up r |
+[17] D3@up E3@up F3@up r |
+[18] G3@up A3@up@marc r:2 |
+[19] B3@down C4@down D4@down r |
+[20] E4@down@slur F4@down G4@down r |

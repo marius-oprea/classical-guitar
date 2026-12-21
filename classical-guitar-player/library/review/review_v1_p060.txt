@@ -1,0 +1,43 @@
+# Recognition issues: Some extra voices were omitted; consult source XML; Measure 2 has 3.5 beats; Measure 4 has 3 beats; Measure 8 has 2.333 beats; Measure 17 has 2.667 beats
+# Unverified optical recognition. Check pitches, rhythm and barlines against the scan.
+# Source: Parkening Vol. 1, printed page 60; OCR 061.xml
+title: [Scan draft] Vol. 1 p. 60 - Duet Twelve - In the Hall of the Mountain King
+time: 4/4
+tempo: 76
+voices: polyphonic
+
+[1] r (E2,G2,G3):2@up@stacc (A2,A3)@up@stacc |
+[2] r:3/2 A2@up F2@up r:1/2 |
+[3] E2@up@slur G2@up (A2,A3)@up B2@up@stacc |
+[4] D3@up B2@up@stacc (B2,B3)@up r |
+[5] B2:1/2@up@bb C#3:1/2@up@be D3:1/2@up@bb@stacc E3:1/2@up@be@stacc F3:1/2@up@bb@stacc D3:1/2@up@be F3@up |
+[6] r G3@up F#3:1/2@up@bb@stacc D3:1/2@up@be F#3@up |
+[7] G3:1/2@up@bb D3:1/2@up@be G3@up F3@up r |
+[8] r B3:1/3@up@bb G3:1/3@up@be r:7/3 |
+[9] r (F3,A3,B3)@up r:2 |
+[10] r:2 B3:1/2@up@bb G3:1/2@up@be@ferm B3:1/2@down@bb@stacc E4:1/2@down@be@stacc |
+[11] D4:1/2@down@bb B3:1/2@down@be@stacc G3:1/2@up@bb@stacc B3:1/2@up@be D4@down r |
+[12] E3:1/2@down@bb F3:1/2@down@be@stacc G3:1/2@down@bb A3:1/2@down@be G3@down B3@down |
+[13] C4:1/2@down@bb@stacc G3:1/2@down@be@stacc C4@down@stacc G3:2@up |
+[14] E3:1/2@down@bb F3:1/2@down@be@stacc G3:1/2@down@bb@ten A3:1/2@down@be B#3:1/2@down@bb G3:1/2@down@be B#3@down |
+[15] r B2@up E2@up B2@up |
+[16] A2:1/2@up@bb F#2:1/2@up@be A2@up A2:1/2@up@bb F2:1/2@up@be A2@up |
+[17] (F3,A3,B3):2/3@up (E3,A3,B3):2/3@up (E3,G3,B3):2/3@up r:2 |
+v2:
+[1] E2@up@stacc r:1/4 G3@down@stacc r:7/4 |
+[2] A#2:1/2@up@stacc F1@up B0@up F1@up r:1/2 |
+[3] B0@up r:3 |
+[4] D1@up A1@up (A1,D2,F2)@up r |
+[5] A1@up E3@down E2@up D2@down |
+[6] F1@up@stacc C2@up A1@up C2@up |
+[7] F1@up C#2@up A1@up@slur@ten C#2@up |
+[8] E3:1/3@up@bb@stacc F3:1/3@up@be G3:1/3@up@bb@stacc A3:1/3@up@be B3@down r:5/3 |
+[9] A3:1/2@up@bb@stacc F3:1/2@up@be A3@up@tie@slur A3:1/2@up@bb F3:1/2@up@be@slur@stacc A3@up |
+[10] E3:1/2@up@bb@stacc F#3:1/2@up@be G3@up (Ab3,G4)@up r |
+[11] G2@up (D3,G3,B3)@up G2@up@slur (D3,G3,B3)@up |
+[12] r E2@up A1@up C#2@up |
+[13] F1@up r:3 |
+[14] r:2 A1@up C2@up |
+[15] E2:1/2@up@bb F#2:1/2@up@be G2:1/2@up@bb A2:1/2@up@be B2:1/2@up@bb G2:1/2@up@be B2@up |
+[16] E2@up B2@up E2@up B2@up |
+[17] r:2/3 G2:1/2@up@bb F#2:1/2@up@be (G3,B3,E4)@down r:4/3 |

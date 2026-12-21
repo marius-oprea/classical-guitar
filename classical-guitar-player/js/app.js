@@ -201,6 +201,7 @@ function restoreEditHistory(delta){
  if(ed.readOnly||next<0||next>=editHistory.length)return;
  historyIndex=next;restoringHistory=true;
  ed.value=editHistory[next];selectedEditorNoteIdx=null;selectedSource=null;
+ selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;setPendingPreviewPlacement(null);
  validateEditorLive({syncDraftScore:false});restoringHistory=false;
  queueDraftRecovery();updateHistoryButtons();
 }
@@ -239,6 +240,8 @@ let EV=[],PLAY_EV=[],END=0,COUNT=4,BAR=4,TS=[4,4],cur=Object.keys(LIB)[0];
 let SCORE_METERS=[];
 let edKey=cur,edBase='',edMode=null,edReturnKey=cur;
 let selectedEditorNoteIdx=null,selectedSource=null,lastMovedNoteIdx=null;
+let selectedPreviewMeterIdx=null,selectedPreviewBoundary=null,pendingPreviewPlacement=null;
+let editorPreviewHitAreas=[],previewGhostLayer=null,previewPointerClient=null;
 let t=-4,playing=false,last=0,bpm=76,fired=-1,nextI=0,lastTick=-99,lastMetroBeat=-999,lastStatus='';
 let lastRenderFired=-2,lastRenderNextI=-2,lastRenderPlaying=false;
 let scoreBeatToX=beat=>beat;
@@ -1757,6 +1760,14 @@ function applyEditorSelectionGlow(){
    requestAnimationFrame(()=>g.classList.add('ed-moved'));
   }
  });
+ editorStaff.querySelectorAll('[data-edit-boundary]').forEach(el=>{
+  el.classList.toggle('ed-sel-boundary',selectedPreviewBoundary!==null&&
+   Math.abs(+el.getAttribute('data-edit-boundary')-selectedPreviewBoundary)<1e-4);
+ });
+ editorStaff.querySelectorAll('[data-edit-meter-index]').forEach(el=>{
+  el.classList.toggle('ed-sel-meter',selectedPreviewMeterIdx!==null&&
+   +el.getAttribute('data-edit-meter-index')===selectedPreviewMeterIdx);
+ });
  lastMovedNoteIdx=null;
 }
 
@@ -1775,6 +1786,8 @@ function updatePaperViewport(w,h,initialH){
 }
 function renderEditorStaff(txt){
  edStaffWrap.classList.toggle('hidden',!edFullStaff.checked);
+ editorPreviewHitAreas=[];
+ previewGhostLayer=null;
  if(!edFullStaff.checked)return;
  while(editorStaff.firstChild)editorStaff.removeChild(editorStaff.firstChild);
  let parsed;
@@ -1856,14 +1869,15 @@ function renderEditorStaff(txt){
  updatePaperViewport(w,totalH,top+rowH+30);
  for(let j=0;j<pageRows.length;j++){
   const r=pageRows[j];
-  const editorStaff=mkEl('g',{transform:`translate(${leftMargin} ${top+j*rowH+tagExtra})`},pageRoot);
+  const rowRootY=top+j*rowH+tagExtra;
+  const editorStaff=mkEl('g',{transform:`translate(${leftMargin} ${rowRootY})`},pageRoot);
   const row=layout.rows[r],oy=0,rStart=row.start,rEnd=row.end,mInRow=row.bars.length;
   const toRow=x=>startX-16+(x-row.x)*previewWidth/ROW_WIDTH;
   const rowBeatX=b=>toRow(layout.boundary(b));
   const rowEventX=e=>toRow(e._engraveX);
   const rowEndX=toRow(row.x+row.width);
   if(r===0){
-   const tmEl=mkEl('text',{x:56,y:oy+edStaffTop-10,class:'tempo-mark'},editorStaff);
+   const tmEl=mkEl('text',{x:8,y:oy+edStaffTop-32,class:'tempo-mark'},editorStaff);
    tmEl.textContent=tempoMarkingText(parsed.bpm||bpm)+(capoSemi?` · C${capoSemi}`:'');
   }
   if(showStaff){
@@ -1871,10 +1885,14 @@ function renderEditorStaff(txt){
    drawTrebleClef(editorStaff,oy+edStaffBottom);
    mkEl('text',{x:28,y:oy+157,class:'ink octave8'},editorStaff).textContent='8';
    const ksW=drawKeySig(editorStaff,50,oy+edStaffBottom,STAFF_STEP,parsed.key||0);
+   if(ksW){
+    const keyTarget=mkEl('rect',{x:47,y:oy+edStaffTop-6,width:ksW+8,height:55,fill:'transparent',class:'preview-key-hit','data-edit-key':'true'},editorStaff);
+    keyTarget.setAttribute('aria-label','Select key signature');
+   }
    if(r===0||row.bars[0].change){
     const meter=row.bars[0].time||parsed.time;
-    mkEl('text',{x:56+ksW+14,y:oy+edStaffTop+17,class:'ink ts'},editorStaff).textContent=meter[0];
-    mkEl('text',{x:56+ksW+14,y:oy+edStaffTop+37,class:'ink ts'},editorStaff).textContent=meter[1];
+    mkEl('text',{x:56+ksW+14,y:oy+edStaffTop+17,class:'ink ts','data-edit-meter-index':row.bars[0].i},editorStaff).textContent=meter[0];
+    mkEl('text',{x:56+ksW+14,y:oy+edStaffTop+37,class:'ink ts','data-edit-meter-index':row.bars[0].i},editorStaff).textContent=meter[1];
    }
   }
   if(showTab){
@@ -1888,7 +1906,7 @@ function renderEditorStaff(txt){
    const meter=row.bars[m],bx=rowBeatX(meter.start);
    const type=m>0?barlineAt(MK,meter.start,Math.max(pos,pos2)):null;
    if(showStaff&&m>0&&meter.change){
-    [0,1].forEach(i=>{mkEl('text',{x:bx+15,y:oy+edStaffTop+17+i*20,class:'ink ts'},editorStaff).textContent=meter.time[i]});
+    [0,1].forEach(i=>{mkEl('text',{x:bx+15,y:oy+edStaffTop+17+i*20,class:'ink ts','data-edit-meter-index':meter.i},editorStaff).textContent=meter.time[i]});
    }
    if(showStaff){if(type)drawBarline(editorStaff,bx,oy+edStaffTop,oy+edStaffBottom,type);else mkEl('line',{x1:bx,x2:bx,y1:oy+edStaffTop,y2:oy+edStaffBottom,class:'stf'},editorStaff)}
    if(showTab){if(type)drawBarline(editorStaff,bx,oy+edTabStart,oy+edTabStart+5*TAB_STEP,type);else mkEl('line',{x1:bx,x2:bx,y1:oy+edTabStart,y2:oy+edTabStart+5*TAB_STEP,class:'stf'},editorStaff)}
@@ -1899,6 +1917,24 @@ function renderEditorStaff(txt){
   if(showStaff)drawBarline(editorStaff,rowEndX,oy+edStaffTop,oy+edStaffBottom,endType);
   if(showTab)drawBarline(editorStaff,rowEndX,oy+edTabStart,oy+edTabStart+5*TAB_STEP,endType);
   if(showStaff)drawStructure(editorStaff,MK,rowBeatX,oy+edStaffTop,oy+edStaffBottom,rStart,rEnd);
+  row.bars.forEach(meter=>{
+   const measureEnd=meter.start+meter.length;
+   const x1=leftMargin+rowBeatX(meter.start),x2=leftMargin+rowBeatX(measureEnd);
+   editorPreviewHitAreas.push({
+    measureIndex:meter.i,start:meter.start,end:measureEnd,x1,x2,
+    staffTop:rowRootY+edStaffTop,staffBottom:rowRootY+edStaffBottom,
+    tabTop:rowRootY+edTabStart,tabBottom:rowRootY+edTabStart+5*TAB_STEP,
+    showStaff,showTab,
+    events:[...items,...(parsed.polyphonic?items2:[])].filter(ev=>ev.s>=meter.start-1e-6&&ev.s<measureEnd-1e-6)
+     .map(ev=>({idx:ev.idx,voice:ev.voice,s:ev.s,d:ev.d,x:leftMargin+rowEventX(ev),isRest:ev.isRest,chord:ev.chord||[ev]}))
+   });
+  });
+  const boundaryY=showStaff?oy+edStaffTop:oy+edTabStart;
+  const boundaryBottom=showTab?oy+edTabStart+5*TAB_STEP:oy+edStaffBottom;
+  [...row.bars.map(m=>m.start),endPos].forEach(beat=>{
+   const x=beat===endPos?rowEndX:rowBeatX(beat);
+   mkEl('rect',{x:x-7,y:boundaryY,width:14,height:boundaryBottom-boundaryY,fill:'transparent',class:'preview-boundary-hit','data-edit-boundary':beat},editorStaff);
+  });
   const drawEv=(e,idxInAll,list)=>{
    if(e.s<rStart-1e-6||e.s>=rEnd-1e-6)return;
    const x=rowEventX(e),g=mkEl('g',e.voice===2&&!parsed.polyphonic?{}:{'data-note-idx':String(e.idx)},editorStaff);
@@ -1948,49 +1984,364 @@ function renderEditorStaff(txt){
   }
   if(showStaff)drawTupletBrackets(editorStaff,tupGroups.filter(gp=>gp.members[0].s>=rStart-1e-6&&gp.members[0].s<rEnd-1e-6),rowEventX,oy+edStaffTop,oy+edStaffBottom,STAFF_STEP,capoSemi);
  }
+ previewGhostLayer=mkEl('g',{class:'preview-entry-ghost','pointer-events':'none'},editorStaff);
+ renderPreviewEntryGhost();
  applyEditorSelectionGlow();
 }
 
 editorStaff.addEventListener('click',e=>{
  if(ed.readOnly||!clickEditToggle.checked)return;
- const noteEl=e.target.closest('[data-note-idx]');
- if(!noteEl){
-  selectedEditorNoteIdx=null;selectedSource=null;
+ const point=editorPreviewPoint(e);
+ if(pendingPreviewPlacement==='rest'){
+  const area=point&&editorPreviewHitAreas.find(a=>previewAreaContainsPoint(a,point));
+  if(area)insertAtPreviewPoint(area,point,'rest');
+  else setPreviewEditStatus('Click inside a measure on the staff or TAB to place the selected item.');
+  setPendingPreviewPlacement(null);
+  return;
+ }
+ if(pendingPreviewPlacement==='note'){
+  const area=point&&editorPreviewHitAreas.find(a=>previewAreaContainsPoint(a,point));
+  if(!area){
+   setPreviewEditStatus('Hover over an unfilled rest in the preview to place the selected note.');
+   return;
+  }
+  const layer=area.showTab&&point.y>=area.tabTop-8?'tab':'staff';
+  const noteEl=e.target.closest('[data-note-idx]');
+  const clickedIdx=noteEl?+noteEl.getAttribute('data-note-idx'):null;
+  const clickedEvent=clickedIdx===null?null:area.events.find(ev=>ev.idx===clickedIdx);
+  if(clickedEvent&&!clickedEvent.isRest){
+   if(e.shiftKey&&clickedEvent.voice===1)insertAtPreviewPoint(area,point,'chord',clickedIdx);
+   else selectPreviewNote(clickedIdx,layer);
+   return;
+  }
+  const target=previewPlacementTarget(area,point);
+  if(!target){
+   setPreviewEditStatus('Hover over an unfilled rest with enough room for the selected note.');
+  }else if(!target.event.isRest){
+   if(e.shiftKey)insertAtPreviewPoint(area,point,'chord',target.event.idx);
+   else selectPreviewNote(target.event.idx,layer);
+  }else if(target.canPlace){
+   insertAtPreviewPoint(area,point,'note',target.event.idx);
+  }else{
+   setPreviewEditStatus('The selected note is longer than the remaining rest at this position.');
+  }
+  return;
+ }
+ const meterEl=e.target.closest('[data-edit-meter-index]');
+ if(meterEl){
+  selectedPreviewMeterIdx=+meterEl.getAttribute('data-edit-meter-index');
+  selectedPreviewBoundary=null;selectedEditorNoteIdx=null;selectedSource=null;
+  setEditorCursorToMeasure(selectedPreviewMeterIdx);
+  syncMeterAtCursor();
   applyEditorSelectionGlow();
   return;
  }
- const idx=+noteEl.getAttribute('data-note-idx');
- selectedEditorNoteIdx=idx;
- const hitEl=e.target.closest('[data-hit-layer]');
- const layer=hitEl?hitEl.getAttribute('data-hit-layer'):null;
- selectedSource=(layer==='staff'||layer==='tab')?layer:(previewMode==='staff'?'staff':'tab');
+ const keyEl=e.target.closest('[data-edit-key]');
+ if(keyEl){
+  $('keySel').focus();
+  setPreviewEditStatus('Choose a key signature in the toolbox.');
+  return;
+ }
+ const boundaryEl=e.target.closest('[data-edit-boundary]');
+ if(boundaryEl){
+  selectedPreviewBoundary=+boundaryEl.getAttribute('data-edit-boundary');
+  selectedPreviewMeterIdx=null;selectedEditorNoteIdx=null;selectedSource=null;
+  applyEditorSelectionGlow();
+  setPreviewEditStatus('Measure boundary selected. Choose a barline, repeat, or ending symbol in the toolbox.');
+  return;
+ }
+ const noteEl=e.target.closest('[data-note-idx]');
+ if(noteEl){
+  const idx=+noteEl.getAttribute('data-note-idx');
+  const hitEl=e.target.closest('[data-hit-layer]');
+  const layer=hitEl?hitEl.getAttribute('data-hit-layer'):null;
+  selectPreviewNote(idx,(layer==='staff'||layer==='tab')?layer:(previewMode==='staff'?'staff':'tab'));
+  return;
+ }
+ if(point){
+  const area=editorPreviewHitAreas.find(a=>previewAreaContainsPoint(a,point));
+  if(area){
+   selectedPreviewMeterIdx=area.measureIndex;selectedPreviewBoundary=null;
+   const layer=area.showTab&&point.y>=area.tabTop-8?'tab':'staff';
+   const candidates=area.events.filter(ev=>ev.voice===1);
+   const nearest=candidates.sort((a,b)=>Math.abs(a.x-point.x)-Math.abs(b.x-point.x))[0];
+   if(nearest){
+    selectedEditorNoteIdx=nearest.idx;selectedSource=layer;
+    const source=selectedPreviewToken();
+    if(source)ed.setSelectionRange(source.start,source.end);
+    applyEditorSelectionGlow();
+    setPreviewEditStatus('Note selected. Choose a marking or duration in the toolbox.');
+   }else{
+    selectedEditorNoteIdx=null;selectedSource=null;
+    setEditorCursorToMeasure(area.measureIndex);
+    applyEditorSelectionGlow();
+   }
+   return;
+  }
+ }
+ selectedEditorNoteIdx=null;selectedSource=null;selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;
+ applyEditorSelectionGlow();
+});
+
+function editorPreviewPoint(e){
+ const matrix=editorStaff.getScreenCTM();
+ if(!matrix)return null;
+ const p=editorStaff.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const local=p.matrixTransform(matrix.inverse());
+ return {x:local.x,y:local.y};
+}
+function previewAreaContainsPoint(area,point){
+ const top=area.showStaff?area.staffTop:area.tabTop;
+ const bottom=area.showTab?area.tabBottom:area.staffBottom;
+ return point.x>=area.x1-8&&point.x<=area.x2+8&&point.y>=top-8&&point.y<=bottom+8;
+}
+function setPreviewEditStatus(message){
+ const status=$('previewEditStatus');
+ if(status)status.textContent=message;
+}
+function setPendingPreviewPlacement(type){
+ pendingPreviewPlacement=type;
+ editorStaff.classList.toggle('placing-note',type==='note');
+ editorStaff.classList.toggle('placing-rest',type==='rest');
+ $('insertNote').classList.toggle('active-mode',type==='note');
+ $('rest').classList.toggle('active-mode',type==='rest');
+ $('insertNote').setAttribute('aria-pressed',type==='note'?'true':'false');
+ $('rest').setAttribute('aria-pressed',type==='rest'?'true':'false');
+ if(type)setPreviewEditStatus(type==='note'?'Note entry active: hover over a rest to preview placement; press Escape to stop.':
+  'Rest selected: click a note in the preview to replace it.');
+ renderPreviewEntryGhost();
+}
+function editorPreviewBeat(area,x){
+ const onsets=area.events.filter(ev=>ev.voice===1);
+ const nearest=onsets.reduce((best,ev)=>!best||Math.abs(ev.x-x)<Math.abs(best.x-x)?ev:best,null);
+ if(nearest&&Math.abs(nearest.x-x)<=15)return nearest.s;
+ const points=[
+  {beat:area.start,x:area.x1,boundary:true},
+  ...onsets.map(ev=>({beat:ev.s,x:ev.x,boundary:false})),
+  {beat:area.end,x:area.x2,boundary:true}
+ ].sort((a,b)=>a.beat-b.beat||Number(a.boundary)-Number(b.boundary));
+ const unique=[];
+ points.forEach(point=>{
+  const last=unique.at(-1);
+  if(last&&Math.abs(point.beat-last.beat)<1e-6){
+   if(last.boundary&&!point.boundary)unique[unique.length-1]=point;
+  }else unique.push(point);
+ });
+ if(unique.length<2)return area.start;
+ for(let i=0;i<unique.length-1;i++){
+  const a=unique[i],b=unique[i+1];
+  if(x<=b.x||i===unique.length-2){
+   const ratio=Math.max(0,Math.min(1,(x-a.x)/Math.max(1e-6,b.x-a.x)));
+   return a.beat+(b.beat-a.beat)*ratio;
+  }
+ }
+ return area.end;
+}
+function previewEntryToken(type,area,point,event){
+ if(type==='rest')return null;
+ const inTab=area.showTab&&point.y>=area.tabTop-8&&point.y<=area.tabBottom+8;
+ if(inTab){
+  const str=Math.round((point.y-area.tabTop)/TAB_STEP)+1;
+  if(str<1||str>6)return null;
+  const fret=Math.max(0,Math.min(20,Math.round(Number($('entryFret').value)||0)));
+  return {token:str+'.'+fret,destination:'tab',midi:STRINGS[str-1].midi+fret,str,fret};
+ }
+ if(!area.showStaff)return null;
+ const step=Math.round((area.staffBottom-point.y)/STAFF_STEP);
+ const midi=stepToMidi8vb(step)-capoSemi;
+ if(midi<MIDI_MIN||midi>MIDI_MAX)return null;
+ return {token:midiToName(midi),destination:'staff',midi};
+}
+function snappedPreviewBeat(area,x){
+ const duration=Math.max(1e-6,currentDur);
+ const maxStep=Math.floor((area.end-area.start-duration+1e-6)/duration);
+ const step=Math.max(0,Math.min(Math.max(0,maxStep),Math.round((editorPreviewBeat(area,x)-area.start)/duration)));
+ return area.start+step*duration;
+}
+function previewEventAtBeat(area,beat){
+ return area.events.filter(ev=>ev.voice===1).find(ev=>beat>=ev.s-1e-6&&beat<ev.s+ev.d-1e-6)||null;
+}
+function previewPlacementTarget(area,point){
+ const beat=snappedPreviewBeat(area,point.x),event=previewEventAtBeat(area,beat);
+ if(!event)return null;
+ const entry=previewEntryToken('note',area,point,event);
+ return {beat,event,entry,canPlace:event.isRest&&!!entry&&beat+currentDur<=event.s+event.d+1e-6};
+}
+function previewXAtBeat(area,beat){
+ const events=area.events.filter(ev=>ev.voice===1).sort((a,b)=>a.s-b.s);
+ const exact=events.find(ev=>Math.abs(ev.s-beat)<1e-6);
+ if(exact)return exact.x;
+ const before=events.filter(ev=>ev.s<beat).at(-1),after=events.find(ev=>ev.s>beat);
+ const b0=before?before.s:area.start,x0=before?before.x:area.x1;
+ const b1=after?after.s:area.end,x1=after?after.x:area.x2;
+ return x0+(x1-x0)*(beat-b0)/Math.max(1e-6,b1-b0);
+}
+function renderPreviewEntryGhost(){
+ if(!previewGhostLayer)return;
+ while(previewGhostLayer.firstChild)previewGhostLayer.removeChild(previewGhostLayer.firstChild);
+ if(pendingPreviewPlacement!=='note'||ed.readOnly||!clickEditToggle.checked||!previewPointerClient)return;
+ const point=editorPreviewPoint(previewPointerClient);
+ const area=point&&editorPreviewHitAreas.find(a=>previewAreaContainsPoint(a,point));
+ if(!area)return;
+ const target=previewPlacementTarget(area,point);
+ if(!target||!target.canPlace)return;
+ const {event,entry,beat}=target;
+ const x=previewXAtBeat(area,beat);
+ if(area.showStaff){
+  const tab=entry.destination==='tab'?{str:entry.str,fret:entry.fret}:midiToTab(entry.midi);
+  if(tab){
+   const pitch=midiToName(entry.midi);
+   const ghost={midi:entry.midi,str:tab.str,fret:tab.fret,d:currentDur,arts:[]};
+   if(pitch.includes('#'))ghost.accShow='#';
+   else if(pitch.includes('b'))ghost.accShow='b';
+   render8vaStaffGroup(previewGhostLayer,ghost,{
+    x,staffTopY:area.staffTop,staffBottomY:area.staffBottom,stepY:STAFF_STEP,
+    labelYOffset:24,showLabel:false,nameClass:'preview-entry',capoOffset:capoSemi
+   });
+  }
+ }
+ if(area.showTab){
+  const tab=entry.destination==='tab'?{str:entry.str,fret:entry.fret}:midiToTab(entry.midi);
+  if(tab){
+   const y=area.tabTop+(tab.str-1)*TAB_STEP;
+   mkEl('rect',{x:x-9,y:y-8,width:18,height:16,rx:4,class:'tab-bg'},previewGhostLayer);
+   mkEl('text',{x,y:y+4,class:'tab-num'},previewGhostLayer).textContent=String(Math.max(0,tab.fret-capoSemi));
+  }
+ }
+}
+function selectPreviewNote(idx,layer){
+ selectedEditorNoteIdx=idx;selectedPreviewBoundary=null;selectedPreviewMeterIdx=null;
+ selectedSource=layer;
  const source=selectedPreviewToken();
  if(source)ed.setSelectionRange(source.start,source.end);
  const marks=source?.token.match(/@[xy]off[pm]\d+/g)||[];
  $('placementX').value=String(placementOffset(marks.map(s=>s.slice(1)),'x'));
  $('placementY').value=String(placementOffset(marks.map(s=>s.slice(1)),'y'));
  applyEditorSelectionGlow();
+ setPreviewEditStatus(pendingPreviewPlacement==='note'
+  ?'Note selected. Shift-click at another pitch or string to add a chord tone, or click a rest to keep placing notes.'
+  :'Note selected. Choose a marking or duration in the toolbox.');
  try{
   const parsed=parse(ed.value,{strictMeasures:false});
   const note=idx>=0?parsed.notes[idx]:parsed.notes2[-idx-1];
   if(note&&!note.isRest)pluckMidi(note.midi+capoSemi);
  }catch(e){}
+}
+editorStaff.addEventListener('pointermove',e=>{
+ previewPointerClient={clientX:e.clientX,clientY:e.clientY};
+ renderPreviewEntryGhost();
 });
+editorStaff.addEventListener('pointerleave',()=>{
+ previewPointerClient=null;renderPreviewEntryGhost();
+});
+function appendPreviewChord(sourceToken,event,entry){
+ const marks=sourceToken.match(/@[A-Za-z0-9_]+/g)||[];
+ let body=sourceToken.replace(/@[A-Za-z0-9_]+/g,'');
+ const labelAt=body.indexOf('='),label=labelAt<0?'':body.slice(labelAt);
+ if(labelAt>=0)body=body.slice(0,labelAt);
+ const duration=body.match(/:([\d.]+(?:\/[\d.]+)?)$/),dur=duration?duration[0]:'';
+ if(duration)body=body.slice(0,-dur.length);
+ const components=body.startsWith('(')?body.slice(1,-1).split(',').map(s=>s.trim()):[body];
+ const heads=event.chord||[event];
+ if(heads.some(h=>entry.midi===h.midi||entry.str&&entry.str===h.str))return null;
+ if(heads.length>=6)return null;
+ let component=entry.token;
+ if(entry.destination==='staff'){
+  const used=new Set(heads.map(h=>h.str));
+  const candidates=[];
+  for(let str=1;str<=6;str++){
+   const fret=entry.midi-STRINGS[str-1].midi;
+   if(!used.has(str)&&fret>=0&&fret<=20)candidates.push({str,fret});
+  }
+  candidates.sort((a,b)=>a.fret-b.fret||a.str-b.str);
+  if(!candidates.length)return null;
+  component=candidates[0].str+'.'+candidates[0].fret;
+ }
+ return '('+components.concat(component).join(',')+')'+dur+label+marks.join('');
+}
+function insertAtPreviewPoint(area,point,type,targetEventIdx=null){
+ selectedPreviewMeterIdx=area.measureIndex;selectedPreviewBoundary=null;
+ const parsed=parse(ed.value,{strictMeasures:false});
+ const measureEvents=parsed.notes.map((ev,idx)=>Object.assign({},ev,{idx,voice:1}))
+  .filter(ev=>ev.at>=area.start-1e-6&&ev.at<area.end-1e-6);
+ if(!measureEvents.length){setPreviewEditStatus('This measure has no editable note position.');return}
+ const beat=snappedPreviewBeat(area,point.x);
+ const event=targetEventIdx===null
+  ?measureEvents.find(ev=>beat>=ev.at-1e-6&&beat<ev.at+ev.d-1e-6)
+  :measureEvents.find(ev=>ev.idx===targetEventIdx);
+ if(!event){setPreviewEditStatus('Could not find a score position at that beat.');return}
+ const source=sourceNoteLocations()[1][event.idx];
+ if(!source){setPreviewEditStatus('Could not map this preview position to score text.');return}
+ if(type==='rest'){
+  if(event.isRest){setPreviewEditStatus('That position is already a rest.');return}
+  const marks=source.token.match(/@[A-Za-z0-9_]+/g)||[];
+  const replacement='r:'+fmtDur(event.d)+marks.join('');
+  ed.setRangeText(replacement,source.start,source.end,'select');
+  selectedEditorNoteIdx=event.idx;selectedSource='staff';
+  validateEditorLive({syncDraftScore:false});
+  setPreviewEditStatus('Rest inserted at the selected note position.');
+  return;
+ }
+ const entry=previewEntryToken(type,area,point,event);
+ if(!entry){setPreviewEditStatus('Click a valid staff pitch or TAB string inside the guitar range.');return}
+ if(event.isRest){
+  if(beat<event.at-1e-6||beat+currentDur>event.at+event.d+1e-6){
+   setPreviewEditStatus('The selected note does not fit in the remaining rest at this position.');
+   return;
+  }
+  const relative=beat-event.at;
+  const before=relative,after=event.d-before-currentDur;
+  const marks=source.token.match(/@[A-Za-z0-9_]+/g)||[];
+  const note=entry.token+(currentDur===1?'':':'+fmtDur(currentDur))+marks.join('');
+  const parts=[];
+  if(before>1e-6)parts.push('r:'+fmtDur(before));
+  parts.push(note);
+  if(after>1e-6)parts.push('r:'+fmtDur(after));
+  ed.setRangeText(parts.join(' '),source.start,source.end,'select');
+  selectedEditorNoteIdx=event.idx+(before>1e-6?1:0);
+  selectedSource=entry.destination;
+  validateEditorLive({syncDraftScore:false});
+  setPreviewEditStatus('Note placed. Hover over another rest to continue placing notes; press Escape to exit.');
+  return;
+ }
+ if(type!=='chord'){
+  setPreviewEditStatus('That beat already has a note. Click it to select it or Shift-click to add a chord tone.');
+  return;
+ }
+ const replacement=appendPreviewChord(source.token,event,entry);
+ if(!replacement){setPreviewEditStatus('Choose a different pitch or string with an available guitar string for the chord tone.');return}
+ ed.setRangeText(replacement,source.start,source.end,'select');
+ selectedEditorNoteIdx=event.idx;selectedSource=entry.destination;
+ validateEditorLive({syncDraftScore:false});
+ setPreviewEditStatus('Note added to the selected chord.');
+}
 
 document.addEventListener('keydown',e=>{
- if(ed.readOnly||!clickEditToggle.checked||selectedEditorNoteIdx===null)return;
+ if(ed.readOnly||!clickEditToggle.checked)return;
+ if(e.key==='Escape'){
+  if(pendingPreviewPlacement==='note'){
+   e.preventDefault();setPendingPreviewPlacement(null);setPreviewEditStatus('Note placement stopped.');
+   return;
+  }
+  if(selectedEditorNoteIdx!==null){
+   e.preventDefault();selectedEditorNoteIdx=null;selectedSource=null;selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;
+   applyEditorSelectionGlow();
+  }
+  return;
+ }
  const tag=(document.activeElement&&document.activeElement.tagName)||'';
  if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT')return;
+ if(selectedEditorNoteIdx===null)return;
  if(e.key==='ArrowUp'){e.preventDefault();adjustSelectedNote(1)}
  else if(e.key==='ArrowDown'){e.preventDefault();adjustSelectedNote(-1)}
- else if(e.key==='Escape'){selectedEditorNoteIdx=null;selectedSource=null;applyEditorSelectionGlow()}
 });
 
 let edFormatTimer=0;
 ed.addEventListener('input',()=>{
  if(ed.readOnly)return;
  captureEditHistory();
- selectedEditorNoteIdx=null;selectedSource=null;applyEditorSelectionGlow();
+ selectedEditorNoteIdx=null;selectedSource=null;selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;
+ setPendingPreviewPlacement(null);applyEditorSelectionGlow();
  clearTimeout(edFormatTimer);
  edFormatTimer=setTimeout(()=>{
   validateEditorLive({syncDraftScore:false});
@@ -2000,7 +2351,7 @@ ed.addEventListener('input',()=>{
 // A manual text selection takes precedence over a previous preview selection.
 ed.addEventListener('pointerdown',()=>{
  if(selectedEditorNoteIdx!==null){
-  selectedEditorNoteIdx=null;selectedSource=null;applyEditorSelectionGlow();
+  selectedEditorNoteIdx=null;selectedSource=null;selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;applyEditorSelectionGlow();
  }
 });
 
@@ -2219,7 +2570,10 @@ function setEditorEditable(on){
  ed.readOnly=!on;
  if(on&&wasReadOnly)resetEditHistory();
  if(!on)updateHistoryButtons();
- if(!on){clickEditToggle.checked=false;selectedEditorNoteIdx=null;selectedSource=null;edMode=null}
+ if(!on){
+  clickEditToggle.checked=false;selectedEditorNoteIdx=null;selectedSource=null;edMode=null;
+  selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;setPendingPreviewPlacement(null);
+ }
  clickEditToggle.disabled=!on;
  capoPick.disabled=!on;
  $('editHint').classList.toggle('hidden',!on);
@@ -2241,6 +2595,7 @@ function showEmptyLibrary(){
 }
 function beginNewSong(){
  edReturnKey=edKey;edKey=null;edMode='new';DRAFT=null;selectedEditorNoteIdx=null;selectedSource=null;
+ selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;setPendingPreviewPlacement(null);
  const [n,d]=$('ts').value.split('/').map(Number),beats=n*4/d;
  ed.value=setHeaderIn(`title: Untitled study\ntime: ${n}/${d}\ntempo: ${bpm}\n\n[1] r:${fmtDur(beats)} |\n`,'tuning',TUNING_ID==='standard'?null:TUNING_ID);
  setEditorEditable(true);clickEditToggle.checked=true;
@@ -2324,12 +2679,22 @@ document.querySelectorAll('[data-dur]').forEach(btn=>{
  btn.onclick=()=>{
   if(ed.readOnly)return;
   setDuration(btn.getAttribute('data-dur'));
+  if(clickEditToggle.checked){
+   if(pendingPreviewPlacement==='note'){renderPreviewEntryGhost();return}
+   if(pendingPreviewPlacement==='rest'){setPendingPreviewPlacement('note');return}
+   const selected=selectedPreviewToken();
+   if(selected&&!/^r(?:$|:|@)/i.test(selected.token)&&
+      editSelectedPreviewToken(token=>changeNoteDuration(token,currentDur)))return;
+   setPendingPreviewPlacement('note');
+   return;
+  }
   if(editSelectedPreviewToken(token=>changeNoteDuration(token,currentDur)))return;
   const a=ed.selectionStart,b=ed.selectionEnd,token=ed.value.slice(a,b);
   if(a!==b&&/^(?:r|[1-6]\.\d{1,2}|[A-G][#b]?-?\d)(?::[\d.]+(?:\/[\d.]+)?)?(?:@[\w]+)*$/i.test(token)){
    const next=token.replace(/^(r|[1-6]\.\d{1,2}|[A-G][#b]?-?\d)(?::[\d.]+(?:\/[\d.]+)?)?/i,
     (_,head)=>head+(currentDur===1?'':':'+fmtDur(currentDur)));
    ed.setRangeText(next,a,b,'select');validateEditorLive({syncDraftScore:false});
+   return;
   }
  };
 });
@@ -2340,11 +2705,35 @@ document.querySelectorAll('[data-preview-mode]').forEach(btn=>{
   renderEditorStaff();
  };
 });
+function selectEventAtPreviewBoundary(mark){
+ if(selectedPreviewBoundary===null)return false;
+ const parsed=parse(ed.value,{strictMeasures:false});
+ const events=parsed.notes.map((note,idx)=>({note,idx,start:note.at??0,end:(note.at??0)+note.d}));
+ if(!events.length)return false;
+ const atStart=/^@(?:rs|v1|v2)$/.test(mark);
+ let event=atStart
+  ?events.find(ev=>ev.start>=selectedPreviewBoundary-1e-6)
+  :events.filter(ev=>ev.end<=selectedPreviewBoundary+1e-6).at(-1);
+ if(!event)event=events.reduce((a,b)=>Math.abs(b.start-selectedPreviewBoundary)<Math.abs(a.start-selectedPreviewBoundary)?b:a);
+ selectedEditorNoteIdx=event.idx;selectedSource='staff';selectedPreviewBoundary=null;
+ const source=selectedPreviewToken();
+ if(source)ed.setSelectionRange(source.start,source.end);
+ applyEditorSelectionGlow();
+ setPreviewEditStatus('Measure boundary selected. Choose a barline, repeat, or ending symbol in the toolbox.');
+ return !!source;
+}
 document.querySelectorAll('[data-ins]').forEach(btn=>{
  btn.onclick=()=>{
   if(ed.readOnly)return;
   const ins=btn.getAttribute('data-ins');
-  if(editSelectedPreviewToken(token=>toggleNoteMark(token,ins)))return;
+  if(selectedPreviewBoundary!==null&&!selectEventAtPreviewBoundary(ins)){
+   setPreviewEditStatus('Select a note in the target measure before adding this symbol.');
+   return;
+  }
+  if(editSelectedPreviewToken(token=>toggleNoteMark(token,ins))){
+   setPreviewEditStatus('Marking updated on the selected note.');
+   return;
+  }
   const pos=ed.selectionEnd,head=ed.value.slice(0,pos);
   const matches=[...head.matchAll(/(?:^|[\s|])((?:[1-6]\.\d{1,2}|[A-G][#b]?-?\d|\([^)]*\))(?::[\d.]+(?:\/[\d.]+)?)?(?:@[\w]+)*)/g)];
   const last=matches[matches.length-1];
@@ -2355,6 +2744,11 @@ document.querySelectorAll('[data-ins]').forEach(btn=>{
  };
 });
 $('insertNote').onclick=()=>{
+ if(ed.readOnly)return;
+ if(clickEditToggle.checked){
+  setPendingPreviewPlacement(pendingPreviewPlacement==='note'?null:'note');
+  return;
+ }
  const fret=Math.max(0,Math.min(20,Math.round(Number($('entryFret').value)||0)));
  $('entryFret').value=String(fret);
  const token=$('entryString').value+'.'+fret+(currentDur===1?'':':'+fmtDur(currentDur));
@@ -2438,7 +2832,10 @@ edTempo.onchange=()=>{if(ed.readOnly)return;ed.value=setHeaderIn(ed.value,'tempo
 staff8vbToggle.onchange=syncDisplayOptions;tabStaff.onchange=syncDisplayOptions;showNoteNames.onchange=syncDisplayOptions;edFullStaff.onchange=()=>validateEditorLive({syncDraftScore:false});pageStaffMode.onchange=render;
 $('playAnimation').onchange=e=>{pageStaffMode.checked=e.target.value==='head';render()};
 clickEditToggle.onchange=()=>{
- if(!clickEditToggle.checked){selectedEditorNoteIdx=null;selectedSource=null}
+ if(!clickEditToggle.checked){
+  selectedEditorNoteIdx=null;selectedSource=null;selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;
+  setPendingPreviewPlacement(null);
+ }
  syncDisplayOptions();
 };
 capoPick.onchange=()=>{capoSemi=+(capoPick.value||0);buildScore();renderEditorStaff()};
@@ -2451,7 +2848,14 @@ $('doneEdit').onclick=()=>{
  edKey=k;fillSongs(k);loadSong(k);ed.value=toText(k);selectedEditorNoteIdx=null;selectedSource=null;setEditorEditable(false);validateEditorLive({syncDraftScore:false});
 };
 $('apply').onclick=()=>{if(!ed.readOnly)apply()};
-$('rest').onclick=()=>{if(ed.readOnly)return;const d=currentDur;insertScoreToken('r'+(d===1?'':':'+fmtDur(d)),true)};
+$('rest').onclick=()=>{
+ if(ed.readOnly)return;
+ if(clickEditToggle.checked){
+  setPendingPreviewPlacement(pendingPreviewPlacement==='rest'?null:'rest');
+  return;
+ }
+ const d=currentDur;insertScoreToken('r'+(d===1?'':':'+fmtDur(d)),true)
+};
 // Locate measures in the source without changing the text or the cursor.
 function textMeasureLocations(text){
  const result={1:[],2:[]};let voice=1,block=null,offset=0;
@@ -2477,6 +2881,10 @@ function textMeasureLocations(text){
   offset+=raw.length+1;
  }
  finish();return result;
+}
+function setEditorCursorToMeasure(index){
+ const locations=textMeasureLocations(ed.value),target=locations[1][index]||locations[2][index];
+ if(target)ed.setSelectionRange(target.start,target.start);
 }
 function meterCursor(){
  const locations=textMeasureLocations(ed.value),cursor=ed.selectionStart||0;
@@ -2514,6 +2922,8 @@ $('ts').onchange=e=>{
  const finalLocations=textMeasureLocations(ed.value),updated=finalLocations[voice][index]||finalLocations[1][index];
  if(updated)ed.setSelectionRange(updated.start,updated.start);
  syncMeterAtCursor();
+ setPreviewEditStatus(selectedPreviewMeterIdx===null?'Time signature updated.':
+  'Time signature updated for measure '+(selectedPreviewMeterIdx+1)+'.');
 };
 ['click','keyup','select'].forEach(event=>ed.addEventListener(event,syncMeterAtCursor));
 
@@ -2601,6 +3011,7 @@ function setStringTuning(id){
   if(ed.readOnly)return;
   ed.value=formatMeasuresInText(setHeaderIn(ed.value,'key',e.target.value||null));
   apply();
+  setPreviewEditStatus('Key signature updated.');
  };
  document.querySelectorAll('.tempo-word').forEach(b=>{
   b.onclick=()=>{
@@ -2690,6 +3101,7 @@ function openWorkspaceScore(text,layout){
  if(typeof text!=='string'||!text.trim())throw Error('The project contains no score text.');
  if(!ed.readOnly&&ed.value!==edBase&&!confirm('Replace the current editor draft? Save it first if you need to keep it.'))return false;
  edReturnKey=edKey;edKey=null;edMode='new';DRAFT=null;selectedEditorNoteIdx=null;selectedSource=null;
+ selectedPreviewMeterIdx=null;selectedPreviewBoundary=null;setPendingPreviewPlacement(null);
  ed.value=text;engravingStyle=cleanLayout(layout);syncLayoutFields();
  setEditorEditable(true);resetEditHistory();clickEditToggle.checked=true;
  validateEditorLive({syncDraftScore:false});apply();return true;

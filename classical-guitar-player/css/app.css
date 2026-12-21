@@ -66,6 +66,17 @@ button.active-mode:disabled{opacity:1;cursor:default;border-style:solid}
 #editorStaff [data-note-idx]{cursor:default;transition:transform .16s cubic-bezier(.22,1,.36,1)}
 #editorStaff.edit-hit{cursor:default}
 #editorStaff.edit-hit [data-note-idx]{cursor:pointer}
+#editorStaff.placing-note,#editorStaff.placing-rest{cursor:crosshair}
+#editorStaff .preview-entry-ghost{opacity:.52;pointer-events:none}
+#editorStaff .preview-entry-ghost .hd{fill:var(--acc)}
+#editorStaff .preview-entry-ghost .stf{stroke:var(--acc)}
+#editorStaff .preview-entry-ghost .tab-bg{fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:1.5}
+#editorStaff .preview-entry-ghost .tab-num{fill:var(--acc)}
+#editorStaff.edit-hit [data-edit-boundary],#editorStaff.edit-hit [data-edit-meter-index],#editorStaff.edit-hit [data-edit-key]{cursor:pointer}
+#editorStaff .preview-boundary-hit{pointer-events:all}
+#editorStaff .preview-key-hit{pointer-events:all}
+#editorStaff .ed-sel-boundary{fill:rgba(194,87,26,.14);stroke:var(--acc);stroke-width:1.5}
+#editorStaff .ed-sel-meter{fill:var(--acc);font-weight:900}
 #editorStaff .hd,#editorStaff .stem,#editorStaff .led,#editorStaff .tab-bg,#editorStaff .tab-num{transition:fill .16s ease,stroke .16s ease,filter .16s ease}
 #editorStaff .ed-sel-tab .tab-bg{fill:#ffe2c8;stroke:#e86f1c;stroke-width:2}
 #editorStaff .ed-sel-tab .tab-num{fill:#c2571a;font-weight:900}

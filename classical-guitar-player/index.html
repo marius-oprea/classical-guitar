@@ -62,13 +62,13 @@
     <button id="newSong">Create new song</button>
     <button id="editSong">Edit current song</button>
     <button id="doneEdit" class="hidden">✕ Cancel editing</button>
-    <label title="Toggle click-to-select on preview staff and TAB">
+    <label title="Enable note selection and mouse placement on the preview staff and TAB">
       <input type="checkbox" id="clickEditToggle" disabled> Preview click edit
     </label>
     <label title="Transpose all notes and TAB in real time with a capo">Capo <select id="capoPick" disabled></select></label>
   </div>
-  <div id="editHint" class="editor-hint hidden">With <b>Preview click edit</b> enabled, select a note or TAB fret. Marking, duration and tempo tools update its text immediately. Use <b>↑/↓</b> to change its pitch. Click the text editor to switch to text selection.</div>
-  <div class="tools-head"><b>Tools</b><span class="note">Choose a length, then insert a note or rest at the text cursor.</span>
+  <div id="editHint" class="editor-hint hidden">With <b>Preview click edit</b> enabled, choose a note length to enter persistent note-placement mode. Hover over an unfilled rest to see the ghost note, then click to place it; the rest is split as needed and the score text updates immediately. Click an existing note to select it; <b>Shift-click at another pitch or string</b> to add a chord tone. Press <b>Escape</b> or click <b>Insert note</b> again to exit placement mode. Use <b>Rest</b> to replace a selected note, click meter/key/barline targets before their toolbox actions, and use <b>↑/↓</b> to change a selected note's pitch.</div>
+  <div class="tools-head"><b>Tools</b><span class="note">Choose a note length to enter preview placement, or insert at the text cursor or use the note/rest tools.</span>
     <button type="button" class="mini" id="toolsCollapse">Collapse all</button><button type="button" class="mini" id="toolsExpand">Expand all</button></div>
   <div class="tools artifact-bar" id="tools" role="toolbar" aria-label="Classical guitar notation tools">
     <details class="tool-sec" open><summary>Note entry</summary>
@@ -78,7 +78,7 @@
           <option value="4">4 · D</option><option value="5">5 · A</option><option value="6">6 · E</option>
         </select></label>
         <label>Fret <input id="entryFret" type="number" min="0" max="20" value="0" disabled></label>
-        <button type="button" id="insertNote" disabled>Insert note</button>
+        <button type="button" id="insertNote" aria-pressed="false" title="Enter note-placement mode; click again or press Escape to exit" disabled>Insert note</button>
         <button type="button" id="insertMeasure" disabled>Add measure</button>
       </div>
     </details>
@@ -160,7 +160,7 @@
         <span>4</span>
       </button>
     </div>
-      <button type="button" id="rest" class="rest-btn" title="Insert rest matching selected note length" disabled>
+      <button type="button" id="rest" class="rest-btn" aria-pressed="false" title="Select, then click a note in the preview to replace it with a rest" disabled>
       <svg id="restIcon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"></svg>
     </button></div>
     </details>
@@ -288,7 +288,7 @@
         <button type="button" class="ins-btn txt" data-ins="@barfinal" title="Final closing barline" disabled>Final |▌</button>
         <button type="button" class="ins-btn txt" data-ins="@bardashed" title="Dashed closing barline" disabled>Dashed ┆</button>
       </div>
-      <span class="note">Place the cursor after a note in the measure to mark its ending.</span>
+      <span class="note">Select a measure boundary in the preview, or place the text cursor after a note in that measure.</span>
     </details>
     <details class="tool-sec" open><summary>Repeats &amp; endings</summary>
       <div class="ins-group" role="group" aria-label="Repeats and endings">
@@ -309,6 +309,7 @@
   <div id="edStaffWrap" class="editor-staff-wrap">
     <div class="preview-head">
       <span class="note">Edited song preview — orange glow: TAB fret selected · blue glow: 8va bassa staff note selected</span>
+      <span id="previewEditStatus" class="note" role="status" aria-live="polite"></span>
       <div class="preview-modes" role="group" aria-label="Preview view mode">
         <button type="button" data-preview-mode="staff">Staff</button>
         <button type="button" data-preview-mode="tab">TAB</button>
@@ -399,7 +400,7 @@
   <div class="legend-grid">
     <div><b>Measures:</b> <code>[1] 6.0 5.0 4.0 |</code> (TAB only), <code>[1] E2 A2 D3 |</code> (staff only), <code>[1] 6.0=E2:1.5 5.0=A2 4.0=D3 |</code> (combined).</div>
     <div><b>Meter changes:</b> place the cursor in a measure and select a time signature. It applies from that measure until the next change. In text, write <code>[5] {3/4} E2:3 |</code>. The initial signature uses <code>time: 4/4</code>. Adjust note and rest lengths to fit the new meter.</div>
-    <div><b>Preview tools:</b> select a note in the preview to insert or toggle its markings. Tempo words apply from the selected note onward. Duration changes may require adjusting the rest of the measure.</div>
+    <div><b>Preview tools:</b> choose Insert note or Rest, then click a staff/TAB position. Select a note before choosing its markings or duration; select a time signature or measure boundary before changing it from the toolbox. Tempo words apply from the selected note onward. Duration changes may require adjusting the rest of the measure.</div>
     <div><b>Chords:</b> <code>(6.0,3.0,2.1):2</code> or <code>(E2,G3,C4):2</code>. <b>Rests:</b> <code>r:1</code>, <code>r:1.5</code>.</div>
     <div><b>Fingering &amp; strings:</b> <code>@p @i @m @a</code> (RH), <code>@L1 @L2 @L3 @L4</code> (LH), <code>@s1 … @s6</code> (circled string number).</div>
     <div><b>Barré:</b> <code>@CII</code>, <code>@CV</code>, <code>@CVII</code> … any Roman fret; <code>@hCIII</code> = half barré.</div>
